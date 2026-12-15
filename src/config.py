@@ -1,9 +1,9 @@
 CHANNEL_NAME = "Slapstick Orbit"
 CATEGORY_ID = "24"  # Entertainment
-PUBLISH_PRIVACY = "public"
-WIDTH = 540
-HEIGHT = 960
-FPS = 15
+PUBLISH_PRIVACY = "private"  # Keep private until quality is approved
+WIDTH = 1080
+HEIGHT = 1920
+FPS = 30
 SECONDS = 22
-BLENDER_SAMPLES = 16
+BLENDER_SAMPLES = 48
 MAX_UPLOAD_RETRIES = 3

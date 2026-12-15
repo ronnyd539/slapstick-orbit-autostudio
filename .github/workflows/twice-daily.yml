@@ -4,13 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       privacy:
-        description: "Manual test visibility (scheduled uploads are always public)"
+        description: "Manual test visibility (keep private while checking quality)"
         required: true
         type: choice
         default: private
         options:
           - private
-          - public
   schedule:
     # 18:30 India time
     - cron: "0 13 * * *"
@@ -19,7 +18,6 @@ on:
 
 permissions:
   contents: write
-
 concurrency:
   group: slapstick-orbit-publisher
   cancel-in-progress: false
@@ -31,7 +29,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set episode slot
         shell: bash
         run: |
@@ -41,32 +38,28 @@ jobs:
           else
             echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"
           fi
-
       - name: Install system tools
         run: |
           sudo apt-get update
           sudo apt-get install -y blender ffmpeg espeak-ng python3-pip libegl1 libegl-mesa0 libgl1 libgles2 libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 libx11-6 libxxf86vm1
           blender --version
           ffmpeg -version | head -n 1
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-
       - name: Install Python packages
         run: pip install -r requirements.txt
-
       - name: Produce and upload one Short
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
-          PUBLISH_PRIVACY: ${{ github.event_name == 'schedule' && 'public' || inputs.privacy || 'private' }}
+          # Scheduled runs are intentionally PRIVATE during visual quality testing.
+          PUBLISH_PRIVACY: ${{ github.event_name == 'schedule' && 'private' || inputs.privacy || 'private' }}
         run: python src/producer.py
-
       - name: Commit duplicate-prevention state
         if: success()
         run: |
