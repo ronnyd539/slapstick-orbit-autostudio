@@ -1,4 +1,4 @@
-name: Slapstick Orbit — US English Shorts
+name: Slapstick Orbit 2D Shorts
 on:
   workflow_dispatch:
   schedule:
@@ -12,27 +12,23 @@ concurrency:
 jobs:
   produce-and-publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Set episode slot
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "EPISODE_SLOT=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
-          else
-            echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"
-          fi
-      - name: Install tools
+          if [ "${{ github.event_name }}" = "schedule" ]; then echo "EPISODE_SLOT=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_ENV"; else echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"; fi
+      - name: Install FFmpeg and voice
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg espeak-ng libegl1 libgl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libx11-6 libxxf86vm1
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
       - name: Install Python packages
-        run: pip install -r requirements.txt
-      - name: Produce and upload one Short
+        run: pip install -r requirements.txt pillow
+      - name: Render and upload 2D Short
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
