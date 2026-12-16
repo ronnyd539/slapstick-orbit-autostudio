@@ -1,0 +1,91 @@
+name: Slapstick Orbit — Godot Studio (Private Test)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slapstick-orbit-godot-test
+  cancel-in-progress: false
+
+jobs:
+  render-and-upload-private:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install graphics, audio and video tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libx11-6 libxrandr2 libxinerama1 libxcursor1 libxi6 libasound2t64 espeak-ng unzip wget
+
+      - name: Install pinned Godot 4.7.2
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/godot"
+          wget -q -O "$RUNNER_TEMP/godot/godot.zip" "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_EXE=$(find "$RUNNER_TEMP/godot" -maxdepth 2 -type f -name 'Godot_v4.7.2-stable_linux.x86_64' | head -n 1)
+          test -n "$GODOT_EXE"
+          chmod +x "$GODOT_EXE"
+          echo "GODOT_BIN=$GODOT_EXE" >> "$GITHUB_ENV"
+          "$GODOT_EXE" --version
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Python packages
+        run: |
+          pip install -r requirements.txt
+          pip install piper-tts
+
+      - name: Download the public-domain US English Piper voice
+        run: |
+          mkdir -p assets/voices/en_US-ljspeech-medium
+          cd assets/voices/en_US-ljspeech-medium
+          wget -q -O en_US-ljspeech-medium.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx"
+          wget -q -O en_US-ljspeech-medium.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json"
+          wget -q -O MODEL_CARD "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/medium/MODEL_CARD"
+          cd -
+
+      - name: Set unique episode slot
+        run: echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"
+
+      - name: Run story and project checks
+        run: |
+          python -m unittest discover -s tests -v
+          "$GODOT_BIN" --headless --editor --path godot_studio --import --quit
+
+      - name: Render, validate and upload one PRIVATE Short
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          PUBLISH_PRIVACY: private
+        run: python studio/producer.py
+
+      - name: Save duplicate-prevention state
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/published.json
+          git diff --cached --quiet || git commit -m "Record Godot Studio private test upload"
+          git push
+
+      - name: Upload rendered MP4 artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slapstick-orbit-godot-private-test
+          path: work/*.mp4
+          if-no-files-found: warn
+          retention-days: 7

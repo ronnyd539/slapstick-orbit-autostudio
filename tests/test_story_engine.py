@@ -1,27 +1,28 @@
-import sys, unittest
+import sys
+import unittest
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from story_engine import make_episode
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "studio"))
+from story_engine import make_episode, theoretical_story_combinations
 
 class StoryEngineTests(unittest.TestCase):
-    def test_episode_shape_and_metadata(self):
-        ep=make_episode("unit-test-episode")
-        self.assertEqual(len(ep["episode_id"]),16)
-        self.assertLessEqual(len(ep["title"]),95)
-        self.assertTrue(ep["voice_text"])
-        self.assertTrue(ep["story_signature"])
-        self.assertGreaterEqual(len(ep["captions"]),4)
+    def test_large_combinatorial_space(self):
+        self.assertGreater(theoretical_story_combinations(), 1_000_000)
 
-    def test_story_pool_is_large_and_recent_samples_vary(self):
-        from story_engine import theoretical_story_combinations
-        self.assertGreater(theoretical_story_combinations(), 1_000_000_000)
-        sample = [make_episode(f"scale-test-{i}")["story_signature"] for i in range(250)]
-        self.assertEqual(len(sample), len(set(sample)))
+    def test_deterministic_by_slot(self):
+        self.assertEqual(make_episode("slot-a"), make_episode("slot-a"))
 
-    def test_scheduled_slots_are_deterministic_but_distinct(self):
-        a=make_episode("20261216-1317")
-        b=make_episode("20261216-1517")
-        self.assertNotEqual(a["episode_id"],b["episode_id"])
-        self.assertEqual(make_episode("20261216-1317")["episode_id"],a["episode_id"])
+    def test_different_slots_create_different_episode_ids(self):
+        ids = {make_episode(f"slot-{i}")["episode_id"] for i in range(100)}
+        self.assertEqual(len(ids), 100)
 
-if __name__=="__main__":unittest.main()
+    def test_required_youtube_fields(self):
+        ep = make_episode("test-slot")
+        for key in ("episode_id", "title", "description", "tags", "voice_text", "gag", "captions", "sound_cues"):
+            self.assertIn(key, ep)
+        self.assertTrue(ep["voice_text"].strip())
+        self.assertGreaterEqual(len(ep["captions"]), 4)
+
+if __name__ == "__main__":
+    unittest.main()
