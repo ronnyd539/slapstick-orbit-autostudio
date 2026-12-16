@@ -1,11 +1,12 @@
+"""Slapstick Orbit premium illustrated 2.5D production settings."""
 CHANNEL_NAME = "Slapstick Orbit"
-VIDEO_WIDTH = 720
-VIDEO_HEIGHT = 1280
-FPS = 30
-DURATION_SECONDS = 15
-BLENDER_SAMPLES = 32
-VIDEO_LANGUAGE = "en"
+WIDTH = 720
+HEIGHT = 1280
+FPS = 24
+DURATION = 18
+UPSCALE_WIDTH = 1080
+UPSCALE_HEIGHT = 1920
+LANGUAGE = "en"
 AUDIO_LANGUAGE = "en-US"
-VIDEO_CATEGORY_ID = "24"
-# Keep private for the first visual/audio test. Change to public after approval.
-PUBLISH_PRIVACY = "private"
+CATEGORY_ID = "24"
+DEFAULT_PRIVACY = "private"

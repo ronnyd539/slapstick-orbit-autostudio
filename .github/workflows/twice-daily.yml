@@ -1,41 +1,87 @@
-name: Slapstick Orbit 2D Shorts
+name: Slapstick Orbit — Premium Illustrated Shorts
+
 on:
   workflow_dispatch:
+    inputs:
+      test_visibility:
+        description: Manual tests are private until you approve video quality.
+        required: true
+        type: choice
+        default: private
+        options:
+          - private
   schedule:
-    - cron: "30 13 * * *"
-    - cron: "30 15 * * *"
+    # 18:47 India Standard Time
+    - cron: "17 13 * * *"
+    # 20:47 India Standard Time
+    - cron: "17 15 * * *"
+
 permissions:
   contents: write
+
 concurrency:
   group: slapstick-orbit-publisher
   cancel-in-progress: false
+
 jobs:
   produce-and-publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
-      - name: Set episode slot
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create unique episode slot
+        shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then echo "EPISODE_SLOT=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_ENV"; else echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"; fi
-      - name: Install FFmpeg and voice
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "17 13 * * *" ]; then
+              slot_id="1317"
+            else
+              slot_id="1517"
+            fi
+            echo "EPISODE_SLOT=$(date -u +%Y%m%d)-${slot_id}" >> "$GITHUB_ENV"
+          else
+            echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install FFmpeg and US English voice
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
-      - uses: actions/setup-python@v5
+          ffmpeg -version | head -n 1
+          espeak-ng --version
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install Python packages
-        run: pip install -r requirements.txt pillow
-      - name: Render and upload 2D Short
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate story and mascot assets
+        run: python -m unittest discover -s tests -v
+
+      - name: Render and upload one Short
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
-          PUBLISH_PRIVACY: private
+          PUBLISH_PRIVACY: ${{ github.event_name == 'workflow_dispatch' && 'private' || vars.PUBLISH_PRIVACY || 'private' }}
         run: python src/producer.py
+
+      - name: Save generated MP4 for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slapstick-orbit-short-${{ github.run_number }}
+          path: work/*.mp4
+          if-no-files-found: warn
+          retention-days: 3
+
       - name: Save duplicate-prevention state
         if: success()
         run: |
