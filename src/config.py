@@ -1,9 +1,11 @@
 CHANNEL_NAME = "Slapstick Orbit"
-CATEGORY_ID = "24"  # Entertainment
-PUBLISH_PRIVACY = "private"  # Keep private until quality is approved
-WIDTH = 1080
-HEIGHT = 1920
+VIDEO_WIDTH = 720
+VIDEO_HEIGHT = 1280
 FPS = 30
-SECONDS = 22
-BLENDER_SAMPLES = 48
-MAX_UPLOAD_RETRIES = 3
+DURATION_SECONDS = 15
+BLENDER_SAMPLES = 32
+VIDEO_LANGUAGE = "en"
+AUDIO_LANGUAGE = "en-US"
+VIDEO_CATEGORY_ID = "24"
+# Keep private for the first visual/audio test. Change to public after approval.
+PUBLISH_PRIVACY = "private"

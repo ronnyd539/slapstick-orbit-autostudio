@@ -1,51 +1,32 @@
-name: Slapstick Orbit — twice daily
-
+name: Slapstick Orbit — US English Shorts
 on:
   workflow_dispatch:
-    inputs:
-      privacy:
-        description: "Manual test visibility (keep private while checking quality)"
-        required: true
-        type: choice
-        default: private
-        options:
-          - private
   schedule:
-    # 18:30 India time
-    - cron: "0 13 * * *"
-    # 20:30 India time
-    - cron: "0 15 * * *"
-
+    - cron: "30 13 * * *"
+    - cron: "30 15 * * *"
 permissions:
   contents: write
 concurrency:
   group: slapstick-orbit-publisher
   cancel-in-progress: false
-
 jobs:
   produce-and-publish:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
       - name: Set episode slot
-        shell: bash
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            slot_hour="${{ github.event.schedule == '0 13 * * *' && '13' || '15' }}"
-            echo "EPISODE_SLOT=$(date -u +%Y%m%d)-${slot_hour}" >> "$GITHUB_ENV"
+            echo "EPISODE_SLOT=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
           else
             echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"
           fi
-      - name: Install system tools
+      - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg espeak-ng python3-pip libegl1 libegl-mesa0 libgl1 libgles2 libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 libx11-6 libxxf86vm1
-          blender --version
-          ffmpeg -version | head -n 1
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          sudo apt-get install -y blender ffmpeg espeak-ng libegl1 libgl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libx11-6 libxxf86vm1
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
@@ -57,14 +38,13 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
-          # Scheduled runs are intentionally PRIVATE during visual quality testing.
-          PUBLISH_PRIVACY: ${{ github.event_name == 'schedule' && 'private' || inputs.privacy || 'private' }}
+          PUBLISH_PRIVACY: private
         run: python src/producer.py
-      - name: Commit duplicate-prevention state
+      - name: Save duplicate-prevention state
         if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/published.json
-          git diff --cached --quiet || git commit -m "Record published episode"
+          git diff --cached --quiet || git commit -m "Record published Orbit episode"
           git push
