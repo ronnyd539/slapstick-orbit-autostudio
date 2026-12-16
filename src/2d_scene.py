@@ -94,6 +94,7 @@ def draw_scene(t):
     drone_alpha=int(255*ease(2.2,2.8,t))
     if t<2.2: drone_alpha=0
     if t>14.5: drone_alpha=int(255*(1-ease(14.5,15.5,t)))
+    dx=int(drone_x); dy=int(410+math.sin(t*5)*13)
     if drone_alpha:
         dx=int(drone_x); dy=int(410+math.sin(t*5)*13)
         d.ellipse((dx-55,dy-15,dx+55,dy+15),fill=(5,17,32,drone_alpha),outline=(100,222,255,drone_alpha),width=3)
