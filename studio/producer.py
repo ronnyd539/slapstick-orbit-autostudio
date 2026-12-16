@@ -1,5 +1,6 @@
 from __future__ import annotations
 import json
+import importlib.util
 import os
 import shutil
 import subprocess
@@ -16,10 +17,29 @@ FPS = 24
 DURATION = 18
 FRAMES = FPS * DURATION
 
-sys.path.insert(0, str(ROOT / "studio"))
+# Keep the existing repository's YouTube uploader available.
 sys.path.insert(0, str(ROOT / "src"))
-from story_engine import make_episode  # Existing V4 combinatorial story generator.
-from audio_engine import synthesize_voice, make_sfx_bed
+
+def load_module_from_path(module_name: str, module_path: Path):
+    spec = importlib.util.spec_from_file_location(module_name, module_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load {module_name}: {module_path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+# Prefer the user's existing V4 story generator; fall back to the bundled one
+# when installing this studio into a clean repository.
+repo_story_engine = ROOT / "src" / "story_engine.py"
+story_engine_path = repo_story_engine if repo_story_engine.exists() else ROOT / "studio" / "story_engine.py"
+story_engine = load_module_from_path("slapstick_godot_story_engine", story_engine_path)
+make_episode = story_engine.make_episode
+
+# Load this package's audio engine by file path so an older src/audio_engine.py
+# in the user's repository cannot shadow the required synthesize_voice function.
+audio_engine = load_module_from_path("slapstick_godot_audio_engine", ROOT / "studio" / "audio_engine.py")
+synthesize_voice = audio_engine.synthesize_voice
+make_sfx_bed = audio_engine.make_sfx_bed
 
 def run(cmd, *, env=None, cwd=None):
     print("+", " ".join(map(str, cmd)), flush=True)

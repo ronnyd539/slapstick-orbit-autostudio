@@ -157,7 +157,7 @@ func _draw_drone() -> void:
     draw_circle(Vector2(x, y), 19.0, Color(0.03, 0.26, 0.42, alpha))
     draw_circle(Vector2(x, y), 8.0, Color(0.1, 0.9, 1.0, alpha))
     for side in [-1.0, 1.0]:
-        var rx := x + side * 102.0
+        var rx: float = x + float(side) * 102.0
         draw_line(Vector2(x + side * 25.0, y - 8), Vector2(rx, y - 20), Color(0.92, 0.98, 1.0, alpha), 7.0, true)
         draw_arc(Vector2(rx, y - 27), 42.0, 0.0, TAU, 48, Color(0.2, 0.86, 1.0, alpha * 0.72), 5.0, true)
         draw_circle(Vector2(rx, y - 27), 7.0, Color(0.16, 0.9, 1.0, alpha))
@@ -229,7 +229,7 @@ func _draw_snack() -> void:
 
 func _draw_skateboard() -> void:
     var x := 455.0 + sin(elapsed * 4.0) * 110.0
-    var y := 1070.0 - abs(sin(elapsed * 5.0)) * 42.0
+    var y: float = 1070.0 - absf(sin(elapsed * 5.0)) * 42.0
     draw_rect(Rect2(x - 95, y - 15, 190, 28), Color(0.12, 0.24, 0.58), true)
     draw_circle(Vector2(x - 58, y + 18), 12.0, Color(0.07, 0.07, 0.08))
     draw_circle(Vector2(x + 58, y + 18), 12.0, Color(0.07, 0.07, 0.08))
