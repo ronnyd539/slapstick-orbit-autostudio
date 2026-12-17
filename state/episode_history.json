@@ -1,7 +1,18 @@
 {
-  "episode_ids": [],
-  "story_fingerprints": [],
-  "scenario_ids": [],
+  "episode_ids": [
+    "dadcc3e5051c8a61bb43"
+  ],
+  "story_fingerprints": [
+    "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009"
+  ],
+  "scenario_ids": [
+    "beachball_bounce"
+  ],
   "scenario_cycle": 0,
-  "counter": 0
+  "counter": 1,
+  "last_episode": {
+    "id": "dadcc3e5051c8a61bb43",
+    "title": "One Tiny Problem: The Beach Ball Boomerang 😂 #Shorts | Slapstick Orbit",
+    "video_id": "IKO2zd6wnRQ"
+  }
 }
