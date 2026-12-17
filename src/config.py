@@ -1,12 +1,13 @@
-"""Slapstick Orbit premium illustrated 2.5D production settings."""
-CHANNEL_NAME = "Slapstick Orbit"
+# Slapstick Orbit 2D production settings
 WIDTH = 720
 HEIGHT = 1280
 FPS = 24
-DURATION = 18
-UPSCALE_WIDTH = 1080
-UPSCALE_HEIGHT = 1920
-LANGUAGE = "en"
+DURATION = 15
+VOICE = "en-us"
+VOICE_SPEED = 155
+VOICE_PITCH = 48
+VOICE_AMPLITUDE = 165
+VIDEO_LANGUAGE = "en"
 AUDIO_LANGUAGE = "en-US"
 CATEGORY_ID = "24"
 DEFAULT_PRIVACY = "private"
