@@ -6,7 +6,8 @@
     "bfce3321dca179b5fce0",
     "92f22f88287a758a487e",
     "68e3188cc20722d9712a",
-    "454e6901115712c40f5a"
+    "454e6901115712c40f5a",
+    "45089dbbe65faba94214"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -15,7 +16,8 @@
     "b3a4cafd524ac532b479d56e48458c662befec0d36185996c9a9e716de9c22db",
     "fd9a896d97ab6177b2240cba91c5d10ac98bb9683c18ea3e8082a97c644609f1",
     "05b2368fffc645712e1908ee9f0996613573a95de890eda6700c67ffd19f63d3",
-    "bf2db60fe464b1fc7ba11be6347575b911c29d56d380b6ea897baa482df41ed1"
+    "bf2db60fe464b1fc7ba11be6347575b911c29d56d380b6ea897baa482df41ed1",
+    "b9e255e936f36d36d87d1745ae674b39113f4e3427429486350e57e19a3c6081"
   ],
   "scenario_ids": [
     "beachball_bounce",
@@ -24,13 +26,14 @@
     "treadmill_speed",
     "balloon_escape",
     "elevator_button",
-    "pizza_drone"
+    "pizza_drone",
+    "selfie_slip"
   ],
   "scenario_cycle": 0,
-  "counter": 7,
+  "counter": 8,
   "last_episode": {
-    "id": "454e6901115712c40f5a",
-    "title": "One Tiny Problem: The Pizza Drone Disaster 😂 #Shorts | Slapstick Orbit",
-    "video_id": "wokKkU7eHXE"
+    "id": "45089dbbe65faba94214",
+    "title": "When The Perfect Selfie Disaster Goes Wrong 😂 #Shorts | Slapstick Orbit",
+    "video_id": "QpuhxUC4JKE"
   }
 }
