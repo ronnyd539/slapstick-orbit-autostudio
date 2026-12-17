@@ -1,21 +1,24 @@
 {
   "episode_ids": [
     "dadcc3e5051c8a61bb43",
-    "c2dbba9b360ea3e272fd"
+    "c2dbba9b360ea3e272fd",
+    "71cca8694c6621829f2e"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
-    "a188ad50326d6b3e46abe5ea4da2d46d75a8c2fd34f1bc45b7b9c6c8b8be0a5a"
+    "a188ad50326d6b3e46abe5ea4da2d46d75a8c2fd34f1bc45b7b9c6c8b8be0a5a",
+    "4fb2af5a63c340669c06d5dc79791135ada571ef1d4a7c81b52b69ca22381735"
   ],
   "scenario_ids": [
     "beachball_bounce",
-    "office_chair"
+    "office_chair",
+    "cart_runaway"
   ],
   "scenario_cycle": 0,
-  "counter": 2,
+  "counter": 3,
   "last_episode": {
-    "id": "c2dbba9b360ea3e272fd",
-    "title": "Orbit's Worst Day: The Chair That Wouldn't Sit Still 😂 #Shorts | Slapstick Orbit",
-    "video_id": "pfm1MphJgUU"
+    "id": "71cca8694c6621829f2e",
+    "title": "When The Shopping Cart Escape Goes Wrong 😂 #Shorts | Slapstick Orbit",
+    "video_id": "nKBSFXYqX04"
   }
 }
