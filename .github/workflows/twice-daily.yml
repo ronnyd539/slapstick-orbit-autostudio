@@ -32,6 +32,8 @@ jobs:
           cache: pip
       - name: Install packages
         run: pip install -r requirements.txt pillow
+      - name: Test story uniqueness and all scene renderers
+        run: python src/self_test.py
       - name: Render and upload one Short
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
