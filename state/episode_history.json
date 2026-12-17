@@ -7,7 +7,8 @@
     "92f22f88287a758a487e",
     "68e3188cc20722d9712a",
     "454e6901115712c40f5a",
-    "45089dbbe65faba94214"
+    "45089dbbe65faba94214",
+    "a34277d66d92ddd33bc9"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -17,7 +18,8 @@
     "fd9a896d97ab6177b2240cba91c5d10ac98bb9683c18ea3e8082a97c644609f1",
     "05b2368fffc645712e1908ee9f0996613573a95de890eda6700c67ffd19f63d3",
     "bf2db60fe464b1fc7ba11be6347575b911c29d56d380b6ea897baa482df41ed1",
-    "b9e255e936f36d36d87d1745ae674b39113f4e3427429486350e57e19a3c6081"
+    "b9e255e936f36d36d87d1745ae674b39113f4e3427429486350e57e19a3c6081",
+    "ae4f97933e2c83cb31322dae1f6c317b5c2d76b10864137a7a76d5f3c4467bc6"
   ],
   "scenario_ids": [
     "beachball_bounce",
@@ -27,13 +29,14 @@
     "balloon_escape",
     "elevator_button",
     "pizza_drone",
-    "selfie_slip"
+    "selfie_slip",
+    "magnet_mess"
   ],
   "scenario_cycle": 0,
-  "counter": 8,
+  "counter": 9,
   "last_episode": {
-    "id": "45089dbbe65faba94214",
-    "title": "When The Perfect Selfie Disaster Goes Wrong 😂 #Shorts | Slapstick Orbit",
-    "video_id": "QpuhxUC4JKE"
+    "id": "a34277d66d92ddd33bc9",
+    "title": "When The Super Magnet Mistake Goes Wrong 😂 #Shorts | Slapstick Orbit",
+    "video_id": "59E3QCIY_-0"
   }
 }
