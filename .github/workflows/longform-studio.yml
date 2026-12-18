@@ -1,0 +1,74 @@
+name: Slapstick Orbit — Long-form 2D Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "Upload visibility (start with private and review first)"
+        required: true
+        type: choice
+        default: private
+        options:
+          - private
+          - unlisted
+          - public
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slapstick-orbit-longform-studio
+  cancel-in-progress: false
+
+jobs:
+  render-and-publish-longform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg and US English voice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify existing Shorts engine remains healthy
+        run: python src/self_test.py
+
+      - name: Validate the long-form script before rendering
+        run: python src/longform_self_test.py
+
+      - name: Render and upload long-form episode
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          PUBLISH_PRIVACY: ${{ inputs.privacy }}
+        run: python src/longform_producer.py
+
+      - name: Save long-form duplicate-prevention history
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/longform_published.json
+          git diff --cached --quiet || git commit -m "Record long-form Orbit episode"
+          git push
+
+      - name: Keep rendered MP4 as a downloadable workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slapstick-orbit-longform-video
+          path: work/longform/*-longform.mp4
+          if-no-files-found: ignore
+          retention-days: 7

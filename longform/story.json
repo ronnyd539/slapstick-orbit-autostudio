@@ -1,0 +1,256 @@
+{
+  "episode_id": "orbit-rooftop-run-001",
+  "title": "Orbit's Impossible Rooftop Run | The Worst Day Ever",
+  "description": "Orbit has one simple mission: reach the rooftop before sunset. The route looks easy, but every shortcut creates a bigger slapstick disaster. Watch the full original 2D cartoon adventure.",
+  "tags": [
+    "Slapstick Orbit",
+    "2D animation",
+    "cartoon comedy",
+    "slapstick",
+    "funny cartoon",
+    "stickman animation",
+    "family friendly comedy"
+  ],
+  "scenes": [
+    {
+      "scenario_id": "selfie_slip",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "The Easy Assignment",
+      "narration": "Orbit received the simplest assignment of his career: reach the rooftop before sunset. The route looked easy, and he checked the map twice before setting off confidently with a smile.",
+      "caption": "ONE SIMPLE ROUTE"
+    },
+    {
+      "scenario_id": "pizza_drone",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "Air Traffic Trouble",
+      "narration": "A delivery drone buzzed overhead with somebody else's lunch. Its sudden gust nearly knocked Orbit sideways, and he watched the pizza box wobble past like a flying traffic sign. His route was already getting messy.",
+      "caption": "HOLD ON TIGHT"
+    },
+    {
+      "scenario_id": "umbrella_wind",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "The Windy Shortcut",
+      "narration": "The clouds were harmless, but Orbit opened an umbrella anyway. One dramatic gust turned the umbrella into a spinning kite and sent him sideways. His red sneakers barely touched the pavement.",
+      "caption": "THE WIND HAS A PLAN"
+    },
+    {
+      "scenario_id": "vending_snack",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "A Snack-Sized Delay",
+      "narration": "Orbit stopped for one quick snack while checking the route. The machine trapped the treat, and every polite button press made the delay worse. The clock kept ticking while Orbit negotiated with glass.",
+      "caption": "JUST ONE LITTLE SNACK"
+    },
+    {
+      "scenario_id": "treadmill_speed",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "The Fitness Express",
+      "narration": "A gym looked like a shortcut through the block. Orbit stepped onto a treadmill, the belt accelerated, and his careful walk became an emergency sprint. His expression changed from confident to extremely worried.",
+      "caption": "SHORTCUT ACTIVATED"
+    },
+    {
+      "scenario_id": "cart_runaway",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "The Runaway Cart",
+      "narration": "Outside the supermarket, Orbit borrowed a shopping cart to move faster toward the next block. The cart rolled away first, leaving the courier chasing it down the pavement with both arms waving.",
+      "caption": "THE CART IS ESCAPING"
+    },
+    {
+      "scenario_id": "remote_pause",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "The Mystery Button",
+      "narration": "Orbit found a remote beside a street display and pressed its glowing button. Everything seemed frozen, including his brilliant victory pose and schedule. Only Orbit's blinking eyes seemed to notice the strange pause.",
+      "caption": "DID TIME JUST STOP?"
+    },
+    {
+      "scenario_id": "beachball_bounce",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "Beach Ball Boomerang",
+      "narration": "The beach path looked peaceful, so Orbit relaxed for exactly one second. A beach ball sailed away, looped back, and bonked him before the catch. He tried to look professional while wobbling on the sand.",
+      "caption": "IT CAME BACK"
+    },
+    {
+      "scenario_id": "elevator_button",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "Wrong Way Up",
+      "narration": "At the office tower, Orbit pressed the elevator button once. Every floor started dinging, and the doors eventually opened behind his completely confused face. He turned around slowly, hoping nobody had noticed.",
+      "caption": "WRONG FLOOR. WRONG WAY."
+    },
+    {
+      "scenario_id": "balloon_escape",
+      "chapter": 1,
+      "chapter_title": "ONE SIMPLE ROUTE",
+      "scene_title": "The Balloon Detour",
+      "narration": "A balloon string caught Orbit's wrist as he crossed the plaza. It tugged him onto his toes, then escaped with his hat while he clung to a nearby post. Orbit waved goodbye and kept moving.",
+      "caption": "HAT DELIVERY: COMPLETE"
+    },
+    {
+      "scenario_id": "toaster_pop",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "Breakfast Launch",
+      "narration": "Orbit ducked into a tiny kitchen to check the time. A toaster launched two slices like rockets, and he dodged breakfast while trying to keep his route map from flying away.",
+      "caption": "BREAKFAST IS AIRBORNE"
+    },
+    {
+      "scenario_id": "office_chair",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "The Chair Escape",
+      "narration": "At the next lobby, Orbit tried to sit for a five-second rest. The rolling chair escaped every attempt, then returned after he sat on the floor. He stared at the chair as if it had personally betrayed him.",
+      "caption": "THE CHAIR WINS"
+    },
+    {
+      "scenario_id": "magnet_mess",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "Super Magnet Problem",
+      "narration": "A workshop sign promised a harmless demonstration. Orbit tested a super magnet, and suddenly every loose metal tool wanted to join him. His arms looked like a walking toolbox in seconds.",
+      "caption": "TOO MUCH MAGNET"
+    },
+    {
+      "scenario_id": "arcade_prize",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "The Claw Machine",
+      "narration": "Orbit spotted an arcade claw machine and tried one quick move. The claw ignored the prize, grabbed his sneaker lace, and lifted the courier instead. He dangled briefly, trying to keep his balance.",
+      "caption": "WRONG PRIZE!"
+    },
+    {
+      "scenario_id": "car_wash",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "Foam Everywhere",
+      "narration": "The city had covered Orbit in dust, so he used a nearby wash bay to clean up. One button later, powerful water jets blasted across the scene and delayed the rooftop run again.",
+      "caption": "CLEANING: EXTREME MODE"
+    },
+    {
+      "scenario_id": "beachball_bounce",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "Round Two at the Beach",
+      "narration": "Orbit finally reached the boardwalk, but the same beach ball returned like it remembered him. He kicked it away, only for the rebound to come back. He ducked this time, but the ball still found his head.",
+      "caption": "NOT THIS BALL AGAIN"
+    },
+    {
+      "scenario_id": "cart_runaway",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "Cart Trouble, Again",
+      "narration": "A second cart promised a safer ride across the plaza. It picked up speed down the pavement, and Orbit had to chase it around the corner before it escaped into traffic.",
+      "caption": "CART NUMBER TWO"
+    },
+    {
+      "scenario_id": "pizza_drone",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "The Flying Lunch",
+      "narration": "The drone returned with another delivery and crossed Orbit's path. Its pizza box wobbled through the air while Orbit ducked, spun, and kept moving toward the rooftop entrance.",
+      "caption": "LOOK OUT ABOVE"
+    },
+    {
+      "scenario_id": "umbrella_wind",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "Umbrella Tornado",
+      "narration": "A fresh gust caught the umbrella before Orbit could close it. He spun across the plaza, somehow keeping his route map in both hands. His umbrella whirled like a propeller as he shuffled toward safety.",
+      "caption": "SPIN CYCLE TWO"
+    },
+    {
+      "scenario_id": "elevator_button",
+      "chapter": 2,
+      "chapter_title": "THE CITY FIGHTS BACK",
+      "scene_title": "The Elevator Encore",
+      "narration": "The rooftop was only a few floors away, or so Orbit thought. The elevator lights flashed in sequence, and he once again faced the wrong direction. He stepped inside backwards, hoping the next floor would finally be right.",
+      "caption": "NOT THIS ELEVATOR"
+    },
+    {
+      "scenario_id": "magnet_mess",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "The Magnetic Finale",
+      "narration": "Orbit tried to hurry past the workshop, but the super magnet was still active. Screws and tools followed him like a noisy metal parade, turning the final shortcut into another detour.",
+      "caption": "THE MAGNET REMEMBERS"
+    },
+    {
+      "scenario_id": "vending_snack",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "One Last Snack",
+      "narration": "With the rooftop finally in sight, Orbit stopped for water. The vending machine trapped his coin, dropped everything else, and stole another precious minute. Orbit tapped the glass gently, then regretted trying to be polite.",
+      "caption": "NOT AGAIN, MACHINE"
+    },
+    {
+      "scenario_id": "balloon_escape",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "The Last Balloon",
+      "narration": "A loose balloon looped around Orbit's arm and pulled him upward. He grabbed the railing, rescued his hat, and finally landed on the pavement without losing another minute.",
+      "caption": "HANG ON, ORBIT"
+    },
+    {
+      "scenario_id": "treadmill_speed",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "Sprint to the Roof",
+      "narration": "The final building had a gym on the ground floor. Orbit chose the treadmill again, determined to turn the world's worst shortcut into useful speed. He remembered the last treadmill disaster and immediately questioned his decision.",
+      "caption": "FULL SPEED TO THE ROOF"
+    },
+    {
+      "scenario_id": "remote_pause",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "The Pause Button",
+      "narration": "Near the top, Orbit found the mysterious remote again. One press froze his dramatic celebration, so he pressed it twice and hurried onward. For one second even his smile froze, then he sprinted again.",
+      "caption": "UNPAUSE THE HERO"
+    },
+    {
+      "scenario_id": "office_chair",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "No Time to Sit",
+      "narration": "The rooftop door was finally close, but a rolling chair blocked the hallway. Orbit slid past it, stood proudly, and refused to take another break before reaching the top.",
+      "caption": "NO MORE BREAKS"
+    },
+    {
+      "scenario_id": "car_wash",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "The Clean Finish",
+      "narration": "A final burst of water drenched Orbit from head to toe. When the spray cleared, the courier looked brand new, but the rooftop stairs were still waiting for him.",
+      "caption": "DELIVERY READY"
+    },
+    {
+      "scenario_id": "toaster_pop",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "One Last Launch",
+      "narration": "The rooftop kitchen toaster popped at exactly the wrong moment. Orbit dodged the flying toast, caught his route map, and took the last few steps upstairs before sunset.",
+      "caption": "ONE LAST DODGE"
+    },
+    {
+      "scenario_id": "arcade_prize",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "The Sneaker Prize",
+      "narration": "The arcade claw caught Orbit's sneaker lace one last time. He slipped free, landed upright, and discovered that the rooftop entrance was finally open. The claw let go, and he landed with a dramatic sneaker squeak.",
+      "caption": "FREE AT LAST"
+    },
+    {
+      "scenario_id": "selfie_slip",
+      "chapter": 3,
+      "chapter_title": "THE FINAL ROOFTOP RUN",
+      "scene_title": "Perfect Delivery",
+      "narration": "Orbit reached the rooftop just before sunset. A tiny banana peel caused one final slide, but he landed perfectly beside the rooftop sign, raised both hands, and declared the mission complete.",
+      "caption": "DELIVERY COMPLETE!"
+    }
+  ]
+}

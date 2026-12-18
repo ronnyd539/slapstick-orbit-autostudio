@@ -1,0 +1,75 @@
+SLAPSTICK ORBIT — LONG-FORM EPISODE WRITER
+
+Your task: write one original, family-friendly 2D slapstick cartoon adventure for the existing Slapstick Orbit renderer. The output will be spoken by a free US-English synthetic voice and animated using the project's 15 built-in action scenes.
+
+CHARACTER RULES
+- Orbit is the only character: a white stickman with a round white head, expressive large black eyes, a small mouth, thin limbs and bright red sneakers.
+- No other humans, animals, mascots, crowds, named speaking characters or background characters.
+- Orbit may speak one short line in a scene, but there must be no second speaking role.
+- Keep the humor visual, physical, safe, original and family-friendly. No dangerous real-world instructions, cruelty, weapons, gore, adult content or copyrighted characters.
+
+STORY REQUIREMENTS
+- Create a coherent 10-15 minute story with exactly 30-45 scene entries. Each rendered scene lasts 20 seconds.
+- Use exactly three story chapters, numbered 1, 2 and 3, each with one consistent chapter_title.
+- Give the story a strong first-scene hook, a clear goal, escalating obstacles, a midpoint complication, a clever final payoff and a funny closing beat.
+- Keep one central goal and maintain continuity: the same central goal or challenge must carry through the story. Do not rely on an unseen prop that the renderer cannot display.
+- All 15 scenario_id values below must appear at least once. No scenario may appear more than three times. Never put the same scenario_id in adjacent scenes.
+- Do not repeat identical narration, captions or scene titles. Escalate the gag rather than merely renaming it.
+- The action described in each narration must fit its scenario's visual action. Do not describe props or actions that the renderer cannot show.
+
+NARRATION AND TEXT
+- Every narration must be 28-42 spoken words. At eSpeak's US-English voice speed, this should fit inside a 20-second scene.
+- Optional orbit_line must be 12 words or fewer. It is still Orbit's own line, not a second character. If used, the full narration plus the words 'Orbit says' and orbit_line must not exceed 42 spoken words.
+- scene_title: 2-6 words, maximum 52 characters.
+- caption: short, punchy on-screen phrase, maximum 78 characters.
+- chapter_title: maximum 55 characters.
+- Write natural, simple US English. Avoid awkward exposition, repeated catchphrases and excessive exclamation marks.
+
+AVAILABLE ACTION SCENARIOS
+Use these IDs exactly. The renderer supplies the corresponding visual; your narration must suit it.
+1. selfie_slip — park, phone and banana-peel slip/fall.
+2. pizza_drone — delivery drone and flying pizza box.
+3. umbrella_wind — umbrella catches a gust and spins Orbit.
+4. vending_snack — vending machine traps a snack or causes a small delay.
+5. treadmill_speed — treadmill accelerates and Orbit runs to keep up.
+6. cart_runaway — shopping cart rolls away and Orbit chases it.
+7. remote_pause — mysterious remote and freeze/pause gag.
+8. beachball_bounce — beach ball arcs away, rebounds and bonks Orbit.
+9. elevator_button — elevator buttons, repeated dings and wrong-way reveal.
+10. balloon_escape — balloon pulls Orbit upward or steals his hat.
+11. toaster_pop — toaster launches toast into the air.
+12. office_chair — rolling chair escapes Orbit's attempt to sit.
+13. magnet_mess — strong magnet attracts metal tools.
+14. arcade_prize — claw machine catches Orbit's sneaker lace.
+15. car_wash — wash bay covers Orbit with foam and clears.
+
+OUTPUT FORMAT — JSON ONLY
+Return a single valid JSON object. No Markdown fences, no preface, no comments, no trailing commas. Use this exact schema:
+{
+  "episode_id": "orbit-your-unique-slug-001",
+  "title": "A compelling YouTube title under 95 characters",
+  "description": "A natural 2-4 sentence description with no false claims",
+  "tags": ["Slapstick Orbit", "2D animation", "cartoon comedy", "slapstick"],
+  "scenes": [
+    {
+      "scenario_id": "selfie_slip",
+      "chapter": 1,
+      "chapter_title": "Chapter One Title",
+      "scene_title": "The First Problem",
+      "narration": "28-42 words of original US-English narration.",
+      "caption": "SHORT ON-SCREEN TEXT",
+      "orbit_line": "Optional short line spoken by Orbit"
+    }
+  ]
+}
+
+FINAL SELF-CHECK BEFORE RETURNING
+- Count 30-45 scenes.
+- Count narration words per scene: 28-42. If orbit_line is included, keep the total spoken words (including 'Orbit says') at 42 or fewer.
+- Include all 15 scenario IDs at least once; none more than 3 times.
+- No adjacent repeated scenario IDs.
+- Chapters occur in order: all chapter 1 scenes, then 2, then 3.
+- Each chapter has one consistent chapter_title.
+- All fields are valid JSON strings; use double quotes; escape internal quotation marks.
+- The script is original and follows the one-character rule.
+- Return JSON only.
