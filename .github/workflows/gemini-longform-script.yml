@@ -44,4 +44,3 @@ jobs:
           git add longform/episodes longform/episode_history.json
           git diff --cached --quiet || git commit -m "Generate new Orbit long-form script"
           git push
-0
