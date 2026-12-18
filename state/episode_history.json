@@ -11,7 +11,8 @@
     "a34277d66d92ddd33bc9",
     "58bd50f156826ad76229",
     "284c0e16d941fe60f3f1",
-    "bbcb52a80789c5aca520"
+    "bbcb52a80789c5aca520",
+    "dd85e7936c98c44fd759"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -25,7 +26,8 @@
     "ae4f97933e2c83cb31322dae1f6c317b5c2d76b10864137a7a76d5f3c4467bc6",
     "463a7ea2df529b8113c3f8a0d4f81a9f10c4b9abb25090beeeb2d1e3c5f2b115",
     "fb93e911535fa0165995eed496eaea9b82b76fbf6e3b6ca2fdda671a6bc60166",
-    "a8369bee42ff9cf5c6d7dca94d5b9ed72101268a981103c4b08795b29999979e"
+    "a8369bee42ff9cf5c6d7dca94d5b9ed72101268a981103c4b08795b29999979e",
+    "0e75e7bcc665153d6fcd034fc772dd3407c50220dae12984beb421e56c8e33a8"
   ],
   "scenario_ids": [
     "beachball_bounce",
@@ -39,13 +41,14 @@
     "magnet_mess",
     "vending_snack",
     "umbrella_wind",
-    "toaster_pop"
+    "toaster_pop",
+    "remote_pause"
   ],
   "scenario_cycle": 0,
-  "counter": 12,
+  "counter": 13,
   "last_episode": {
-    "id": "bbcb52a80789c5aca520",
-    "title": "Orbit's Big Moment: Breakfast Launch Control 😂 #Shorts | Slapstick Orbit",
-    "video_id": "Tfure6eHMR0"
+    "id": "dd85e7936c98c44fd759",
+    "title": "Wait Until You See: The Remote Control Glitch 😂 #Shorts | Slapstick Orbit",
+    "video_id": "yt6faQHdX8o"
   }
 }
