@@ -1,4 +1,16 @@
 {
-  "episodes": {},
-  "fingerprints": []
+  "episodes": {
+    "orbit-rooftop-run-001": {
+      "video_id": "ZS6iiR8UFcE",
+      "title": "Orbit's Impossible Rooftop Run | The Worst Day Ever",
+      "fingerprint": "232864690ad566ab0dd21e767aa2789adcfae1c96a1b7b5cca5c377baf114c30",
+      "duration_seconds": 600.06,
+      "scene_count": 30,
+      "published_at": "2026-12-18T14:51:24.176524+00:00",
+      "privacy": "private"
+    }
+  },
+  "fingerprints": [
+    "232864690ad566ab0dd21e767aa2789adcfae1c96a1b7b5cca5c377baf114c30"
+  ]
 }
