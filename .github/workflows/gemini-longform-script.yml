@@ -1,0 +1,47 @@
+name: Gemini Long-form Orbit Script Studio
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Optional story theme; leave blank for an original idea"
+        required: false
+        type: string
+        default: ""
+      model:
+        description: "Gemini model"
+        required: true
+        type: choice
+        default: gemini-3.5-flash-lite
+        options:
+          - gemini-3.5-flash-lite
+          - gemini-3.8-flash
+permissions:
+  contents: write
+concurrency:
+  group: orbit-longform-script-studio
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install Gemini SDK
+        run: pip install -r requirements-longform.txt
+      - name: Generate and quality-check one long-form script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
+        run: python longform/gemini_story_studio.py --theme "${{ inputs.theme }}"
+      - name: Save script and anti-repeat history
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add longform/episodes longform/episode_history.json
+          git diff --cached --quiet || git commit -m "Generate new Orbit long-form script"
+          git push
