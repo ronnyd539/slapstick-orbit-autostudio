@@ -12,7 +12,8 @@
     "58bd50f156826ad76229",
     "284c0e16d941fe60f3f1",
     "bbcb52a80789c5aca520",
-    "dd85e7936c98c44fd759"
+    "dd85e7936c98c44fd759",
+    "88fd83e35142a39f8f8b"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -27,7 +28,8 @@
     "463a7ea2df529b8113c3f8a0d4f81a9f10c4b9abb25090beeeb2d1e3c5f2b115",
     "fb93e911535fa0165995eed496eaea9b82b76fbf6e3b6ca2fdda671a6bc60166",
     "a8369bee42ff9cf5c6d7dca94d5b9ed72101268a981103c4b08795b29999979e",
-    "0e75e7bcc665153d6fcd034fc772dd3407c50220dae12984beb421e56c8e33a8"
+    "0e75e7bcc665153d6fcd034fc772dd3407c50220dae12984beb421e56c8e33a8",
+    "f071aec76b370acde8cf645622ec090c99c715bc33ed637271d1aef87ea4163d"
   ],
   "scenario_ids": [
     "beachball_bounce",
@@ -42,13 +44,14 @@
     "vending_snack",
     "umbrella_wind",
     "toaster_pop",
-    "remote_pause"
+    "remote_pause",
+    "car_wash"
   ],
   "scenario_cycle": 0,
-  "counter": 13,
+  "counter": 14,
   "last_episode": {
-    "id": "dd85e7936c98c44fd759",
-    "title": "Wait Until You See: The Remote Control Glitch 😂 #Shorts | Slapstick Orbit",
-    "video_id": "yt6faQHdX8o"
+    "id": "88fd83e35142a39f8f8b",
+    "title": "The Unexpected Car Wash 😂 #Shorts | Slapstick Orbit",
+    "video_id": "YYYGUqAMdOo"
   }
 }
