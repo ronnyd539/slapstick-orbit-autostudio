@@ -5,8 +5,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from google import genai
 from google.genai import types
+from json_repair import loads as repair_json_loads
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"longform/episodes"
 HISTORY=ROOT/"longform/episode_history.json"
 DEFAULT_MODEL=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite")
@@ -54,7 +55,7 @@ def parse_json(s):
         s=re.sub(r"\s*```$","",s)
     a,b=s.find("{"),s.rfind("}")
     if a<0 or b<=a: raise ValueError("Gemini returned no JSON object")
-    return json.loads(s[a:b+1])
+    return repair_json_loads(s[a:b+1])
 
 def spoken_words(d):
     return len(re.findall(r"\b[\w’'-]+\b",str(d.get("narration_only",""))))
@@ -101,7 +102,7 @@ def call_gemini(model,api_key,p,hist):
                 model=model,contents=p,
                 config=types.GenerateContentConfig(
                     system_instruction=SYSTEM,temperature=.9,
-                    response_mime_type="application/json",max_output_tokens=12000))
+                    response_mime_type="application/json",max_output_tokens=20000))
             if not r.text: raise RuntimeError("Empty Gemini response")
             return parse_json(r.text)
         except Exception as ex:
@@ -146,7 +147,7 @@ def main():
     hist=load_history()
     seed=a.seed or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     theme=a.theme
-    for attempt in range(1,4):
+    for attempt in range(1,6):
         d=call_gemini(a.model,key,prompt(theme,f"{seed}-{attempt}",hist),hist)
         errors=validate(d)
         old=duplicate(str(d.get("title","")),str(d.get("logline","")),hist)
@@ -170,3 +171,8 @@ def main():
     return 0
 
 if __name__=="__main__": raise SystemExit(main())
+
+
+
+0
+
