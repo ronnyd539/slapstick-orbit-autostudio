@@ -9,7 +9,8 @@
     "454e6901115712c40f5a",
     "45089dbbe65faba94214",
     "a34277d66d92ddd33bc9",
-    "58bd50f156826ad76229"
+    "58bd50f156826ad76229",
+    "284c0e16d941fe60f3f1"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -21,7 +22,8 @@
     "bf2db60fe464b1fc7ba11be6347575b911c29d56d380b6ea897baa482df41ed1",
     "b9e255e936f36d36d87d1745ae674b39113f4e3427429486350e57e19a3c6081",
     "ae4f97933e2c83cb31322dae1f6c317b5c2d76b10864137a7a76d5f3c4467bc6",
-    "463a7ea2df529b8113c3f8a0d4f81a9f10c4b9abb25090beeeb2d1e3c5f2b115"
+    "463a7ea2df529b8113c3f8a0d4f81a9f10c4b9abb25090beeeb2d1e3c5f2b115",
+    "fb93e911535fa0165995eed496eaea9b82b76fbf6e3b6ca2fdda671a6bc60166"
   ],
   "scenario_ids": [
     "beachball_bounce",
@@ -33,13 +35,14 @@
     "pizza_drone",
     "selfie_slip",
     "magnet_mess",
-    "vending_snack"
+    "vending_snack",
+    "umbrella_wind"
   ],
   "scenario_cycle": 0,
-  "counter": 10,
+  "counter": 11,
   "last_episode": {
-    "id": "58bd50f156826ad76229",
-    "title": "The Vending Machine Won 😂 #Shorts | Slapstick Orbit",
-    "video_id": "eKalrVZ9ErA"
+    "id": "284c0e16d941fe60f3f1",
+    "title": "Wait Until You See: The Umbrella Has Other Plans 😂 #Shorts | Slapstick Orbit",
+    "video_id": "zVssHVopnMQ"
   }
 }
