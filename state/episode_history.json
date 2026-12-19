@@ -14,7 +14,8 @@
     "bbcb52a80789c5aca520",
     "dd85e7936c98c44fd759",
     "88fd83e35142a39f8f8b",
-    "ce5a3dd86d74a6242d3b"
+    "ce5a3dd86d74a6242d3b",
+    "304a3703d80b681393f8"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -31,30 +32,17 @@
     "a8369bee42ff9cf5c6d7dca94d5b9ed72101268a981103c4b08795b29999979e",
     "0e75e7bcc665153d6fcd034fc772dd3407c50220dae12984beb421e56c8e33a8",
     "f071aec76b370acde8cf645622ec090c99c715bc33ed637271d1aef87ea4163d",
-    "e41a0b176a05b226e3bf9f9f7321f1467da172caaf57a6c0a87ac586ca281b4f"
+    "e41a0b176a05b226e3bf9f9f7321f1467da172caaf57a6c0a87ac586ca281b4f",
+    "b7afcd2bb658eaab7fc48ca4ca47639c6758b7a560e7f303a9ec00bcfe1eee81"
   ],
   "scenario_ids": [
-    "beachball_bounce",
-    "office_chair",
-    "cart_runaway",
-    "treadmill_speed",
-    "balloon_escape",
-    "elevator_button",
-    "pizza_drone",
-    "selfie_slip",
-    "magnet_mess",
-    "vending_snack",
-    "umbrella_wind",
-    "toaster_pop",
-    "remote_pause",
-    "car_wash",
-    "arcade_prize"
+    "vending_snack"
   ],
-  "scenario_cycle": 0,
-  "counter": 15,
+  "scenario_cycle": 1,
+  "counter": 16,
   "last_episode": {
-    "id": "ce5a3dd86d74a6242d3b",
-    "title": "One Tiny Problem: The Claw Machine Challenge 😂 #Shorts | Slapstick Orbit",
-    "video_id": "Bj-uhDypyvs"
+    "id": "304a3703d80b681393f8",
+    "title": "One Tiny Problem: The Vending Machine Won 😂 #Shorts | Slapstick Orbit",
+    "video_id": "IsiLLgEHFL8"
   }
 }
