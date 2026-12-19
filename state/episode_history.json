@@ -15,7 +15,8 @@
     "dd85e7936c98c44fd759",
     "88fd83e35142a39f8f8b",
     "ce5a3dd86d74a6242d3b",
-    "304a3703d80b681393f8"
+    "304a3703d80b681393f8",
+    "9701fe56e6eed56ecdf1"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -33,16 +34,18 @@
     "0e75e7bcc665153d6fcd034fc772dd3407c50220dae12984beb421e56c8e33a8",
     "f071aec76b370acde8cf645622ec090c99c715bc33ed637271d1aef87ea4163d",
     "e41a0b176a05b226e3bf9f9f7321f1467da172caaf57a6c0a87ac586ca281b4f",
-    "b7afcd2bb658eaab7fc48ca4ca47639c6758b7a560e7f303a9ec00bcfe1eee81"
+    "b7afcd2bb658eaab7fc48ca4ca47639c6758b7a560e7f303a9ec00bcfe1eee81",
+    "e99b619e2bd890ad9924623e9c5a93d8c8653269d2dc00d314f9df247f0e7591"
   ],
   "scenario_ids": [
-    "vending_snack"
+    "vending_snack",
+    "umbrella_wind"
   ],
   "scenario_cycle": 1,
-  "counter": 16,
+  "counter": 17,
   "last_episode": {
-    "id": "304a3703d80b681393f8",
-    "title": "One Tiny Problem: The Vending Machine Won 😂 #Shorts | Slapstick Orbit",
-    "video_id": "IsiLLgEHFL8"
+    "id": "9701fe56e6eed56ecdf1",
+    "title": "One Tiny Problem: The Umbrella Has Other Plans 😂 #Shorts | Slapstick Orbit",
+    "video_id": "RRzkfC3j9V0"
   }
 }
