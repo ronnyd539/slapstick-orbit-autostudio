@@ -19,7 +19,8 @@
     "9701fe56e6eed56ecdf1",
     "f7a6b6683694b2817295",
     "649c7607d43cd25d991c",
-    "a0e9e99cd5380839eea4"
+    "a0e9e99cd5380839eea4",
+    "97946ac1308e0f137945"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -41,17 +42,19 @@
     "e99b619e2bd890ad9924623e9c5a93d8c8653269d2dc00d314f9df247f0e7591",
     "a279f4e4baf2f2a144e37123d7da565f28cb5f8704daa91f34d020c471b51597",
     "fed84627ddeb48ba84125ea204cf00c62bf629405f333ad41bd5c24b94deb1e0",
-    "73dfa402be31eb579c42bf598d0d56226aef2e6bbcc495d6ad4e71981c709e45"
+    "73dfa402be31eb579c42bf598d0d56226aef2e6bbcc495d6ad4e71981c709e45",
+    "086e87566276a87c5fd76234bc89752a07cae4b819b3773cb9ba632144f0ab5b"
   ],
   "scenario_ids": [
     "vending_snack",
     "umbrella_wind",
     "cart_runaway",
     "balloon_escape",
-    "beachball_bounce"
+    "beachball_bounce",
+    "robot_vacuum"
   ],
   "scenario_cycle": 1,
-  "counter": 20,
+  "counter": 21,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -69,6 +72,12 @@
       "scenario_id": "beachball_bounce",
       "text": "Orbit served a beach ball like a champion. He swings and sends the ball sailing over the sand. A gust sends the ball looping back from behind him. It bonks his head and drops neatly into his hands. That counts as a two-touch play.",
       "recorded_at": "2026-12-20T04:46:38.161441+00:00"
+    },
+    {
+      "fingerprint": "086e87566276a87c5fd76234bc89752a07cae4b819b3773cb9ba632144f0ab5b",
+      "scenario_id": "robot_vacuum",
+      "text": "The robot vacuum looked harmless from across the room. He places the charging dock beside the sofa. It chases the sock Orbit was about to pick up. Orbit escapes, but the robot proudly parks on his slipper. I am not part of the floor.",
+      "recorded_at": "2026-12-20T04:50:21.911758+00:00"
     }
   ],
   "reservations": {
@@ -87,6 +96,14 @@
       "status": "published",
       "updated_at": "2026-12-20T04:47:27.656346+00:00",
       "video_id": "uom0Q-hKRIA"
+    },
+    "97946ac1308e0f137945": {
+      "title": "Orbit's Big Moment: The Robot Vacuum Chase 😂 #Shorts | Slapstick Orbit",
+      "scenario_id": "robot_vacuum",
+      "fingerprint": "086e87566276a87c5fd76234bc89752a07cae4b819b3773cb9ba632144f0ab5b",
+      "status": "published",
+      "updated_at": "2026-12-20T04:51:17.563301+00:00",
+      "video_id": "nPg--33WQYM"
     }
   }
 }
