@@ -23,7 +23,8 @@
     "97946ac1308e0f137945",
     "a36bdc353edb4e9b4535",
     "b0a227e4c15397e832e6",
-    "fff8ea038231c7dd2648"
+    "fff8ea038231c7dd2648",
+    "fd6008272d6e358a6435"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -49,7 +50,8 @@
     "086e87566276a87c5fd76234bc89752a07cae4b819b3773cb9ba632144f0ab5b",
     "52f2717d15487ee8a392d30eade456a958d7553ba098ec255c7923189e469ce8",
     "e7331a2ac2c98f229414bf82ff9a4acfcf1adbb358064c1aeb4ff2654e2c1871",
-    "6aa07c4b520e128d0fe13802d39443e38530e329464714a2c07f1181a0a6d425"
+    "6aa07c4b520e128d0fe13802d39443e38530e329464714a2c07f1181a0a6d425",
+    "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -60,10 +62,11 @@
     "robot_vacuum",
     "selfie_slip",
     "elevator_button",
-    "car_wash"
+    "car_wash",
+    "snowball_roll"
   ],
   "scenario_cycle": 1,
-  "counter": 24,
+  "counter": 25,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -105,6 +108,12 @@
       "scenario_id": "car_wash",
       "text": "A tiny smudge was about to become a huge project. He points at the spot and prepares for a quick clean. Foam cannons fire from every side at once. The foam clears and Orbit is sparkling clean. I may have over-cleaned.",
       "recorded_at": "2026-12-20T13:46:05.748165+00:00"
+    },
+    {
+      "fingerprint": "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49",
+      "scenario_id": "snowball_roll",
+      "text": "Orbit had one simple winter plan. He kneels down and pats the snow into shape. The ball gathers snow faster than Orbit can chase it. Orbit stands up covered in snow and looks like the snowman. I only wanted a tiny one.",
+      "recorded_at": "2026-12-20T15:30:32.085398+00:00"
     }
   ],
   "reservations": {
@@ -155,6 +164,14 @@
       "status": "published",
       "updated_at": "2026-12-20T13:46:59.213835+00:00",
       "video_id": "1CkhWK6vfHE"
+    },
+    "fd6008272d6e358a6435": {
+      "title": "When The Snowball That Got Away Goes Wrong 😂 #Shorts | Slapstick Orbit",
+      "scenario_id": "snowball_roll",
+      "fingerprint": "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49",
+      "status": "published",
+      "updated_at": "2026-12-20T15:31:19.854244+00:00",
+      "video_id": "8oAlpOm1bvs"
     }
   }
 }
