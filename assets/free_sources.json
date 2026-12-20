@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Kenney",
+    "url": "https://kenney.nl/assets",
+    "use": "2D props, sprites, tiles, backgrounds, particles",
+    "license_note": "Check each pack page and included LICENSE.txt; many asset packs are CC0."
+  },
+  {
+    "name": "OpenGameArt",
+    "url": "https://opengameart.org/",
+    "use": "2D backgrounds, sprites, tilesets, effects",
+    "license_note": "Per-item licenses vary. Record exact author, title, source URL and license."
+  },
+  {
+    "name": "Freesound",
+    "url": "https://freesound.org/",
+    "use": "Sound effects and ambience",
+    "license_note": "Per-sound licenses vary. For monetized use, prefer CC0 or CC-BY; reject NC/ND."
+  },
+  {
+    "name": "Google Fonts",
+    "url": "https://fonts.google.com/",
+    "use": "Caption fonts",
+    "license_note": "Check the family license; preserve OFL license text where applicable."
+  },
+  {
+    "name": "Piper TTS",
+    "url": "https://github.com/OHF-Voice/piper1-gpl",
+    "use": "Optional neural voice",
+    "license_note": "Check software and each individual model/voice license; not bundled or auto-downloaded."
+  },
+  {
+    "name": "eSpeak NG",
+    "url": "https://github.com/espeak-ng/espeak-ng",
+    "use": "Offline fallback voice",
+    "license_note": "Installed by the workflow; synthetic voice, less natural than human narration."
+  }
+]

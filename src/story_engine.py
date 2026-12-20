@@ -3,7 +3,8 @@
 Each story remains attached to an authored scene/action so visuals match narration.
 It produces a very large finite combination space and rejects used fingerprints.
 """
-import hashlib, json, random
+import hashlib, json, random, re
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,9 +27,15 @@ SCENARIOS = [
  {"id":"magnet_mess","location":"workshop","prop":"magnet","action":"magnet","title":"The Super Magnet Mistake","hook":"Orbit found a magnet marked SUPER STRONG.","setup":"He tests it with one tiny screw.","escalation":"Every metal object in the workshop zips toward him.","payoff":"Orbit is covered in tools like a walking toolbox.","dialogue":"I am now a hardware store.","voice":["Orbit found a super strong magnet.","One tiny screw stuck to it.","Then every tool in the room joined in.","Orbit became a walking hardware store."]},
  {"id":"arcade_prize","location":"arcade","prop":"claw","action":"arcade","title":"The Claw Machine Challenge","hook":"Orbit was one coin away from the perfect prize.","setup":"He carefully guides the claw above the toy.","escalation":"The claw grabs his own sneaker lace instead.","payoff":"The machine lifts Orbit just a few inches off the floor.","dialogue":"I won? I think I won.","voice":["Orbit tried the claw machine one last time.","The claw lined up perfectly.","It grabbed something. Not the prize.","Orbit's sneaker was the prize."]},
  {"id":"car_wash","location":"car_wash","prop":"soap","action":"carwash","title":"The Unexpected Car Wash","hook":"Orbit wanted to clean one tiny spot.","setup":"He presses the big green wash button.","escalation":"Foam blasts everywhere and covers the whole scene.","payoff":"The foam clears. Orbit is sparkling clean, holding the tiny sponge.","dialogue":"Good enough. Brand new.","voice":["Orbit wanted to clean one tiny spot.","He pressed the wash button.","A mountain of foam covered everything.","The spot is gone. So is Orbit."]},
+{'id': 'skateboard_wobble', 'location': 'skatepark', 'prop': 'skateboard', 'action': 'skateboard', 'title': 'The Skateboard Confidence Test', 'hook': 'Orbit decided he was ready for one smooth skateboard trick.', 'setup': 'He places one sneaker on the board and takes a careful push.', 'escalation': 'The board rolls faster than expected toward a small ramp.', 'payoff': 'Orbit lands safely, but the skateboard rolls away without him.', 'dialogue': 'I meant to do that.', 'voice': ['Orbit decided he was ready for one smooth skateboard trick.', 'He places one sneaker on the board and takes a careful push.', 'The board rolls faster than expected toward a small ramp.', 'Orbit lands safely, but the skateboard rolls away without him.', 'I meant to do that.']},
+{'id': 'robot_vacuum', 'location': 'living_room', 'prop': 'robot_vacuum', 'action': 'vacuum', 'title': 'The Robot Vacuum Chase', 'hook': 'Orbit thought the robot vacuum was his new cleaning assistant.', 'setup': 'He steps over it and goes back to relaxing.', 'escalation': 'The vacuum catches his loose shoelace and starts following him.', 'payoff': 'Orbit jumps onto the sofa while the vacuum proudly cleans one sneaker.', 'dialogue': 'At least one of us is productive.', 'voice': ['Orbit thought the robot vacuum was his new cleaning assistant.', 'He steps over it and goes back to relaxing.', 'The vacuum catches his loose shoelace and starts following him.', 'Orbit jumps onto the sofa while the vacuum proudly cleans one sneaker.', 'At least one of us is productive.']},
+{'id': 'museum_lasers', 'location': 'museum', 'prop': 'laser_grid', 'action': 'laser', 'title': 'The Museum Laser Maze', 'hook': 'Orbit promised not to touch anything in the museum.', 'setup': 'He carefully tiptoes toward one tiny display button.', 'escalation': 'A row of security lasers lights up around his sneakers.', 'payoff': 'Orbit escapes the maze, only to trigger the motion sensor with a sneeze.', 'dialogue': 'I was looking, not touching!', 'voice': ['Orbit promised not to touch anything in the museum.', 'He carefully tiptoes toward one tiny display button.', 'A row of security lasers lights up around his sneakers.', 'Orbit escapes the maze, only to trigger the motion sensor with a sneeze.', 'I was looking, not touching!']},
+{'id': 'photocopier', 'location': 'office', 'prop': 'copier', 'action': 'copier', 'title': 'The Photocopier Surprise', 'hook': 'Orbit needed one quick copy of a single page.', 'setup': 'He places the paper on the glass and presses start.', 'escalation': "The copier starts printing page after page with Orbit's surprised face.", 'payoff': 'The printer stops, leaving Orbit holding a stack taller than his head.', 'dialogue': 'I only asked for one!', 'voice': ['Orbit needed one quick copy of a single page.', 'He places the paper on the glass and presses start.', "The copier starts printing page after page with Orbit's surprised face.", 'The printer stops, leaving Orbit holding a stack taller than his head.', 'I only asked for one!']},
+{'id': 'snowball_roll', 'location': 'snowpark', 'prop': 'snowball', 'action': 'snowball', 'title': 'The Snowball That Got Away', 'hook': "Orbit wanted to build the world's tiniest snowman.", 'setup': 'He rolls one little snowball across the fresh snow.', 'escalation': 'The snowball picks up speed and grows into a giant rolling ball.', 'payoff': 'Orbit ducks at the last second and pops out wearing a snowman nose.', 'dialogue': 'That got out of hand.', 'voice': ["Orbit wanted to build the world's tiniest snowman.", 'He rolls one little snowball across the fresh snow.', 'The snowball picks up speed and grows into a giant rolling ball.', 'Orbit ducks at the last second and pops out wearing a snowman nose.', 'That got out of hand.']},
+{'id': 'coffee_machine', 'location': 'cafe', 'prop': 'coffee_machine', 'action': 'coffee', 'title': 'The Coffee Machine Volcano', 'hook': 'Orbit asked the cafe machine for one tiny espresso.', 'setup': 'He places a cup beneath the spout and presses the smallest button.', 'escalation': 'The milk frother erupts and sends foam across the counter.', 'payoff': 'Orbit emerges with a perfect foam mustache and an empty cup.', 'dialogue': 'I said a little foam!', 'voice': ['Orbit asked the cafe machine for one tiny espresso.', 'He places a cup beneath the spout and presses the smallest button.', 'The milk frother erupts and sends foam across the counter.', 'Orbit emerges with a perfect foam mustache and an empty cup.', 'I said a little foam!']}
 ]
 
-LOCATIONS = ["park","delivery_room","city_street","office_lobby","gym","supermarket","living_room","beach","building_lobby","rooftop","kitchen","office","workshop","arcade","car_wash"]
+LOCATIONS = ["park","delivery_room","city_street","office_lobby","gym","supermarket","living_room","beach","building_lobby","rooftop","kitchen","office","workshop","arcade","car_wash","skatepark","museum","snowpark","cafe"]
 OPENERS = [
  "You are not ready for this.","Orbit had exactly one job.","This looked easy. It was not.",
  "A normal day lasted about three seconds.","Orbit was feeling very confident.",
@@ -58,130 +65,456 @@ TITLE_STYLES = [
 
 # Action-matched alternate story beats. These change the script without changing
 # the underlying physical gag, so narration, prop animation and setting stay coherent.
-VARIANTS = {
- "selfie_slip": {
-  "hook":["Orbit wanted one flawless selfie.","Orbit found the perfect place for a profile picture.","Today was finally the day for Orbit's best photo."],
-  "setup":["He checks the camera, fixes his pose and starts the countdown.","He leans into the light and gives the camera a confident grin.","He holds perfectly still while the timer starts blinking."],
-  "escalation":["A banana peel slides into frame at the worst possible moment.","His sneaker meets a tiny yellow surprise on the pavement.","The countdown reaches zero just as his foot finds the peel."],
-  "payoff":["The selfie is flawless. Orbit is flat on the ground.","The camera captures a perfect smile and a spectacular slip.","The photo gets a million imaginary likes. His balance gets none."],
-  "dialogue":["At least the lighting was good.","Nailed the pose. Missed the floor.","Please crop out the pavement."]
- },
- "pizza_drone": {
-  "hook":["Orbit ordered dinner from a flying delivery drone.","Orbit trusted a drone with his extra-cheese pizza.","Dinner was arriving by air. What could possibly go wrong?"],
-  "setup":["The drone glides in and carefully lowers the warm pizza box.","A tiny delivery drone hovers above him with dinner on board.","Orbit reaches up as the drone lines up its delivery."],
-  "escalation":["A sudden wobble sends the pizza box on an unexpected flight.","The drone tilts and the pizza sails straight toward Orbit.","A gust catches the box and turns the delivery into a frisbee."],
-  "payoff":["The pizza lands on his head like the world's cheesiest helmet.","Orbit gets dinner delivered directly to his hair.","The pizza sticks on top of his head. Contactless delivery."],
-  "dialogue":["Well, at least it arrived hot.","Five stars for delivery. Zero for aim.","I ordered a pizza, not a hat."]
- },
- "umbrella_wind": {
-  "hook":["Orbit opened an umbrella under a perfectly clear sky.","Orbit thought an umbrella was a great fashion accessory.","There was not a cloud in sight when Orbit opened his umbrella."],
-  "setup":["He checks the forecast and proudly pops it open.","He gives the umbrella a spin and strikes a pose.","He looks up, sees blue sky and relaxes."],
-  "escalation":["A surprise gust catches the canopy and spins him around.","The wind turns the umbrella into a spinning propeller.","A blast of air yanks the umbrella in the opposite direction."],
-  "payoff":["He stops dizzy, holding the umbrella upside down.","The umbrella survives. Orbit's sense of direction does not.","Orbit is still standing, but now facing yesterday."],
-  "dialogue":["Forecast says: me.","I would like to unsubscribe from wind.","That was not in the weather app."]
- },
- "vending_snack": {
-  "hook":["Orbit spotted one snack in the vending machine.","Orbit only wanted a tiny afternoon snack.","A vending machine promised the easiest snack ever."],
-  "setup":["He taps the selection and watches the snack begin to drop.","He inserts a coin and presses the glowing button.","He leans close as the snack gets stuck above the tray."],
-  "escalation":["One gentle tap turns into a full negotiation with the machine.","The machine shakes, but every snack except his falls.","He presses the button again and the machine ignores him."],
-  "payoff":["The snack rolls out and stops just beyond his reach.","The machine keeps the snack. Orbit keeps the receipt.","He finally gets the snack, but it is the wrong one."],
-  "dialogue":["Worth every penny. Not.","I think the machine is laughing.","Customer service, please."]
- },
- "treadmill_speed": {
-  "hook":["Orbit chose beginner mode at the gym.","Orbit promised himself one easy treadmill session.","Today, Orbit was going to become a fitness legend."],
-  "setup":["He steps on carefully and gives a confident thumbs-up.","He starts with a tiny jog and checks his reflection.","He presses start and takes one brave step."],
-  "escalation":["The speed climbs until his legs become a blur.","The belt accelerates while Orbit tries to look casual.","The treadmill turns a warm-up into a sprint challenge."],
-  "payoff":["The belt stops, but Orbit keeps running in place.","He steps off and his legs are still in workout mode.","The machine stops. Orbit needs another minute."],
-  "dialogue":["I meant to do cardio.","Please set it to standing.","New personal best. Probably."]
- },
- "cart_runaway": {
-  "hook":["Orbit went shopping for exactly one item.","Orbit promised he would be in and out of the supermarket.","The shopping trip started with one very obedient cart."],
-  "setup":["He puts his item in the cart and turns around for a second.","He checks the list while holding the cart handle.","He reaches for one shelf item and lets go."],
-  "escalation":["The cart rolls away and Orbit sprints after it.","The cart picks up speed down the aisle like it has plans.","A tiny slope sends the cart on its own shopping trip."],
-  "payoff":["The cart stops, but Orbit slides right past it.","He catches the cart just as it reaches the checkout.","The cart returns. Orbit does not know how."],
-  "dialogue":["I found the express lane!","That cart needs a driving license.","One item. A thousand steps."]
- },
- "remote_pause": {
-  "hook":["Orbit found a remote with one mysterious button.","Orbit discovered a remote that did not come with instructions.","The TV remote had one button Orbit had never seen."],
-  "setup":["He points it at the screen and presses carefully.","He tests the button while watching the TV.","He gives the remote a confident click."],
-  "escalation":["Everything freezes except Orbit's blinking eyes.","The room pauses while Orbit is still mid-celebration.","Even the clock stops, but Orbit keeps moving."],
-  "payoff":["He presses again and gets stuck in a dramatic pose.","The TV unfreezes, but Orbit's arms stay frozen.","He finally finds the button that says undo."],
-  "dialogue":["I need a better remote.","Is there a return policy?","Pause my embarrassment too."]
- },
- "beachball_bounce": {
-  "hook":["Orbit served a beach ball like a champion.","Orbit was ready to dominate the beach-ball championship.","One sunny afternoon, Orbit challenged a beach ball."],
-  "setup":["He swings and sends the ball sailing over the sand.","He takes a dramatic run-up and taps the ball skyward.","He lines up the perfect shot beside the waves."],
-  "escalation":["A gust sends the ball looping back from behind him.","The ball disappears, then returns like a boomerang.","A bounce off a beach umbrella sends it straight back."],
-  "payoff":["It bonks his head and drops neatly into his hands.","Orbit catches it after his head gets the first touch.","The ball lands in his arms. His hair is now beach-shaped."],
-  "dialogue":["I planned that. Obviously.","That counts as a two-touch play.","The ball and I have an understanding."]
- },
- "elevator_button": {
-  "hook":["Orbit pressed the elevator button exactly once.","Orbit was trying to get upstairs without drama.","The elevator lobby looked peaceful. Then Orbit arrived."],
-  "setup":["The button lights up and he waits politely.","He checks the floor number and stands back.","He gives the button one careful tap."],
-  "escalation":["Every floor starts dinging as the elevator gets confused.","The lights flash like a very small disco.","The elevator seems to stop at every floor except his."],
-  "payoff":["The doors open behind him while he faces the wrong way.","The elevator arrives, but Orbit has walked past it.","He finally gets in after the doors close once."],
-  "dialogue":["I was testing the building.","Is this the scenic route?","Going up. Eventually."]
- },
- "balloon_escape": {
-  "hook":["Orbit tied a balloon to his wrist for good luck.","Orbit thought one balloon would make a perfect accessory.","A balloon looked harmless until Orbit held the string."],
-  "setup":["He poses proudly against the skyline.","He gives the balloon a little wave.","He ties the string carefully and smiles at the camera."],
-  "escalation":["The balloon pulls his arm up and lifts him onto his toes.","A gust tugs the string and steals his balance.","The balloon rises, taking his hat along for the ride."],
-  "payoff":["The string slips free and the balloon escapes with his hat.","Orbit keeps the string. The balloon keeps the style.","The balloon floats away while Orbit salutes his hat."],
-  "dialogue":["At least it has style.","Come back, tiny sky thief!","That hat had a good run."]
- },
- "toaster_pop": {
-  "hook":["Orbit put breakfast in the toaster and waited.","Orbit thought toast was the safest meal to make.","Two slices of bread were about to change his morning."],
-  "setup":["The toaster starts rumbling like a tiny engine.","He leans closer as the toaster clicks and vibrates.","He checks the timer and waits for the pop."],
-  "escalation":["Both slices launch into the air like rockets.","The toast shoots upward with surprising enthusiasm.","One slice flies left and the other heads for Orbit."],
-  "payoff":["One slice lands in his hand. The other lands on his head.","Breakfast is served, including a toast hat.","Orbit catches one slice and wears the other."],
-  "dialogue":["Breakfast and a new hairstyle.","That is one way to butter up.","I asked for toast, not takeoff."]
- },
- "office_chair": {
-  "hook":["Orbit bought a smart rolling office chair.","Orbit was ready to sit down and be productive.","The new office chair looked extremely comfortable."],
-  "setup":["He lines it up and bends his knees to sit.","He checks the height and backs up carefully.","He takes aim and lowers himself toward the seat."],
-  "escalation":["The chair rolls away every time he gets close.","The wheels move just as he bends his knees.","The chair keeps escaping by exactly one step."],
-  "payoff":["Orbit sits on the floor and the chair rolls back to him.","He finally catches the chair, but it is facing backwards.","The chair stops only after Orbit gives up."],
-  "dialogue":["The floor is ergonomic.","I will stand for the rest of the meeting.","That chair has commitment issues."]
- },
- "magnet_mess": {
-  "hook":["Orbit found a magnet marked SUPER STRONG.","Orbit wanted to test a mysterious workshop magnet.","A tiny magnet promised a very big result."],
-  "setup":["He tests it with one tiny screw.","He holds it near a single metal washer.","He gives the magnet a careful tap."],
-  "escalation":["Every metal tool in the workshop starts flying toward him.","Screws, wrenches and bolts begin sticking to the magnet.","The workbench rattles as metal objects slide across it."],
-  "payoff":["Orbit is covered in tools like a walking toolbox.","He ends up wearing half the workshop.","The magnet works perfectly. A little too perfectly."],
-  "dialogue":["I am now a hardware store.","Do I get employee discount?","Next time, read the label."]
- },
- "arcade_prize": {
-  "hook":["Orbit was one coin away from the perfect arcade prize.","Orbit had one last try at the claw machine.","The arcade claw machine looked easy. Orbit disagreed."],
-  "setup":["He carefully guides the claw above the toy.","He lines up the claw and holds his breath.","He presses the button with championship confidence."],
-  "escalation":["The claw grabs his sneaker lace instead of the prize.","The claw closes around something much closer than the toy.","The machine lifts the wrong target: Orbit's shoe."],
-  "payoff":["Orbit rises a few inches off the floor by his shoelace.","The prize stays put while Orbit gets a ride.","He wins a free shoe inspection."],
-  "dialogue":["I won? I think I won.","Please count that as a prize.","Best arcade ride ever."]
- },
- "car_wash": {
-  "hook":["Orbit wanted to clean one tiny spot.","Orbit found the big green car-wash button.","A tiny smudge was about to become a huge project."],
-  "setup":["He presses the wash button and holds a tiny sponge.","He steps into the wash bay with one careful wipe.","He points at the spot and prepares for a quick clean."],
-  "escalation":["Foam blasts everywhere and covers the whole scene.","The wash jets turn on at full power.","A wall of bubbles swallows Orbit from head to toe."],
-  "payoff":["The foam clears and Orbit is sparkling clean.","The spot is gone, along with every other visible detail.","Orbit emerges polished, holding the tiny sponge."],
-  "dialogue":["Good enough. Brand new.","I may have over-cleaned.","Five stars for bubbles."]
- }
+VARIANTS = {'selfie_slip': {'hook': ['Orbit wanted one flawless selfie.',
+                          'Orbit found the perfect place for a profile picture.',
+                          "Today was finally the day for Orbit's best photo.",
+                          'Orbit spotted a sunny corner and declared it selfie territory.',
+                          'Orbit decided this park needed one perfect photo.'],
+                 'setup': ['He checks the camera, fixes his pose and starts the countdown.',
+                           'He leans into the light and gives the camera a confident grin.',
+                           'He holds perfectly still while the timer starts blinking.',
+                           'He raises his phone, finds his good side and starts the timer.',
+                           'He checks the frame twice, then gives the camera a champion smile.'],
+                 'escalation': ['A banana peel slides into frame at the worst possible moment.',
+                                'His sneaker meets a tiny yellow surprise on the pavement.',
+                                'The countdown reaches zero just as his foot finds the peel.',
+                                'A banana peel glides into his path like it planned the whole thing.',
+                                'His back foot lands on the peel just as the camera flashes.'],
+                 'payoff': ['The selfie is flawless. Orbit is flat on the ground.',
+                            'The camera captures a perfect smile and a spectacular slip.',
+                            'The photo gets a million imaginary likes. His balance gets none.',
+                            'The phone captures the exact moment his feet leave the ground.',
+                            "The best selfie of the day is a close-up of Orbit's surprise."],
+                 'dialogue': ['At least the lighting was good.',
+                              'Nailed the pose. Missed the floor.',
+                              'Please crop out the pavement.',
+                              'At least the phone survived.',
+                              'That is going straight to my blooper reel.']},
+ 'pizza_drone': {'hook': ['Orbit ordered dinner from a flying delivery drone.',
+                          'Orbit trusted a drone with his extra-cheese pizza.',
+                          'Dinner was arriving by air. What could possibly go wrong?',
+                          'Orbit chose express pizza delivery: straight from the sky.',
+                          'A tiny drone promised Orbit a no-contact pizza delivery.'],
+                 'setup': ['The drone glides in and carefully lowers the warm pizza box.',
+                           'A tiny delivery drone hovers above him with dinner on board.',
+                           'Orbit reaches up as the drone lines up its delivery.',
+                           'The drone hovers overhead and lowers its little delivery box.',
+                           'Orbit steps onto the landing mark and reaches for dinner.'],
+                 'escalation': ['A sudden wobble sends the pizza box on an unexpected flight.',
+                                'The drone tilts and the pizza sails straight toward Orbit.',
+                                'A gust catches the box and turns the delivery into a frisbee.',
+                                'The rotor wash flips the box lid and sends the pizza sailing.',
+                                'The drone corrects its position a little too aggressively.'],
+                 'payoff': ["The pizza lands on his head like the world's cheesiest helmet.",
+                            'Orbit gets dinner delivered directly to his hair.',
+                            'The pizza sticks on top of his head. Contactless delivery.',
+                            'A warm pizza box settles on Orbit like a giant dinner cap.',
+                            "The pizza arrives safely. Orbit's hairstyle does not."],
+                 'dialogue': ['Well, at least it arrived hot.',
+                              'Five stars for delivery. Zero for aim.',
+                              'I ordered a pizza, not a hat.',
+                              'I should have ordered pickup.',
+                              'That is what I call a topping delivery.']},
+ 'umbrella_wind': {'hook': ['Orbit opened an umbrella under a perfectly clear sky.',
+                            'Orbit thought an umbrella was a great fashion accessory.',
+                            'There was not a cloud in sight when Orbit opened his umbrella.',
+                            'Orbit packed an umbrella for a day with absolutely no rain.',
+                            'Orbit wanted to test his new windproof umbrella.'],
+                   'setup': ['He checks the forecast and proudly pops it open.',
+                             'He gives the umbrella a spin and strikes a pose.',
+                             'He looks up, sees blue sky and relaxes.',
+                             'He flicks it open and checks that every spoke is straight.',
+                             'He plants his feet and poses like a weather presenter.'],
+                   'escalation': ['A surprise gust catches the canopy and spins him around.',
+                                  'The wind turns the umbrella into a spinning propeller.',
+                                  'A blast of air yanks the umbrella in the opposite direction.',
+                                  'A sideways gust turns the umbrella inside out.',
+                                  'The wind grabs the handle and spins Orbit like a signpost.'],
+                   'payoff': ['He stops dizzy, holding the umbrella upside down.',
+                              "The umbrella survives. Orbit's sense of direction does not.",
+                              'Orbit is still standing, but now facing yesterday.',
+                              'Orbit lands facing the wrong direction with the umbrella still open.',
+                              'The umbrella wins the tug-of-war and keeps spinning.'],
+                   'dialogue': ['Forecast says: me.',
+                                'I would like to unsubscribe from wind.',
+                                'That was not in the weather app.',
+                                'I am moving somewhere indoors.',
+                                'Next time, I am wearing a helmet.']},
+ 'vending_snack': {'hook': ['Orbit spotted one snack in the vending machine.',
+                            'Orbit only wanted a tiny afternoon snack.',
+                            'A vending machine promised the easiest snack ever.',
+                            'Orbit found a vending machine with one snack left.',
+                            "Orbit's snack break depended on one glowing button."],
+                   'setup': ['He taps the selection and watches the snack begin to drop.',
+                             'He inserts a coin and presses the glowing button.',
+                             'He leans close as the snack gets stuck above the tray.',
+                             'He taps the glass and watches the snack wobble above the tray.',
+                             'He feeds the machine a coin and waits for the little spiral.'],
+                   'escalation': ['One gentle tap turns into a full negotiation with the machine.',
+                                  'The machine shakes, but every snack except his falls.',
+                                  'He presses the button again and the machine ignores him.',
+                                  'The snack gets stuck while the machine flashes a cheerful error.',
+                                  'The machine drops three other snacks, but not the one he chose.'],
+                   'payoff': ['The snack rolls out and stops just beyond his reach.',
+                              'The machine keeps the snack. Orbit keeps the receipt.',
+                              'He finally gets the snack, but it is the wrong one.',
+                              'The snack finally falls, bounces out and rolls away.',
+                              'Orbit catches the snack after it escapes the tray.'],
+                   'dialogue': ['Worth every penny. Not.',
+                                'I think the machine is laughing.',
+                                'Customer service, please.',
+                                'I paid for a snack, not a workout.',
+                                'This machine needs a manager.']},
+ 'treadmill_speed': {'hook': ['Orbit chose beginner mode at the gym.',
+                              'Orbit promised himself one easy treadmill session.',
+                              'Today, Orbit was going to become a fitness legend.',
+                              'Orbit signed up for a gentle five-minute jog.',
+                              'Orbit promised himself he would not touch the speed button.'],
+                     'setup': ['He steps on carefully and gives a confident thumbs-up.',
+                               'He starts with a tiny jog and checks his reflection.',
+                               'He presses start and takes one brave step.',
+                               'He steps on, adjusts his posture and starts at a walk.',
+                               'He gives the treadmill a careful thumbs-up.'],
+                     'escalation': ['The speed climbs until his legs become a blur.',
+                                    'The belt accelerates while Orbit tries to look casual.',
+                                    'The treadmill turns a warm-up into a sprint challenge.',
+                                    "The belt speeds up while Orbit's shoes scramble to keep up.",
+                                    'The display climbs faster than Orbit can read it.'],
+                     'payoff': ['The belt stops, but Orbit keeps running in place.',
+                                'He steps off and his legs are still in workout mode.',
+                                'The machine stops. Orbit needs another minute.',
+                                'He leaps off, but his legs keep jogging on the floor.',
+                                'The belt stops and Orbit is still doing tiny running steps.'],
+                     'dialogue': ['I meant to do cardio.',
+                                  'Please set it to standing.',
+                                  'New personal best. Probably.',
+                                  'That counts as a personal record.',
+                                  'I am switching to stretching.']},
+ 'cart_runaway': {'hook': ['Orbit went shopping for exactly one item.',
+                           'Orbit promised he would be in and out of the supermarket.',
+                           'The shopping trip started with one very obedient cart.',
+                           'Orbit promised to buy only one thing at the supermarket.',
+                           'Orbit found a shopping cart with suspiciously smooth wheels.'],
+                  'setup': ['He puts his item in the cart and turns around for a second.',
+                            'He checks the list while holding the cart handle.',
+                            'He reaches for one shelf item and lets go.',
+                            'He puts one item in the basket and checks his list.',
+                            'He parks the cart neatly beside the cereal aisle.'],
+                  'escalation': ['The cart rolls away and Orbit sprints after it.',
+                                 'The cart picks up speed down the aisle like it has plans.',
+                                 'A tiny slope sends the cart on its own shopping trip.',
+                                 'A loose wheel points downhill and the cart takes off.',
+                                 'The cart rolls past the checkout while Orbit chases.'],
+                  'payoff': ['The cart stops, but Orbit slides right past it.',
+                             'He catches the cart just as it reaches the checkout.',
+                             'The cart returns. Orbit does not know how.',
+                             'Orbit grabs the handle just before the cart hits a display.',
+                             'The cart stops in the perfect place. Orbit does not.'],
+                  'dialogue': ['I found the express lane!',
+                               'That cart needs a driving license.',
+                               'One item. A thousand steps.',
+                               'That was an express shopping trip.',
+                               'I am walking home.']},
+ 'remote_pause': {'hook': ['Orbit found a remote with one mysterious button.',
+                           'Orbit discovered a remote that did not come with instructions.',
+                           'The TV remote had one button Orbit had never seen.',
+                           'Orbit found a universal remote with a mystery mode.',
+                           'Orbit wanted to pause a show without leaving the couch.'],
+                  'setup': ['He points it at the screen and presses carefully.',
+                            'He tests the button while watching the TV.',
+                            'He gives the remote a confident click.',
+                            'He points the remote at the television and presses the blue key.',
+                            'He tests the new remote from three different angles.'],
+                  'escalation': ["Everything freezes except Orbit's blinking eyes.",
+                                 'The room pauses while Orbit is still mid-celebration.',
+                                 'Even the clock stops, but Orbit keeps moving.',
+                                 'The whole room freezes while Orbit is mid-blink.',
+                                 "Even the moving curtains stop, but Orbit's finger keeps twitching."],
+                  'payoff': ['He presses again and gets stuck in a dramatic pose.',
+                             "The TV unfreezes, but Orbit's arms stay frozen.",
+                             'He finally finds the button that says undo.',
+                             'He unfreezes the room and finds himself stuck in a dramatic pose.',
+                             'The show resumes, but Orbit is still frozen like a statue.'],
+                  'dialogue': ['I need a better remote.',
+                               'Is there a return policy?',
+                               'Pause my embarrassment too.',
+                               'That feature needs a warning label.',
+                               'I am never pressing that again.']},
+ 'beachball_bounce': {'hook': ['Orbit served a beach ball like a champion.',
+                               'Orbit was ready to dominate the beach-ball championship.',
+                               'One sunny afternoon, Orbit challenged a beach ball.',
+                               'Orbit challenged the beach ball to a championship rally.',
+                               'Orbit spotted a colorful beach ball and planned one perfect serve.'],
+                      'setup': ['He swings and sends the ball sailing over the sand.',
+                                'He takes a dramatic run-up and taps the ball skyward.',
+                                'He lines up the perfect shot beside the waves.',
+                                'He takes two steps back, plants one sneaker and winds up.',
+                                'He bounces the ball once and lines up the kick.'],
+                      'escalation': ['A gust sends the ball looping back from behind him.',
+                                     'The ball disappears, then returns like a boomerang.',
+                                     'A bounce off a beach umbrella sends it straight back.',
+                                     'The ball sails toward the umbrella and ricochets back at him.',
+                                     'A gust curves the ball around the umbrella and sends it home.'],
+                      'payoff': ['It bonks his head and drops neatly into his hands.',
+                                 'Orbit catches it after his head gets the first touch.',
+                                 'The ball lands in his arms. His hair is now beach-shaped.',
+                                 'The ball bonks Orbit, then drops right into his waiting hands.',
+                                 'Orbit catches the rebound after his head gets the first touch.'],
+                      'dialogue': ['I planned that. Obviously.',
+                                   'That counts as a two-touch play.',
+                                   'The ball and I have an understanding.',
+                                   'I meant to do that.',
+                                   'That was a very advanced return.']},
+ 'elevator_button': {'hook': ['Orbit pressed the elevator button exactly once.',
+                              'Orbit was trying to get upstairs without drama.',
+                              'The elevator lobby looked peaceful. Then Orbit arrived.',
+                              'Orbit needed one quiet elevator ride to the top floor.',
+                              'Orbit found a lobby button with far too many lights.'],
+                     'setup': ['The button lights up and he waits politely.',
+                               'He checks the floor number and stands back.',
+                               'He gives the button one careful tap.',
+                               'He presses the call button and steps neatly behind the line.',
+                               'He checks the floor display and waits with perfect patience.'],
+                     'escalation': ['Every floor starts dinging as the elevator gets confused.',
+                                    'The lights flash like a very small disco.',
+                                    'The elevator seems to stop at every floor except his.',
+                                    'The elevator dings on every floor except his.',
+                                    'The floor numbers race up and down like a scoreboard.'],
+                     'payoff': ['The doors open behind him while he faces the wrong way.',
+                                'The elevator arrives, but Orbit has walked past it.',
+                                'He finally gets in after the doors close once.',
+                                'The doors open behind Orbit while he is still facing forward.',
+                                'The elevator arrives, but Orbit has wandered to the stairs.'],
+                     'dialogue': ['I was testing the building.',
+                                  'Is this the scenic route?',
+                                  'Going up. Eventually.',
+                                  'I think I need directions.',
+                                  'At least I got my steps in.']},
+ 'balloon_escape': {'hook': ['Orbit tied a balloon to his wrist for good luck.',
+                             'Orbit thought one balloon would make a perfect accessory.',
+                             'A balloon looked harmless until Orbit held the string.',
+                             'Orbit bought a balloon as a tiny celebration.',
+                             'Orbit thought a helium balloon would make a perfect photo prop.'],
+                    'setup': ['He poses proudly against the skyline.',
+                              'He gives the balloon a little wave.',
+                              'He ties the string carefully and smiles at the camera.',
+                              'He ties the string around one finger and waves at the camera.',
+                              'He holds the balloon carefully against the skyline.'],
+                    'escalation': ['The balloon pulls his arm up and lifts him onto his toes.',
+                                   'A gust tugs the string and steals his balance.',
+                                   'The balloon rises, taking his hat along for the ride.',
+                                   'A gust pulls the string tight and lifts his arm skyward.',
+                                   'The balloon catches a breeze and tugs Orbit onto his toes.'],
+                    'payoff': ['The string slips free and the balloon escapes with his hat.',
+                               'Orbit keeps the string. The balloon keeps the style.',
+                               'The balloon floats away while Orbit salutes his hat.',
+                               'The string slips loose and the balloon floats away with his cap.',
+                               'Orbit saves the string but loses the balloon and his hat.'],
+                    'dialogue': ['At least it has style.',
+                                 'Come back, tiny sky thief!',
+                                 'That hat had a good run.',
+                                 'Bring back my hat!',
+                                 'That balloon owes me an apology.']},
+ 'toaster_pop': {'hook': ['Orbit put breakfast in the toaster and waited.',
+                          'Orbit thought toast was the safest meal to make.',
+                          'Two slices of bread were about to change his morning.',
+                          'Orbit decided breakfast should be quick and simple.',
+                          'Orbit wanted two slices of perfectly golden toast.'],
+                 'setup': ['The toaster starts rumbling like a tiny engine.',
+                           'He leans closer as the toaster clicks and vibrates.',
+                           'He checks the timer and waits for the pop.',
+                           'He slides the bread into the toaster and waits for the click.',
+                           'He stands back and watches the timer count down.'],
+                 'escalation': ['Both slices launch into the air like rockets.',
+                                'The toast shoots upward with surprising enthusiasm.',
+                                'One slice flies left and the other heads for Orbit.',
+                                'The toaster pops both slices higher than expected.',
+                                'One slice launches forward while the other spins above him.'],
+                 'payoff': ['One slice lands in his hand. The other lands on his head.',
+                            'Breakfast is served, including a toast hat.',
+                            'Orbit catches one slice and wears the other.',
+                            'One slice lands on his plate and the other becomes a hat.',
+                            'Breakfast is ready, including an accidental toast helmet.'],
+                 'dialogue': ['Breakfast and a new hairstyle.',
+                              'That is one way to butter up.',
+                              'I asked for toast, not takeoff.',
+                              'Extra crispy. Extra surprising.',
+                              'I am calling that a balanced breakfast.']},
+ 'office_chair': {'hook': ['Orbit bought a smart rolling office chair.',
+                           'Orbit was ready to sit down and be productive.',
+                           'The new office chair looked extremely comfortable.',
+                           'Orbit rolled his new chair into the perfect position.',
+                           'Orbit wanted to sit down before his coffee got cold.'],
+                  'setup': ['He lines it up and bends his knees to sit.',
+                            'He checks the height and backs up carefully.',
+                            'He takes aim and lowers himself toward the seat.',
+                            'He lines up the seat, checks the wheels and bends his knees.',
+                            'He reaches for the armrests and carefully lowers himself.'],
+                  'escalation': ['The chair rolls away every time he gets close.',
+                                 'The wheels move just as he bends his knees.',
+                                 'The chair keeps escaping by exactly one step.',
+                                 'The chair rolls away at the exact moment he sits.',
+                                 'A tiny push sends the chair scooting across the office.'],
+                  'payoff': ['Orbit sits on the floor and the chair rolls back to him.',
+                             'He finally catches the chair, but it is facing backwards.',
+                             'The chair stops only after Orbit gives up.',
+                             'Orbit lands safely on the floor while the chair spins away.',
+                             'The chair returns after Orbit has already given up.'],
+                  'dialogue': ['The floor is ergonomic.',
+                               'I will stand for the rest of the meeting.',
+                               'That chair has commitment issues.',
+                               'The floor has better customer service.',
+                               'I am filing a complaint with the wheels.']},
+ 'magnet_mess': {'hook': ['Orbit found a magnet marked SUPER STRONG.',
+                          'Orbit wanted to test a mysterious workshop magnet.',
+                          'A tiny magnet promised a very big result.',
+                          'Orbit found a shiny magnet in the workshop drawer.',
+                          'Orbit wanted to see whether the warning label was serious.'],
+                 'setup': ['He tests it with one tiny screw.',
+                           'He holds it near a single metal washer.',
+                           'He gives the magnet a careful tap.',
+                           'He brings one little screw close to the magnet.',
+                           'He holds the magnet over a tray of harmless metal pieces.'],
+                 'escalation': ['Every metal tool in the workshop starts flying toward him.',
+                                'Screws, wrenches and bolts begin sticking to the magnet.',
+                                'The workbench rattles as metal objects slide across it.',
+                                'The tools begin sliding across the bench toward him.',
+                                'A wrench, two bolts and a ruler zip across the room.'],
+                 'payoff': ['Orbit is covered in tools like a walking toolbox.',
+                            'He ends up wearing half the workshop.',
+                            'The magnet works perfectly. A little too perfectly.',
+                            'Orbit ends up decorated with workshop tools from head to toe.',
+                            'The magnet works so well that Orbit becomes the display stand.'],
+                 'dialogue': ['I am now a hardware store.',
+                              'Do I get employee discount?',
+                              'Next time, read the label.',
+                              'I am returning this to the drawer.',
+                              'This is not what I meant by hands-free.']},
+ 'arcade_prize': {'hook': ['Orbit was one coin away from the perfect arcade prize.',
+                           'Orbit had one last try at the claw machine.',
+                           'The arcade claw machine looked easy. Orbit disagreed.',
+                           'Orbit saved one coin for one last claw-machine try.',
+                           'Orbit was sure the arcade machine owed him a prize.'],
+                  'setup': ['He carefully guides the claw above the toy.',
+                            'He lines up the claw and holds his breath.',
+                            'He presses the button with championship confidence.',
+                            'He moves the claw slowly over a plush toy.',
+                            'He leans left, then right, to line up the grab.'],
+                  'escalation': ['The claw grabs his sneaker lace instead of the prize.',
+                                 'The claw closes around something much closer than the toy.',
+                                 "The machine lifts the wrong target: Orbit's shoe.",
+                                 'The claw catches his loose sneaker lace instead of the toy.',
+                                 "The claw grips the end of Orbit's shoelace and starts lifting."],
+                  'payoff': ['Orbit rises a few inches off the floor by his shoelace.',
+                             'The prize stays put while Orbit gets a ride.',
+                             'He wins a free shoe inspection.',
+                             'Orbit rises a little while the toy stays exactly where it was.',
+                             'The machine gives Orbit a tiny ride and no prize.'],
+                  'dialogue': ['I won? I think I won.',
+                               'Please count that as a prize.',
+                               'Best arcade ride ever.',
+                               'Does this count as a win?',
+                               'At least the machine noticed me.']},
+ 'car_wash': {'hook': ['Orbit wanted to clean one tiny spot.',
+                       'Orbit found the big green car-wash button.',
+                       'A tiny smudge was about to become a huge project.',
+                       'Orbit wanted to clean a tiny splash off his shoes.',
+                       'Orbit discovered a self-service wash bay with one big button.'],
+              'setup': ['He presses the wash button and holds a tiny sponge.',
+                        'He steps into the wash bay with one careful wipe.',
+                        'He points at the spot and prepares for a quick clean.',
+                        'He grabs a sponge and presses the green start switch.',
+                        'He steps under the nozzle, expecting one gentle spray.'],
+              'escalation': ['Foam blasts everywhere and covers the whole scene.',
+                             'The wash jets turn on at full power.',
+                             'A wall of bubbles swallows Orbit from head to toe.',
+                             'Foam cannons fire from every side at once.',
+                             'A wall of bubbles covers Orbit before he can blink.'],
+              'payoff': ['The foam clears and Orbit is sparkling clean.',
+                         'The spot is gone, along with every other visible detail.',
+                         'Orbit emerges polished, holding the tiny sponge.',
+                         'The foam clears and Orbit shines like a freshly polished shoe.',
+                         'Orbit emerges spotless, still holding the unused sponge.'],
+              'dialogue': ['Good enough. Brand new.',
+                           'I may have over-cleaned.',
+                           'Five stars for bubbles.',
+                           'That was a little more than a rinse.',
+                           'At least I smell like lemons.']}}
+
+
+STOPWORDS = {
+    "a","an","the","to","of","and","or","for","on","in","at","as","is","it","he","his",
+    "she","they","then","with","from","by","up","down","just","one","very","this","that",
+    "was","were","be","are","we","i","you","my","your","me","him","but","so"
 }
+TITLE_STYLES = [
+    "{title}", "When {title} Goes Wrong", "Orbit's Worst Day: {title}",
+    "Wait Until You See: {title}", "One Tiny Problem: {title}",
+    "Orbit's Big Moment: {title}"
+]
+NEW_SCENARIO_VARIANTS = {'skateboard_wobble': {'hook': ['Orbit wanted to try one beginner skateboard trick.', 'Orbit watched one tutorial and felt like a pro.', 'Orbit borrowed a skateboard for exactly one minute.', 'Orbit thought the skatepark looked surprisingly easy.', 'Orbit decided a tiny ramp was nothing to worry about.'], 'setup': ['He checks the wheels, places one foot on the deck and pushes gently.', 'He bends his knees and gives the board a cautious kick.', 'He takes a deep breath and rolls toward the painted line.', 'He sets his stance and gives the board a small push.', 'He looks at the ramp, nods twice and starts rolling.'], 'escalation': ["The board shoots down the slope while Orbit's feet scramble to catch up.", 'A pebble sends the board wobbling sideways.', "The front wheels hit the ramp and Orbit's arms start windmilling.", 'The board turns faster than Orbit can turn his feet.', 'One tiny bump launches the board into an unexpected spin.'], 'payoff': ['Orbit lands on his feet as the board rolls away like it has a schedule.', 'The board stops perfectly. Orbit keeps rolling in his socks.', 'He makes it to the end of the ramp, backwards.', 'Orbit sticks the landing, then notices he is holding the board.', 'The trick works, but only because the board leaves first.'], 'dialogue': ['That counts as a first try.', 'I meant to dismount.', 'Ten out of ten for confidence.', 'The board needed more practice.', 'I am calling that a win.']}, 'robot_vacuum': {'hook': ['Orbit thought the robot vacuum was his new cleaning assistant.', 'Orbit left the little robot to handle one crumb.', 'The robot vacuum looked harmless from across the room.', 'Orbit pressed start and expected a quiet clean.', 'Orbit thought the vacuum was smart enough to avoid him.'], 'setup': ['He drops one crumb, points to it and gives the robot a thumbs-up.', 'He steps aside and watches the little machine start its route.', 'He stretches his legs while the vacuum quietly rolls past.', 'He places the charging dock beside the sofa.', "He bends down to inspect the robot's tiny sensor."], 'escalation': ['The robot catches his loose shoelace and follows every step.', "It mistakes Orbit's sneaker for a moving crumb.", 'The vacuum bumps his foot, turns around and returns for another pass.', 'It chases the sock Orbit was about to pick up.', 'The robot circles him until Orbit is doing a confused dance.'], 'payoff': ['Orbit jumps onto the sofa while the robot polishes one sneaker.', "The vacuum cleans a perfect circle around Orbit's feet.", 'Orbit escapes, but the robot proudly parks on his slipper.', 'The little machine finishes its route and gives Orbit a victory beep.', 'Orbit lifts both feet while the vacuum cleans under him.'], 'dialogue': ['At least one of us is productive.', 'I am not part of the floor.', 'It has a very personal cleaning plan.', 'That robot needs a day off.', 'I am moving to a house with a broom.']}, 'museum_lasers': {'hook': ['Orbit promised to be the quietest visitor in the museum.', 'Orbit spotted a shiny display behind a warning sign.', 'The museum guide said not to cross the laser line.', 'Orbit wanted one close look at the tiny exhibit.', 'Orbit thought the security system looked easy to avoid.'], 'setup': ['He tiptoes between the velvet ropes and keeps his hands behind his back.', 'He crouches and looks for a safe path across the gallery.', 'He leans closer to read the tiny label.', 'He takes one careful step toward the display case.', 'He checks the ceiling, floor and both walls.'], 'escalation': ['Red security beams switch on around his sneakers.', 'One beam sweeps across the floor and Orbit freezes mid-step.', 'A sensor blinks and the laser grid lights up like a maze.', 'The final beam moves exactly when Orbit tries to duck.', 'A tiny sneeze makes the sensor flash bright red.'], 'payoff': ['Orbit escapes the grid, then sets off the motion sensor with a sneeze.', 'He gets through safely but his shoelace triggers the final alarm.', 'The guard arrives just as Orbit bows to the display.', 'Orbit ends up standing perfectly still inside a beam-shaped outline.', 'He leaves the gallery with a laser-shaped shadow on his shirt.'], 'dialogue': ['I was looking, not touching!', 'That was a very quiet alarm.', 'I would like the safe route, please.', 'I promise the sneeze was an accident.', 'Does the museum have a gift shop for ninjas?']}, 'photocopier': {'hook': ['Orbit needed one copy before the office meeting.', 'Orbit promised to print just one page.', 'The office copier looked calm and friendly.', 'Orbit found the biggest copy button on the machine.', 'Orbit only had one sheet of paper to duplicate.'], 'setup': ['He places the page on the glass and presses the green button.', 'He lines up the paper, closes the lid and waits.', 'He selects one copy and double-checks the screen.', 'He taps the start button with a confident grin.', 'He steps back as the scanner light begins to move.'], 'escalation': ["The copier starts printing page after page with Orbit's surprised face.", 'The paper tray keeps feeding sheets without stopping.', 'The machine whirs faster every time Orbit presses cancel.', 'A fresh stack slides out and pushes the old stack onto the floor.', 'The copier starts producing copies of the copy button itself.'], 'payoff': ['Orbit holds a stack taller than his head and cannot see over it.', "The printer stops with one final sheet stuck to Orbit's sneaker.", 'Orbit finally gets one page, but it is the size of a wall.', "The paper stack topples and reveals Orbit's tiny original page.", 'He walks away with a paper cape made from misprints.'], 'dialogue': ['I only asked for one!', 'That is a lot of paperwork.', 'I am switching to handwriting.', 'The printer needs a lunch break.', 'Please stop making me famous.']}, 'snowball_roll': {'hook': ["Orbit wanted to build the world's tiniest snowman.", 'Orbit found a perfect patch of fresh snow.', 'Orbit decided to roll one little snowball.', 'The snow looked soft and harmless.', 'Orbit had one simple winter plan.'], 'setup': ['He rolls a tiny snowball between both hands.', 'He pushes the snowball gently across the path.', 'He packs a little snow around the first ball.', 'He kneels down and pats the snow into shape.', 'He steps back to admire his tiny snowman base.'], 'escalation': ['The snowball rolls downhill and grows with every turn.', 'A second layer sticks and turns the ball into a rolling giant.', 'The ball gathers snow faster than Orbit can chase it.', 'A little slope sends the snowball racing toward him.', 'The snowball bounces off a snowbank and returns twice as big.'], 'payoff': ['Orbit ducks at the last second and pops out wearing a carrot nose.', 'The giant snowball stops, leaving Orbit inside a snow cave.', 'Orbit escapes with a tiny snow cap and a huge snowball behind him.', "The ball passes him and builds the world's biggest snowman base.", 'Orbit stands up covered in snow and looks like the snowman.'], 'dialogue': ['That got out of hand.', 'I only wanted a tiny one.', 'Winter is taking this too far.', 'Next time, I am building indoors.', 'At least the snowman is impressive.']}, 'coffee_machine': {'hook': ['Orbit asked the cafe machine for one tiny espresso.', 'Orbit ordered a coffee with just a little foam.', 'The coffee machine looked easy enough to operate.', 'Orbit wanted a quiet coffee before work.', 'The barista machine had one button labelled EXTRA.'], 'setup': ['He places a cup beneath the spout and presses the smallest button.', 'He lines the cup up and waits for one short pour.', 'He checks the menu and chooses a tiny drink.', 'He taps the milk-froth control and steps back.', 'He holds the cup with both hands and smiles.'], 'escalation': ['The milk frother erupts and sends foam across the counter.', 'The espresso streams faster than the cup can fill.', 'The steam wand spins the cup in a tiny circle.', 'A mountain of foam rises over the rim.', 'The machine starts pouring into every cup on the counter.'], 'payoff': ['Orbit emerges with a perfect foam mustache and an empty cup.', 'The cup is full, but Orbit is covered in coffee foam.', 'He gets one tiny sip after cleaning the entire counter.', 'The machine stops with a foam cloud shaped like a hat.', 'Orbit walks away carrying a spoon-sized coffee.'], 'dialogue': ['I said a little foam!', 'That is a very strong latte.', 'I will just have water next time.', 'I need a tiny cup and a big towel.', 'It is art. Probably.']}}
+VARIANTS.update(NEW_SCENARIO_VARIANTS)
+
+WEATHER_BY_LOCATION = {
+    "beach":["clear","breezy","sparkles","mist"],
+    "park":["clear","breezy","light_rain","snow","autumn_leaves","mist","sparkles"],
+    "city_street":["clear","breezy","light_rain","snow","mist","sparkles"],
+    "rooftop":["clear","breezy","light_rain","snow","mist","sparkles"],
+    "delivery_room":["clear","breezy","mist","sparkles"],
+    "office_lobby":["clear","breezy","mist","sparkles"],
+    "gym":["clear","mist","sparkles"],
+    "supermarket":["clear","breezy","mist","sparkles"],
+    "living_room":["clear","mist","sparkles"],
+    "building_lobby":["clear","mist","sparkles"],
+    "kitchen":["clear","mist","sparkles"],
+    "office":["clear","mist","sparkles"],
+    "workshop":["clear","mist","sparkles"],
+    "arcade":["clear","mist","sparkles"],
+    "car_wash":["clear","breezy","mist","sparkles"],
+    "skatepark":["clear","breezy","light_rain","sunset","mist"],
+    "museum":["clear","mist","sparkles","night"],
+    "snowpark":["snow","mist","clear","sparkles"],
+    "cafe":["clear","mist","sparkles","breezy"]
+}
+TIME_OF_DAY = ["sunrise","day","golden_hour","sunset","night","neon"]
+SEASONS = ["spring","summer","autumn","winter"]
+CAMERA_MODES = ["gentle_push","drift_left","drift_right","reaction_punch","documentary"]
+
+def _normalize_script(text):
+    return re.sub(r"[^a-z0-9 ]","",text.lower()).split()
+
+def _similarity(a,b):
+    aa={w for w in _normalize_script(a) if w not in STOPWORDS}
+    bb={w for w in _normalize_script(b) if w not in STOPWORDS}
+    if not aa or not bb:
+        return 0.0
+    return len(aa&bb)/max(1,len(aa|bb))
 
 def _history():
     STATE.mkdir(exist_ok=True)
     if HISTORY_FILE.exists():
         try:
             data=json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
-            data.setdefault("episode_ids",[]); data.setdefault("story_fingerprints",[])
-            data.setdefault("scenario_ids",[]); data.setdefault("scenario_cycle",0); data.setdefault("counter",0)
+            data.setdefault("episode_ids",[])
+            data.setdefault("story_fingerprints",[])
+            data.setdefault("scenario_ids",[])
+            data.setdefault("scenario_cycle",0)
+            data.setdefault("counter",0)
+            data.setdefault("recent_scripts",[])
+            data.setdefault("reservations",{})
             return data
         except (OSError, ValueError, TypeError):
             raise RuntimeError("Episode history is corrupt. Restore state/episode_history.json before publishing.")
-    return {"episode_ids":[],"story_fingerprints":[],"scenario_ids":[],"scenario_cycle":0,"counter":0}
+    return {
+        "episode_ids":[],"story_fingerprints":[],"scenario_ids":[],
+        "scenario_cycle":0,"counter":0,"recent_scripts":[],"reservations":{}
+    }
 
 def make_episode(slot_key):
     hist=_history()
     used_ids=set(hist["episode_ids"])
     used_fp=set(hist["story_fingerprints"])
+    recent=[x.get("text","") for x in hist["recent_scripts"][-500:] if isinstance(x,dict)]
     counter=int(hist["counter"])
     seed=int(hashlib.sha256(slot_key.encode()).hexdigest()[:12],16)
     rng=random.Random(seed+counter)
@@ -195,7 +528,7 @@ def make_episode(slot_key):
     for idx in available:
         base=SCENARIOS[idx]
         variants=VARIANTS[base["id"]]
-        for attempt in range(10000):
+        for _attempt in range(5000):
             opener=rng.choice(OPENERS)
             button=rng.choice(BUTTONS)
             closer=rng.choice(CLOSERS)
@@ -207,39 +540,91 @@ def make_episode(slot_key):
             payoff=rng.choice(variants["payoff"])
             dialogue=rng.choice(variants["dialogue"])
             title=title_style.format(title=base["title"])
-            story_text=" ".join([opener,hook,setup,button,escalation,payoff,dialogue,closer])
-            fp=hashlib.sha256((base["id"]+"|"+story_text).encode()).hexdigest()
-            eid=hashlib.sha256((slot_key+"|"+fp).encode()).hexdigest()[:20]
-            if eid in used_ids or fp in used_fp:
+            voice_lines=[hook,setup,escalation,payoff,dialogue]
+            voice_text=" ".join(voice_lines)
+            fingerprint=hashlib.sha256((base["id"]+"|"+voice_text.lower()).encode()).hexdigest()
+            if fingerprint in used_fp:
+                continue
+            if any(_similarity(voice_text,old)>0.88 for old in recent):
+                continue
+            scene_seed=rng.randrange(0,2**31-1)
+            weather=rng.choice(WEATHER_BY_LOCATION.get(base["location"],["clear","breezy"]))
+            time_of_day=rng.choice(TIME_OF_DAY)
+            season=rng.choice(SEASONS)
+            camera_mode=rng.choice(CAMERA_MODES)
+            background_variant=rng.randrange(1_000_000)
+            action_style=rng.choice(["snappy","elastic","chaotic","cinematic"])
+            shot_plan=[
+                {"start":0.0,"end":3.2,"shot":"wide","camera":"establish"},
+                {"start":3.2,"end":7.0,"shot":"medium","camera":"track"},
+                {"start":7.0,"end":12.2,"shot":"close","camera":"react"},
+                {"start":12.2,"end":16.0,"shot":"action","camera":"impact"},
+                {"start":16.0,"end":20.0,"shot":"medium","camera":"payoff"}
+            ]
+            eid=hashlib.sha256((slot_key+"|"+fingerprint+"|"+str(scene_seed)).encode()).hexdigest()[:20]
+            if eid in used_ids:
                 continue
             ep=dict(base)
             ep.update({
-                "episode_id":eid,"story_fingerprint":fp,"palette":palette,
+                "episode_id":eid,"story_fingerprint":fingerprint,
+                "palette":palette,"scene_seed":scene_seed,
+                "weather":weather,"time_of_day":time_of_day,"season":season,
+                "camera_mode":camera_mode,"background_variant":background_variant,
+                "action_style":action_style,"shot_plan":shot_plan,
                 "title":(title+" 😂 #Shorts | Slapstick Orbit")[:95],
-                "short_title":title[:30],
+                "short_title":title[:34],
                 "hook":hook,"setup":setup,"escalation":escalation,
                 "payoff":payoff,"dialogue":dialogue,
-                "voice_text":" ".join([hook,setup,escalation,payoff,dialogue]),
-                "captions":[opener,hook,setup,button,escalation,payoff,dialogue,closer],
-                "description":hook+" "+payoff+"\n\nOriginal 2D cartoon comedy starring Orbit.\n#Shorts #2DAnimation #CartoonComedy #SlapstickOrbit",
+                "voice_lines":voice_lines,"voice_text":voice_text,
+                "captions":voice_lines,"caption_timeline":[],
+                "opening_caption":opener,"bridge_caption":button,"closing_caption":closer,
+                "description":(
+                    hook+" "+payoff+
+                    "\n\nOriginal Slapstick Orbit cartoon comedy.\n"
+                    "#Shorts #2DAnimation #CartoonComedy"
+                ),
                 "tags":["Shorts","2D animation","cartoon comedy","funny animation","Slapstick Orbit"],
-                "history_counter":counter+1,"scenario_id":base["id"],"scenario_cycle":cycle
+                "history_counter":counter+1,
+                "scenario_id":base["id"],"scenario_cycle":cycle,"status":"generated"
             })
             return ep
-    raise RuntimeError("No unused story combination found. Expand the matching VARIANTS for this scenario.")
+    raise RuntimeError("No sufficiently original story combination found. Add new scene families or more beat variants.")
 
-def record_episode(ep, video_id=None):
+def record_episode(ep, video_id=None, status=None):
     hist=_history()
-    if ep["episode_id"] in hist["episode_ids"]:
-        return
-    if int(ep.get("scenario_cycle",0)) > int(hist["scenario_cycle"]):
-        hist["scenario_ids"]=[]
-        hist["scenario_cycle"]=int(ep["scenario_cycle"])
-    hist["episode_ids"].append(ep["episode_id"])
-    hist["story_fingerprints"].append(ep["story_fingerprint"])
-    hist["scenario_ids"].append(ep["scenario_id"])
-    hist["counter"]=max(int(hist["counter"]),int(ep["history_counter"]))
-    hist["last_episode"]={"id":ep["episode_id"],"title":ep["title"],"video_id":video_id}
+    eid=ep["episode_id"]
+    now=datetime.now(timezone.utc).isoformat()
+    if eid not in hist["episode_ids"]:
+        if int(ep.get("scenario_cycle",0)) > int(hist.get("scenario_cycle",0)):
+            hist["scenario_ids"]=[]
+            hist["scenario_cycle"]=int(ep["scenario_cycle"])
+        hist["episode_ids"].append(eid)
+        hist["story_fingerprints"].append(ep["story_fingerprint"])
+        hist["scenario_ids"].append(ep["scenario_id"])
+        hist["counter"]=max(int(hist.get("counter",0)),int(ep.get("history_counter",0)))
+        hist.setdefault("recent_scripts",[]).append({
+            "fingerprint":ep["story_fingerprint"],
+            "scenario_id":ep["scenario_id"],
+            "text":ep.get("voice_text",""),
+            "recorded_at":now
+        })
+        hist["recent_scripts"]=hist["recent_scripts"][-1000:]
+    hist.setdefault("reservations",{})
+    entry=hist["reservations"].setdefault(eid,{})
+    previous_video_id=entry.get("video_id")
+    entry.update({
+        "title":ep.get("title",""),
+        "scenario_id":ep.get("scenario_id",""),
+        "fingerprint":ep.get("story_fingerprint",""),
+        "status":status or ("published" if video_id or previous_video_id else "reserved"),
+        "updated_at":now
+    })
+    if video_id:
+        entry["video_id"]=video_id
+        entry["status"]="published"
+    elif previous_video_id:
+        entry["video_id"]=previous_video_id
+        entry["status"]="published"
     tmp=HISTORY_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(hist,indent=2,ensure_ascii=False),encoding="utf-8")
     tmp.replace(HISTORY_FILE)

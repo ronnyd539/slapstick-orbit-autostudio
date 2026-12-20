@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Replace with the exact downloaded background asset name",
+    "creator": "Exact creator name from original asset page",
+    "source_url": "https://kenney.nl/assets",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": true,
+    "credit_requested": false,
+    "category": "background",
+    "tags": [
+      "beach",
+      "park",
+      "city_street"
+    ],
+    "path": "assets/backgrounds/your-background.png"
+  },
+  {
+    "title": "Replace with the exact downloaded transparent prop asset name",
+    "creator": "Exact creator name from original asset page",
+    "source_url": "https://opengameart.org/",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": true,
+    "credit_requested": true,
+    "category": "prop",
+    "tags": [
+      "beach",
+      "park",
+      "all"
+    ],
+    "path": "assets/props/your-transparent-prop.png"
+  },
+  {
+    "title": "Replace with the exact downloaded overlay/effect asset name",
+    "creator": "Exact creator name from original asset page",
+    "source_url": "https://kenney.nl/assets",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": true,
+    "credit_requested": false,
+    "category": "effect",
+    "tags": [
+      "beachball",
+      "pizza",
+      "all"
+    ],
+    "path": "assets/effects/your-effect.png"
+  },
+  {
+    "title": "Replace with the exact Freesound WAV title",
+    "creator": "Exact uploader name from Freesound",
+    "source_url": "https://freesound.org/",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": true,
+    "credit_requested": true,
+    "category": "sound",
+    "tags": [
+      "beachball",
+      "pizza",
+      "all"
+    ],
+    "path": "assets/audio/your-sound-22050-mono.wav"
+  }
+]

@@ -1,40 +1,118 @@
-name: Slapstick Orbit — varied 2D Shorts
+name: Slapstick Orbit — Ultimate 2D Shorts
+
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 13 * * *"
     - cron: "0 15 * * *"
+
 permissions:
   contents: write
+
 concurrency:
   group: slapstick-orbit-publisher
   cancel-in-progress: false
+
 jobs:
   produce-and-publish:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
-      - name: Set episode slot
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Exclude generated runner files from git status
+        run: |
+          printf "\\n/work/\\n/.voices/\\n" >> .git/info/exclude
+
+      - name: Create unique episode slot
+        shell: bash
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             echo "EPISODE_SLOT=$(date -u +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
           else
-            echo "EPISODE_SLOT=manual-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"
+            echo "EPISODE_SLOT=manual-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
           fi
-      - name: Install FFmpeg and US English voice
+
+      - name: Install free rendering and voice tools
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
-      - uses: actions/setup-python@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install packages
-        run: pip install -r requirements.txt pillow
-      - name: Test story uniqueness and all scene renderers
+
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+
+      - name: Try optional free Piper neural TTS runtime
+        shell: bash
+        run: |
+          pip install "piper-tts>=1.2,<2" || echo "Piper install unavailable; eSpeak NG remains enabled."
+
+      - name: Cache free US-English neural voice
+        uses: actions/cache@v4
+        with:
+          path: .voices
+          key: piper-en-us-ljspeech-medium-v1-main-6f52a751
+
+      - name: Prepare optional Piper neural voice
+        shell: bash
+        run: |
+          mkdir -p .voices
+          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium"
+          MODEL=".voices/en_US-ljspeech-medium.onnx"
+          CONFIG=".voices/en_US-ljspeech-medium.onnx.json"
+          CARD=".voices/MODEL_CARD"
+          REPO_META=".voices/REPO_METADATA.json"
+          if [ ! -s "$MODEL" ]; then
+            curl -fL --retry 4 --retry-delay 2 "$BASE/en_US-ljspeech-medium.onnx" -o "$MODEL" || rm -f "$MODEL"
+          fi
+          if [ ! -s "$CONFIG" ]; then
+            curl -fL --retry 4 --retry-delay 2 "$BASE/en_US-ljspeech-medium.onnx.json" -o "$CONFIG" || rm -f "$CONFIG"
+          fi
+          if [ ! -s "$CARD" ]; then
+            curl -fL --retry 4 --retry-delay 2 "$BASE/MODEL_CARD" -o "$CARD" || rm -f "$CARD"
+          fi
+          # Verify the repository license separately from the MODEL_CARD's
+          # statement about the LJSpeech training dataset.
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://huggingface.co/api/models/rhasspy/piper-voices" -o "$REPO_META" || rm -f "$REPO_META"
+          LICENSE_OK=false
+          if [ -s "$REPO_META" ] && python - "$REPO_META" <<'PY'
+          import json,sys
+          data=json.load(open(sys.argv[1],encoding="utf-8"))
+          license_id=(data.get("cardData") or {}).get("license") or data.get("license") or ""
+          print("Piper repository license:",license_id)
+          raise SystemExit(0 if str(license_id).lower()=="mit" else 1)
+          PY
+          then
+            LICENSE_OK=true
+          fi
+          if [ -s "$MODEL" ] && [ -s "$CONFIG" ] && [ -s "$CARD" ] \
+             && echo "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22  $MODEL" | sha256sum -c - \
+             && grep -qi "public domain" "$CARD" \
+             && [ "$LICENSE_OK" = true ] \
+             && command -v piper >/dev/null 2>&1; then
+            echo "PIPER_BIN=$(command -v piper)" >> "$GITHUB_ENV"
+            echo "PIPER_MODEL=$GITHUB_WORKSPACE/$MODEL" >> "$GITHUB_ENV"
+            echo "PIPER_MODEL_CARD=$GITHUB_WORKSPACE/$CARD" >> "$GITHUB_ENV"
+            echo "PIPER_MODEL_LICENSE_APPROVED=true" >> "$GITHUB_ENV"
+            echo "PIPER_REPO_LICENSE=mit" >> "$GITHUB_ENV"
+            echo "Piper en_US-ljspeech neural voice enabled; repository MIT and dataset public-domain statements checked separately."
+          else
+            echo "Piper model/license/setup check failed; using eSpeak NG fallback."
+          fi
+
+      - name: Validate stories and all action scenes
         run: python src/self_test.py
-      - name: Render and upload one Short
+
+      - name: Render, quality-check and upload privately
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -42,11 +120,33 @@ jobs:
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
           PUBLISH_PRIVACY: private
         run: python src/producer.py
-      - name: Save duplicate prevention history
-        if: success()
+
+      - name: Save episode history even when production fails
+        if: always()
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/published.json state/episode_history.json
-          git diff --cached --quiet || git commit -m "Record unique Orbit episode"
-          git push
+          git add state/episode_history.json
+          if [ -f state/published.json ]; then git add state/published.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Orbit episode reservation and upload status"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          else
+            echo "No episode state changes to save."
+          fi
+
+      - name: Keep production files for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slapstick-orbit-run-${{ github.run_number }}
+          path: |
+            work/episode.json
+            work/*.mp4
+            work/*.jpg
+            work/*.srt
+          if-no-files-found: ignore
+          retention-days: 7
