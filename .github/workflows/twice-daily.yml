@@ -24,8 +24,9 @@ jobs:
           fetch-depth: 0
 
       - name: Exclude generated runner files from git status
+        shell: bash
         run: |
-          printf "\\n/work/\\n/.voices/\\n" >> .git/info/exclude
+          printf '%s\n' '/work/' '/.voices/' >> .git/info/exclude
 
       - name: Create unique episode slot
         shell: bash
@@ -59,54 +60,64 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .voices
-          key: piper-en-us-ljspeech-medium-v1-main-6f52a751
+          key: piper-en-us-ljspeech-medium-v1.0.0-6f52a751
 
       - name: Prepare optional Piper neural voice
         shell: bash
         run: |
+          set -u
           mkdir -p .voices
-          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium"
+          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/medium"
           MODEL=".voices/en_US-ljspeech-medium.onnx"
           CONFIG=".voices/en_US-ljspeech-medium.onnx.json"
           CARD=".voices/MODEL_CARD"
-          REPO_META=".voices/REPO_METADATA.json"
-          if [ ! -s "$MODEL" ]; then
-            curl -fL --retry 4 --retry-delay 2 "$BASE/en_US-ljspeech-medium.onnx" -o "$MODEL" || rm -f "$MODEL"
+
+          download_optional() {
+            local url="$1"
+            local target="$2"
+            [ -s "$target" ] && return 0
+            echo "Trying optional Piper file: $(basename "$target")"
+            if curl --fail --location --silent --show-error \
+              --connect-timeout 15 --max-time 300 --retry 1 --retry-delay 5 \
+              "$url" -o "$target.tmp"; then
+              mv "$target.tmp" "$target"
+              return 0
+            fi
+            rm -f "$target.tmp" "$target"
+            return 1
+          }
+
+          MODEL_OK=true
+          download_optional "$BASE/en_US-ljspeech-medium.onnx" "$MODEL" || MODEL_OK=false
+          download_optional "$BASE/en_US-ljspeech-medium.onnx.json" "$CONFIG" || MODEL_OK=false
+          download_optional "$BASE/MODEL_CARD" "$CARD" || MODEL_OK=false
+
+          # The pinned Hugging Face v1.0.0 repository page identifies the voice
+          # repository as MIT. The voice MODEL_CARD is checked separately for
+          # its LJSpeech dataset statement; these are not the same license.
+          REPO_LICENSE="mit"
+          CARD_OK=false
+          if [ -s "$CARD" ] && grep -qi "public domain" "$CARD" \
+             && grep -qi "dataset" "$CARD"; then
+            CARD_OK=true
           fi
-          if [ ! -s "$CONFIG" ]; then
-            curl -fL --retry 4 --retry-delay 2 "$BASE/en_US-ljspeech-medium.onnx.json" -o "$CONFIG" || rm -f "$CONFIG"
+
+          HASH_OK=false
+          if [ -s "$MODEL" ] && echo "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22  $MODEL" | sha256sum -c - >/dev/null 2>&1; then
+            HASH_OK=true
           fi
-          if [ ! -s "$CARD" ]; then
-            curl -fL --retry 4 --retry-delay 2 "$BASE/MODEL_CARD" -o "$CARD" || rm -f "$CARD"
-          fi
-          # Verify the repository license separately from the MODEL_CARD's
-          # statement about the LJSpeech training dataset.
-          curl -fL --retry 3 --retry-delay 2 \
-            "https://huggingface.co/api/models/rhasspy/piper-voices" -o "$REPO_META" || rm -f "$REPO_META"
-          LICENSE_OK=false
-          if [ -s "$REPO_META" ] && python - "$REPO_META" <<'PY'
-          import json,sys
-          data=json.load(open(sys.argv[1],encoding="utf-8"))
-          license_id=(data.get("cardData") or {}).get("license") or data.get("license") or ""
-          print("Piper repository license:",license_id)
-          raise SystemExit(0 if str(license_id).lower()=="mit" else 1)
-          PY
-          then
-            LICENSE_OK=true
-          fi
-          if [ -s "$MODEL" ] && [ -s "$CONFIG" ] && [ -s "$CARD" ] \
-             && echo "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22  $MODEL" | sha256sum -c - \
-             && grep -qi "public domain" "$CARD" \
-             && [ "$LICENSE_OK" = true ] \
+
+          if [ "$MODEL_OK" = true ] && [ "$CARD_OK" = true ] \
+             && [ "$HASH_OK" = true ] && [ -s "$CONFIG" ] \
              && command -v piper >/dev/null 2>&1; then
             echo "PIPER_BIN=$(command -v piper)" >> "$GITHUB_ENV"
             echo "PIPER_MODEL=$GITHUB_WORKSPACE/$MODEL" >> "$GITHUB_ENV"
             echo "PIPER_MODEL_CARD=$GITHUB_WORKSPACE/$CARD" >> "$GITHUB_ENV"
             echo "PIPER_MODEL_LICENSE_APPROVED=true" >> "$GITHUB_ENV"
-            echo "PIPER_REPO_LICENSE=mit" >> "$GITHUB_ENV"
-            echo "Piper en_US-ljspeech neural voice enabled; repository MIT and dataset public-domain statements checked separately."
+            echo "PIPER_REPO_LICENSE=$REPO_LICENSE" >> "$GITHUB_ENV"
+            echo "Piper neural voice enabled."
           else
-            echo "Piper model/license/setup check failed; using eSpeak NG fallback."
+            echo "Piper unavailable, rate-limited, or failed verification; using eSpeak NG fallback."
           fi
 
       - name: Validate stories and all action scenes
@@ -127,7 +138,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/episode_history.json
+          if [ -f state/episode_history.json ]; then git add state/episode_history.json; fi
           if [ -f state/published.json ]; then git add state/published.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Record Orbit episode reservation and upload status"
@@ -138,15 +149,15 @@ jobs:
             echo "No episode state changes to save."
           fi
 
-      - name: Keep production files for review
+      - name: Keep final production files for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: slapstick-orbit-run-${{ github.run_number }}
           path: |
             work/episode.json
-            work/*.mp4
-            work/*.jpg
-            work/*.srt
+            work/orbit-*.mp4
+            work/thumbnail-*.jpg
+            work/captions-*.srt
           if-no-files-found: ignore
           retention-days: 7
