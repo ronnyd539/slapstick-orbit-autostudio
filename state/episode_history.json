@@ -17,7 +17,8 @@
     "ce5a3dd86d74a6242d3b",
     "304a3703d80b681393f8",
     "9701fe56e6eed56ecdf1",
-    "f7a6b6683694b2817295"
+    "f7a6b6683694b2817295",
+    "649c7607d43cd25d991c"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -37,18 +38,38 @@
     "e41a0b176a05b226e3bf9f9f7321f1467da172caaf57a6c0a87ac586ca281b4f",
     "b7afcd2bb658eaab7fc48ca4ca47639c6758b7a560e7f303a9ec00bcfe1eee81",
     "e99b619e2bd890ad9924623e9c5a93d8c8653269d2dc00d314f9df247f0e7591",
-    "a279f4e4baf2f2a144e37123d7da565f28cb5f8704daa91f34d020c471b51597"
+    "a279f4e4baf2f2a144e37123d7da565f28cb5f8704daa91f34d020c471b51597",
+    "fed84627ddeb48ba84125ea204cf00c62bf629405f333ad41bd5c24b94deb1e0"
   ],
   "scenario_ids": [
     "vending_snack",
     "umbrella_wind",
-    "cart_runaway"
+    "cart_runaway",
+    "balloon_escape"
   ],
   "scenario_cycle": 1,
-  "counter": 18,
+  "counter": 19,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
     "video_id": "d0a2XY2HLZQ"
+  },
+  "recent_scripts": [
+    {
+      "fingerprint": "fed84627ddeb48ba84125ea204cf00c62bf629405f333ad41bd5c24b94deb1e0",
+      "scenario_id": "balloon_escape",
+      "text": "A balloon looked harmless until Orbit held the string. He ties the string around one finger and waves at the camera. The balloon rises, taking his hat along for the ride. The balloon floats away while Orbit salutes his hat. That hat had a good run.",
+      "recorded_at": "2026-12-20T04:28:34.035898+00:00"
+    }
+  ],
+  "reservations": {
+    "649c7607d43cd25d991c": {
+      "title": "The Balloon Took Orbit's Hat 😂 #Shorts | Slapstick Orbit",
+      "scenario_id": "balloon_escape",
+      "fingerprint": "fed84627ddeb48ba84125ea204cf00c62bf629405f333ad41bd5c24b94deb1e0",
+      "status": "published",
+      "updated_at": "2026-12-20T04:29:15.410122+00:00",
+      "video_id": "V-3US7KaYyE"
+    }
   }
 }
