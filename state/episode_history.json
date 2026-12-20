@@ -20,7 +20,8 @@
     "f7a6b6683694b2817295",
     "649c7607d43cd25d991c",
     "a0e9e99cd5380839eea4",
-    "97946ac1308e0f137945"
+    "97946ac1308e0f137945",
+    "a36bdc353edb4e9b4535"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -43,7 +44,8 @@
     "a279f4e4baf2f2a144e37123d7da565f28cb5f8704daa91f34d020c471b51597",
     "fed84627ddeb48ba84125ea204cf00c62bf629405f333ad41bd5c24b94deb1e0",
     "73dfa402be31eb579c42bf598d0d56226aef2e6bbcc495d6ad4e71981c709e45",
-    "086e87566276a87c5fd76234bc89752a07cae4b819b3773cb9ba632144f0ab5b"
+    "086e87566276a87c5fd76234bc89752a07cae4b819b3773cb9ba632144f0ab5b",
+    "52f2717d15487ee8a392d30eade456a958d7553ba098ec255c7923189e469ce8"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -51,10 +53,11 @@
     "cart_runaway",
     "balloon_escape",
     "beachball_bounce",
-    "robot_vacuum"
+    "robot_vacuum",
+    "selfie_slip"
   ],
   "scenario_cycle": 1,
-  "counter": 21,
+  "counter": 22,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -78,6 +81,12 @@
       "scenario_id": "robot_vacuum",
       "text": "The robot vacuum looked harmless from across the room. He places the charging dock beside the sofa. It chases the sock Orbit was about to pick up. Orbit escapes, but the robot proudly parks on his slipper. I am not part of the floor.",
       "recorded_at": "2026-12-20T04:50:21.911758+00:00"
+    },
+    {
+      "fingerprint": "52f2717d15487ee8a392d30eade456a958d7553ba098ec255c7923189e469ce8",
+      "scenario_id": "selfie_slip",
+      "text": "Orbit spotted a sunny corner and declared it selfie territory. He checks the camera, fixes his pose and starts the countdown. The countdown reaches zero just as his foot finds the peel. The selfie is flawless. Orbit is flat on the ground. That is going straight to my blooper reel.",
+      "recorded_at": "2026-12-20T07:01:03.784386+00:00"
     }
   ],
   "reservations": {
@@ -104,6 +113,14 @@
       "status": "published",
       "updated_at": "2026-12-20T04:51:17.563301+00:00",
       "video_id": "nPg--33WQYM"
+    },
+    "a36bdc353edb4e9b4535": {
+      "title": "One Tiny Problem: The Perfect Selfie Disaster 😂 #Shorts | Slapstick Orbit",
+      "scenario_id": "selfie_slip",
+      "fingerprint": "52f2717d15487ee8a392d30eade456a958d7553ba098ec255c7923189e469ce8",
+      "status": "published",
+      "updated_at": "2026-12-20T07:01:52.839760+00:00",
+      "video_id": "TB2RVka25Lo"
     }
   }
 }
