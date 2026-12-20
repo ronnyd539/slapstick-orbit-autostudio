@@ -18,7 +18,8 @@
     "304a3703d80b681393f8",
     "9701fe56e6eed56ecdf1",
     "f7a6b6683694b2817295",
-    "649c7607d43cd25d991c"
+    "649c7607d43cd25d991c",
+    "a0e9e99cd5380839eea4"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -39,16 +40,18 @@
     "b7afcd2bb658eaab7fc48ca4ca47639c6758b7a560e7f303a9ec00bcfe1eee81",
     "e99b619e2bd890ad9924623e9c5a93d8c8653269d2dc00d314f9df247f0e7591",
     "a279f4e4baf2f2a144e37123d7da565f28cb5f8704daa91f34d020c471b51597",
-    "fed84627ddeb48ba84125ea204cf00c62bf629405f333ad41bd5c24b94deb1e0"
+    "fed84627ddeb48ba84125ea204cf00c62bf629405f333ad41bd5c24b94deb1e0",
+    "73dfa402be31eb579c42bf598d0d56226aef2e6bbcc495d6ad4e71981c709e45"
   ],
   "scenario_ids": [
     "vending_snack",
     "umbrella_wind",
     "cart_runaway",
-    "balloon_escape"
+    "balloon_escape",
+    "beachball_bounce"
   ],
   "scenario_cycle": 1,
-  "counter": 19,
+  "counter": 20,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -60,6 +63,12 @@
       "scenario_id": "balloon_escape",
       "text": "A balloon looked harmless until Orbit held the string. He ties the string around one finger and waves at the camera. The balloon rises, taking his hat along for the ride. The balloon floats away while Orbit salutes his hat. That hat had a good run.",
       "recorded_at": "2026-12-20T04:28:34.035898+00:00"
+    },
+    {
+      "fingerprint": "73dfa402be31eb579c42bf598d0d56226aef2e6bbcc495d6ad4e71981c709e45",
+      "scenario_id": "beachball_bounce",
+      "text": "Orbit served a beach ball like a champion. He swings and sends the ball sailing over the sand. A gust sends the ball looping back from behind him. It bonks his head and drops neatly into his hands. That counts as a two-touch play.",
+      "recorded_at": "2026-12-20T04:46:38.161441+00:00"
     }
   ],
   "reservations": {
@@ -70,6 +79,14 @@
       "status": "published",
       "updated_at": "2026-12-20T04:29:15.410122+00:00",
       "video_id": "V-3US7KaYyE"
+    },
+    "a0e9e99cd5380839eea4": {
+      "title": "Orbit's Big Moment: The Beach Ball Boomerang 😂 #Shorts | Slapstick Orbit",
+      "scenario_id": "beachball_bounce",
+      "fingerprint": "73dfa402be31eb579c42bf598d0d56226aef2e6bbcc495d6ad4e71981c709e45",
+      "status": "published",
+      "updated_at": "2026-12-20T04:47:27.656346+00:00",
+      "video_id": "uom0Q-hKRIA"
     }
   }
 }
