@@ -22,7 +22,8 @@
     "a0e9e99cd5380839eea4",
     "97946ac1308e0f137945",
     "a36bdc353edb4e9b4535",
-    "b0a227e4c15397e832e6"
+    "b0a227e4c15397e832e6",
+    "fff8ea038231c7dd2648"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -47,7 +48,8 @@
     "73dfa402be31eb579c42bf598d0d56226aef2e6bbcc495d6ad4e71981c709e45",
     "086e87566276a87c5fd76234bc89752a07cae4b819b3773cb9ba632144f0ab5b",
     "52f2717d15487ee8a392d30eade456a958d7553ba098ec255c7923189e469ce8",
-    "e7331a2ac2c98f229414bf82ff9a4acfcf1adbb358064c1aeb4ff2654e2c1871"
+    "e7331a2ac2c98f229414bf82ff9a4acfcf1adbb358064c1aeb4ff2654e2c1871",
+    "6aa07c4b520e128d0fe13802d39443e38530e329464714a2c07f1181a0a6d425"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -57,10 +59,11 @@
     "beachball_bounce",
     "robot_vacuum",
     "selfie_slip",
-    "elevator_button"
+    "elevator_button",
+    "car_wash"
   ],
   "scenario_cycle": 1,
-  "counter": 23,
+  "counter": 24,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -96,6 +99,12 @@
       "scenario_id": "elevator_button",
       "text": "Orbit was trying to get upstairs without drama. He gives the button one careful tap. The lights flash like a very small disco. The elevator arrives, but Orbit has wandered to the stairs. I think I need directions.",
       "recorded_at": "2026-12-20T07:06:43.725938+00:00"
+    },
+    {
+      "fingerprint": "6aa07c4b520e128d0fe13802d39443e38530e329464714a2c07f1181a0a6d425",
+      "scenario_id": "car_wash",
+      "text": "A tiny smudge was about to become a huge project. He points at the spot and prepares for a quick clean. Foam cannons fire from every side at once. The foam clears and Orbit is sparkling clean. I may have over-cleaned.",
+      "recorded_at": "2026-12-20T13:46:05.748165+00:00"
     }
   ],
   "reservations": {
@@ -138,6 +147,14 @@
       "status": "published",
       "updated_at": "2026-12-20T07:07:31.721359+00:00",
       "video_id": "AWUa6IPRMVw"
+    },
+    "fff8ea038231c7dd2648": {
+      "title": "One Tiny Problem: The Unexpected Car Wash 😂 #Shorts | Slapstick Orbit",
+      "scenario_id": "car_wash",
+      "fingerprint": "6aa07c4b520e128d0fe13802d39443e38530e329464714a2c07f1181a0a6d425",
+      "status": "published",
+      "updated_at": "2026-12-20T13:46:59.213835+00:00",
+      "video_id": "1CkhWK6vfHE"
     }
   }
 }
