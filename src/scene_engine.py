@@ -773,12 +773,22 @@ def draw_props(d,ep,t,cx,hy):
 
     elif act=="door":
         # Sensor door: panels repeatedly part and close when Orbit approaches.
+        # The old 132px maximum gap moved left_edge to x=408 while the frame
+        # starts at x=480, causing Pillow to reject a rectangle with x1 < x0.
+        # Keep both moving panels inside the 480..690 frame at every animation time.
         open_q=ease(1.2,2.1,t)*(1-ease(4.1,5.2,t)) + ease(5.7,6.3,t)*(1-ease(7.6,8.4,t))
-        gap=8+132*min(1,open_q)
-        left_edge=548-gap;right_edge=548+gap
+        open_q=max(0.0,min(1.0,open_q))
+        center_x=585
+        max_gap=100  # leaves a visible 5px frame margin on both sides
+        gap=8+(max_gap-8)*open_q
+        left_edge=max(480,min(center_x,center_x-gap))
+        right_edge=min(690,max(center_x,center_x+gap))
         rr(d,(480,360,690,900),12,(10,25,43,90),(195,228,244,235),4)
-        d.rectangle((480,360,left_edge,900),fill=(82,162,191,185),outline=(207,239,249,255),width=3)
-        d.rectangle((right_edge,360,690,900),fill=(82,162,191,185),outline=(207,239,249,255),width=3)
+        # Explicit guards ensure valid, non-reversed drawing coordinates.
+        if left_edge>480:
+            d.rectangle((480,360,left_edge,900),fill=(82,162,191,185),outline=(207,239,249,255),width=3)
+        if right_edge<690:
+            d.rectangle((right_edge,360,690,900),fill=(82,162,191,185),outline=(207,239,249,255),width=3)
         d.rectangle((550,310,634,330),fill=(255,220,105,255))
         if 4.4<t<5.3 or 7.5<t<8.5:
             d.text((585,285),"BEEP!",font=font(24,True),fill=(255,93,92,255),anchor="mm")
