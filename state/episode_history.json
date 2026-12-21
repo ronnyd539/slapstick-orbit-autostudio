@@ -39,7 +39,8 @@
     "be9c28e2fb5cf2b0d930",
     "107fead0c55911cb66db",
     "454b0b3abc0533180d0f",
-    "87990aa5175be2586e64"
+    "87990aa5175be2586e64",
+    "f78eb3f2c5e3fd326072"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -81,7 +82,8 @@
     "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d",
     "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe",
     "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88",
-    "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d"
+    "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d",
+    "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -108,10 +110,11 @@
     "self_checkout",
     "automatic_door",
     "skateboard_wobble",
-    "office_chair"
+    "office_chair",
+    "arcade_prize"
   ],
   "scenario_cycle": 1,
-  "counter": 40,
+  "counter": 41,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -279,6 +282,14 @@
       "title": "The World's Most Uncooperative Chair! 😂 #Shorts | Slapstick Orbit",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-21T13:53:29.654547+00:00"
+    },
+    {
+      "fingerprint": "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e",
+      "scenario_id": "arcade_prize",
+      "text": "Orbit wanted a toy, not a shoe-lift! Orbit saved one coin for one last claw-machine… He presses the button with championship confidence. The claw catches his loose sneaker lace instead… The machine gives Orbit a ride. Best arcade ride ever.",
+      "title": "Orbit Finally Won… Sort Of! #Shorts | Slapstick Orbit",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-21T15:43:07.914650+00:00"
     }
   ],
   "reservations": {
@@ -452,6 +463,14 @@
       "status": "published",
       "updated_at": "2026-12-21T13:53:49.868377+00:00",
       "video_id": "SMSRvZ1EIS4"
+    },
+    "f78eb3f2c5e3fd326072": {
+      "title": "Orbit Finally Won… Sort Of! #Shorts | Slapstick Orbit",
+      "scenario_id": "arcade_prize",
+      "fingerprint": "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e",
+      "status": "published",
+      "updated_at": "2026-12-21T15:43:28.374705+00:00",
+      "video_id": "UNG9SO15HzM"
     }
   }
 }
