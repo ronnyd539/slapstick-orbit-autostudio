@@ -247,6 +247,17 @@
       "hook_style": "impact-first",
       "cold_open": "Why did everything freeze?!",
       "visibility": "private"
+    },
+    "15423cdf6eeb52cebc90": {
+      "video_id": "16G0xckEhQI",
+      "title": "The Photocopier Would Not STOP! #Shorts | Slapstick Orbit",
+      "slot": "manual-50734562450-1",
+      "published_at": "2026-12-21T05:22:51.817095+00:00",
+      "story_fingerprint": "8acc016a3b87e1aa57a004dc5576b8b6ad6e482fb429d155f8b91c0735f4bbc1",
+      "scenario_id": "photocopier",
+      "hook_style": "prop-first",
+      "cold_open": "The copier is making copies of everything!",
+      "visibility": "private"
     }
   }
 }

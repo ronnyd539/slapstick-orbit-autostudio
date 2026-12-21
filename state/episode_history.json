@@ -27,7 +27,8 @@
     "fd6008272d6e358a6435",
     "d01c7e681d3aa14b1d73",
     "17a45d6723516884f715",
-    "4a1de041075397aef6d4"
+    "4a1de041075397aef6d4",
+    "15423cdf6eeb52cebc90"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -57,7 +58,8 @@
     "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49",
     "c96c3968fc9459729da1d05fe189618c0195b0f8f67ed1892b84c7732cd00266",
     "e64d6f59254d9f33b32bdf3445181420fe859b621d0ac268e36f14b1d3545321",
-    "ac6e7fd04bdc3adf6719f0b4ece75203286ab0fe243f3bc900385749b5f4299b"
+    "ac6e7fd04bdc3adf6719f0b4ece75203286ab0fe243f3bc900385749b5f4299b",
+    "8acc016a3b87e1aa57a004dc5576b8b6ad6e482fb429d155f8b91c0735f4bbc1"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -72,10 +74,11 @@
     "snowball_roll",
     "pizza_drone",
     "treadmill_speed",
-    "remote_pause"
+    "remote_pause",
+    "photocopier"
   ],
   "scenario_cycle": 1,
-  "counter": 28,
+  "counter": 29,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -147,6 +150,14 @@
       "title": "He Paused The WHOLE ROOM?! 📺 #Shorts | Slapstick Orbit",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-21T05:06:46.263771+00:00"
+    },
+    {
+      "fingerprint": "8acc016a3b87e1aa57a004dc5576b8b6ad6e482fb429d155f8b91c0735f4bbc1",
+      "scenario_id": "photocopier",
+      "text": "The copier is making copies of everything! He places the page on the glass and presses the green button. A fresh stack slides out and pushes the old stack onto the floor. Orbit finally gets one page, but it is the size of a wall. Please stop making me famous.",
+      "title": "The Photocopier Would Not STOP! #Shorts | Slapstick Orbit",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-21T05:22:28.389209+00:00"
     }
   ],
   "reservations": {
@@ -228,6 +239,14 @@
       "status": "published",
       "updated_at": "2026-12-21T05:07:14.796198+00:00",
       "video_id": "GHsIo12UVO8"
+    },
+    "15423cdf6eeb52cebc90": {
+      "title": "The Photocopier Would Not STOP! #Shorts | Slapstick Orbit",
+      "scenario_id": "photocopier",
+      "fingerprint": "8acc016a3b87e1aa57a004dc5576b8b6ad6e482fb429d155f8b91c0735f4bbc1",
+      "status": "published",
+      "updated_at": "2026-12-21T05:22:51.816525+00:00",
+      "video_id": "16G0xckEhQI"
     }
   }
 }
