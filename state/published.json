@@ -280,6 +280,17 @@
       "hook_style": "reaction-first",
       "cold_open": "That magnet is way too strong!",
       "visibility": "private"
+    },
+    "174e5634a1818d38a0d0": {
+      "video_id": "-yZZb6EWoew",
+      "title": "Orbit vs. The Garden Sprinkler 😂 #Shorts | Slapstick Orbit",
+      "slot": "manual-50785519625-1",
+      "published_at": "2026-12-21T10:59:43.643568+00:00",
+      "story_fingerprint": "aca1976ad3d8bc5a708395963876e6da2e912c4c46e74441cb6f25cfbfe21288",
+      "scenario_id": "sprinkler_spin",
+      "hook_style": "impact-first",
+      "cold_open": "The sprinkler is chasing Orbit!",
+      "visibility": "private"
     }
   }
 }
