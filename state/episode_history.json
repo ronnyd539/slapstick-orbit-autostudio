@@ -33,7 +33,8 @@
     "264242c91d9756d50a07",
     "344735c8c04478644e95",
     "fb798c6eadc98fafddba",
-    "174e5634a1818d38a0d0"
+    "174e5634a1818d38a0d0",
+    "25f4eee0bcf5f785a542"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -69,7 +70,8 @@
     "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71",
     "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617",
     "5ffd71308817662f9cdb1b670c8f59a54350bbee093bdf2baeaf264bf49e9a77",
-    "aca1976ad3d8bc5a708395963876e6da2e912c4c46e74441cb6f25cfbfe21288"
+    "aca1976ad3d8bc5a708395963876e6da2e912c4c46e74441cb6f25cfbfe21288",
+    "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -90,10 +92,11 @@
     "museum_lasers",
     "toaster_pop",
     "magnet_mess",
-    "sprinkler_spin"
+    "sprinkler_spin",
+    "kite_escape"
   ],
   "scenario_cycle": 1,
-  "counter": 34,
+  "counter": 35,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -213,6 +216,14 @@
       "title": "Orbit vs. The Garden Sprinkler 😂 #Shorts | Slapstick Orbit",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-21T10:59:23.806638+00:00"
+    },
+    {
+      "fingerprint": "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487",
+      "scenario_id": "kite_escape",
+      "text": "Orbit, hold on to the kite string! The wind was gentle, and Orbit felt like a professional kite flyer. He takes two steps back and keeps the string loose. The kite dives, climbs, and pulls Orbit into a zigzag run. The kite gets tangled in a branch and Orbit arrives holding only the ribbon. I am taking a break from the wind.",
+      "title": "He Tried To Fly A Kite… The Kite Flew HIM! #Shorts | Slapstick Orbit",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-21T11:28:48.494272+00:00"
     }
   ],
   "reservations": {
@@ -340,6 +351,13 @@
       "status": "published",
       "updated_at": "2026-12-21T10:59:43.642892+00:00",
       "video_id": "-yZZb6EWoew"
+    },
+    "25f4eee0bcf5f785a542": {
+      "title": "He Tried To Fly A Kite… The Kite Flew HIM! #Shorts | Slapstick Orbit",
+      "scenario_id": "kite_escape",
+      "fingerprint": "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-21T11:28:57.695599+00:00"
     }
   }
 }
