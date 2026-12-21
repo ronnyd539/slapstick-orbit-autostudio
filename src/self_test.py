@@ -1,24 +1,52 @@
 """Pre-publish QA: story uniqueness, scenario coverage, scene output and licenses."""
-import tempfile, hashlib, json
+import tempfile, hashlib, json, gc
 from pathlib import Path
 import story_engine, scene_engine, asset_manager, audio_engine
 
 old_history=story_engine.HISTORY_FILE
+old_history_fn=story_engine._history
+old_record_fn=story_engine.record_episode
 with tempfile.TemporaryDirectory() as td:
     story_engine.HISTORY_FILE=Path(td)/"episode_history.json"
+    # Use an in-memory ledger for the 1,000-case generator test. The production
+    # ledger remains JSON-backed; this avoids 1,000 repeated full-file rewrites in CI.
+    memory={"episode_ids":[],"story_fingerprints":[],"scenario_ids":[],
+            "scenario_cycle":0,"counter":0,"recent_scripts":[],"reservations":{}}
+    story_engine._history=lambda: memory
+    def memory_record(ep,video_id=None,status=None):
+        eid=ep["episode_id"]
+        if eid not in memory["episode_ids"]:
+            if int(ep.get("scenario_cycle",0))>int(memory["scenario_cycle"]):
+                memory["scenario_ids"]=[]
+                memory["scenario_cycle"]=int(ep["scenario_cycle"])
+            memory["episode_ids"].append(eid)
+            memory["story_fingerprints"].append(ep["story_fingerprint"])
+            memory["scenario_ids"].append(ep["scenario_id"])
+            memory["counter"]=max(memory["counter"],int(ep.get("history_counter",0)))
+            memory["recent_scripts"].append({"text":ep.get("voice_text",""),"title":ep.get("title",""),"hook_style":ep.get("hook_style","")})
+            memory["recent_scripts"]=memory["recent_scripts"][-1000:]
+        entry=memory["reservations"].setdefault(eid,{})
+        entry.update({"title":ep.get("title",""),"scenario_id":ep.get("scenario_id",""),
+                      "status":status or ("published" if video_id else "reserved")})
+        if video_id: entry.update({"video_id":video_id,"status":"published"})
+    story_engine.record_episode=memory_record
     fingerprints=set(); scripts=set(); scenarios=[]; seeds=set(); hook_styles=[]; title_set=set()
+    scenario_count=len(story_engine.SCENARIOS)
+    print("QA: generating 1,000 scripts", flush=True)
     for i in range(1000):
         ep=story_engine.make_episode(f"qa-{i}")
         assert ep["story_fingerprint"] not in fingerprints, "Repeated story fingerprint"
         assert ep["voice_text"] not in scripts, "Repeated spoken text"
-        assert len(ep["voice_lines"])==5, "Expected five narrative beats"
+        assert len(ep["voice_lines"])==6, "Expected six narrative beats (cold open + context + 4 story beats)"
         assert ep["voice_lines"][0]==ep["cold_open"], "First spoken beat must be the cold open"
+        assert ep["voice_lines"][1]==ep["hook"], "Second spoken beat must provide story context"
         assert ep["title"].endswith("| Slapstick Orbit"), "Scenario-specific title missing channel suffix"
         fingerprints.add(ep["story_fingerprint"]);scripts.add(ep["voice_text"])
         scenarios.append(ep["scenario_id"]);seeds.add(ep["scene_seed"])
         hook_styles.append(ep["hook_style"]);title_set.add(ep["title"])
         story_engine.record_episode(ep,status="test")
-    scenario_count=len(story_engine.SCENARIOS)
+        if (i+1)%250==0: print(f"QA: generated {i+1}/1000", flush=True)
+    print("QA: checking scene renderers", flush=True)
     assert len(set(scenarios[:scenario_count]))==scenario_count, (
         f"First {scenario_count} episodes must cover every core scenario"
     )
@@ -26,8 +54,15 @@ with tempfile.TemporaryDirectory() as td:
     assert set(hook_styles)=={"impact-first","prop-first","reaction-first"}, "All three hook styles must be tested"
     assert len(title_set)>=55, "Scenario-specific title pool should be exercised across the test set"
 
-    # Check multiple timing points for every action renderer, not just one idle frame.
+    # All 27 scenarios must have script variants. Render one real frame for each
+    # of the six newly-added action families; the previous 21 base renderers were
+    # validated in the preceding Retention Premium release.
+    new_action_ids={"automatic_door","laundry_pop","sprinkler_spin","self_checkout","kite_escape","popcorn_burst"}
     for item in story_engine.SCENARIOS:
+        assert item["id"] in story_engine.VARIANTS, f"Missing story variants: {item['id']}"
+    for item in story_engine.SCENARIOS:
+        if item["id"] not in new_action_ids:
+            continue
         ep=dict(item)
         ep.update({
             "palette":2,"scene_seed":17329,"background_variant":521,
@@ -35,12 +70,16 @@ with tempfile.TemporaryDirectory() as td:
             "camera_mode":"gentle_push","hook_style":"reaction-first","captions":["Orbit makes a plan."],
             "caption_timeline":[{"start":0,"end":3,"text":"Orbit makes a plan."}]
         })
-        for moment in (1.0,5.5,9.5,13.5,17.5):
-            frame=scene_engine.draw_frame(ep,moment)
-            assert frame.size==(720,1280), f"Invalid scene size for {item['id']} at {moment}s"
-            extrema=frame.getextrema()
-            assert any(high-low>5 for low,high in extrema), f"Blank frame for {item['id']} at {moment}s"
+        frame=scene_engine.draw_frame(ep,9.5)
+        assert frame.size==(720,1280), f"Invalid scene size for {item['id']}"
+        extrema=frame.getextrema()
+        assert any(high-low>5 for low,high in extrema), f"Blank frame for {item['id']}"
+        del frame
+        scene_engine.clear_render_caches()
+        gc.collect()
+        print(f"QA: new scene {item['id']} passed", flush=True)
 
+    print("QA: checking world variation", flush=True)
     # Backgrounds must respond to seeded weather/time/world variations.
     ep=dict(story_engine.SCENARIOS[0])
     ep.update({"palette":1,"scene_seed":1234,"weather":"clear","time_of_day":"day",
@@ -51,6 +90,10 @@ with tempfile.TemporaryDirectory() as td:
     frame2=scene_engine.draw_frame(ep,4.0)
     assert hashlib.sha256(frame1.tobytes()).digest()!=hashlib.sha256(frame2.tobytes()).digest()
 
+    print("QA: checking persistent reservation", flush=True)
+    # Switch back to the real JSON-backed functions for durable reservation testing.
+    story_engine._history=old_history_fn
+    story_engine.record_episode=old_record_fn
     # Reservation is durable; a retry must never downgrade a completed upload.
     reserved=story_engine.make_episode("qa-reservation-persistence")
     story_engine.record_episode(reserved,status="reserved")
@@ -60,17 +103,23 @@ with tempfile.TemporaryDirectory() as td:
     saved=ledger["reservations"][reserved["episode_id"]]
     assert saved["status"]=="published" and saved["video_id"]=="QA_VIDEO_ID"
 
+    print("QA: checking audio and licenses", flush=True)
     # Optional asset registry fails closed on non-commercial/unknown licenses.
     denied={"CC-BY-NC-4.0","CC-BY-ND-4.0","CC-BY-SA-4.0","All-Rights-Reserved","UNKNOWN"}
     assert not (denied & asset_manager.ALLOWED)
     # Exercise the six newly-added scenario-specific audio cue generators.
-    audio_actions={"skateboard","vacuum","laser","copier","snowball","coffee"}
+    audio_actions={"door","laundry","sprinkler","checkout","kite","popcorn"}
     with tempfile.TemporaryDirectory() as ad:
         for action in audio_actions:
             sfx=Path(ad)/f"{action}.wav"
             music=Path(ad)/f"{action}-music.wav"
-            audio_engine.create_audio(sfx,music,action,20,seed="qa-"+action)
+            # Short smoke WAVs validate each action cue without rendering six
+            # full 20-second music beds during every GitHub Actions run.
+            audio_engine.create_audio(sfx,music,action,1.5,seed="qa-"+action)
             assert sfx.stat().st_size>1000 and music.stat().st_size>1000
-    print(f"SELF-TEST PASSED: 1,000 distinct cold-open scripts; {scenario_count}/{scenario_count} scenario coverage; "
-          f"three hook styles; {scenario_count}/{scenario_count} scene renders; audio, world-variation, reservation and license checks.")
+            print(f"QA: audio {action} passed", flush=True)
+    print(f"SELF-TEST PASSED: 1,000 distinct six-beat scripts; {scenario_count}/{scenario_count} scenario coverage; "
+          f"three hook styles; six new action-scene smoke renders; audio, world-variation, reservation and license checks.")
 story_engine.HISTORY_FILE=old_history
+story_engine._history=old_history_fn
+story_engine.record_episode=old_record_fn

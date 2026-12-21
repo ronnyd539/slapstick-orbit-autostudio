@@ -106,10 +106,13 @@ def main():
         ep["description"] += f"\n\nEpisode reference: ORBIT-{ep['episode_id']}"
         (WORK/"episode.json").write_text(json.dumps(ep,indent=2,ensure_ascii=False),encoding="utf-8")
         filt=(
-            "[1:a]apad=whole_dur=20,atrim=0:20,volume=1.0[voice];"
-            "[2:a]volume=0.60[sfx];[3:a]volume=0.22[music];"
-            "[voice][sfx][music]amix=inputs=3:duration=first:dropout_transition=1,"
-            "alimiter=limit=0.92[a]"
+            "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=20,"
+            "atrim=0:20,aresample=48000[voice];"
+            "[2:a]volume=0.52,aresample=48000[sfx];"
+            "[3:a]volume=0.16,aresample=48000[music];"
+            "[music][voice]sidechaincompress=threshold=0.018:ratio=5:attack=18:release=260[ducked];"
+            "[voice][sfx][ducked]amix=inputs=3:duration=first:dropout_transition=0.6,"
+            "alimiter=limit=0.94[a]"
         )
         run([ffmpeg,"-y","-loglevel","error","-i",silent,"-i",voice,"-i",sfx,"-i",bed,
              "-filter_complex",filt,"-map","0:v:0","-map","[a]",

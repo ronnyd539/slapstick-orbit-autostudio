@@ -65,7 +65,9 @@ def synthesize_lines(lines, output_path, max_duration=19.6):
         speed=170
         chosen_engine=None
         parts=[]
-        for attempt in range(4):
+        # Up to 230 WPM is the absolute fallback ceiling for six-beat scripts.
+        # The generator keeps each beat distinct; it never silently drops a story beat.
+        for attempt in range(7):
             parts=[]
             for i,line in enumerate(lines):
                 path=td/f"line-{i}.wav"

@@ -13,6 +13,12 @@ _SCENE_BG_CACHE = {}
 _WORLD_VARIATION_CACHE = {}
 _OPTIONAL_IMAGE_CACHE = {}
 
+def clear_render_caches():
+    """Release per-episode full-frame caches between QA renders."""
+    _BG_CACHE.clear()
+    _SCENE_BG_CACHE.clear()
+    _WORLD_VARIATION_CACHE.clear()
+
 PALETTES = [
     ((18, 65, 105), (15, 135, 182), (60, 210, 245)),
     ((63, 42, 89), (180, 81, 130), (255, 186, 105)),
@@ -160,6 +166,46 @@ def _build_static_background(location, palette, t, ep=None):
         for x in [90,540]:
             rr(d,(x,500,x+95,820),10,(70,47,40,255),(220,177,123,255),3)
         d.text((360,150),"ORBIT CAFE",font=font(30,True),fill=(255,235,210,255),anchor="mm")
+    elif location=="mall":
+        d.rectangle((0,0,W,875),fill=(79,104,130,255))
+        d.rectangle((0,760,W,900),fill=(102,112,125,255))
+        # Tall glass entrance with sliding panels and sensor bar.
+        rr(d,(180,260,540,845),12,(13,31,55,235),(190,225,245,255),5)
+        d.rectangle((196,278,350,826),fill=(72,146,177,115),outline=(197,237,250,220),width=3)
+        d.rectangle((370,278,524,826),fill=(72,146,177,115),outline=(197,237,250,220),width=3)
+        d.rectangle((278,215,442,244),fill=(*accent,230))
+        d.text((360,170),"MALL ENTRY",font=font(28,True),fill=(255,255,255,225),anchor="mm")
+        d.rectangle((0,875,W,H),fill=(66,72,84,255))
+    elif location=="laundry_room":
+        d.rectangle((0,0,W,850),fill=(67,100,124,255))
+        d.rectangle((0,850,W,H),fill=(167,178,188,255))
+        for x in (45,265,485):
+            rr(d,(x,390,x+175,865),18,(215,224,230,255),(81,111,132,255),5)
+            d.ellipse((x+25,485,x+150,735),fill=(17,35,56,255),outline=(163,203,220,255),width=7)
+            d.ellipse((x+42,502,x+133,718),fill=(82,128,155,220),outline=(223,237,245,255),width=3)
+            d.line((x+35,430,x+140,430),fill=(93,118,132,255),width=7)
+        d.text((360,210),"SPIN CYCLE",font=font(30,True),fill=(255,255,255,235),anchor="mm")
+    elif location=="garden":
+        d.rectangle((0,0,W,870),fill=(117,182,204,255))
+        d.ellipse((525,105,655,235),fill=(255,224,132,255))
+        d.rectangle((0,850,W,H),fill=(68,139,69,255))
+        for x in (80,625):
+            line(d,[(x,900),(x-4,560)],(108,70,42,255),18)
+            for dx,dy in [(-60,-20),(0,-70),(60,-5)]:
+                d.ellipse((x+dx-55,500+dy-45,x+dx+55,500+dy+45),fill=(45,145,78,255))
+        for x in (160,360,555):
+            d.ellipse((x-30,760,x+30,820),fill=(220,115,151,255))
+            d.line((x,820,x,870),fill=(39,117,59,255),width=8)
+        d.text((360,200),"ORBIT GARDEN",font=font(28,True),fill=(255,255,255,225),anchor="mm")
+    elif location=="cinema_lobby":
+        d.rectangle((0,0,W,875),fill=(31,24,55,255))
+        d.rectangle((0,875,W,H),fill=(52,48,70,255))
+        rr(d,(70,170,650,405),20,(9,13,33,255),(244,74,95,255),5)
+        d.text((360,270),"NOW SHOWING",font=font(32,True),fill=(255,220,142,255),anchor="mm")
+        for x in (90,520):
+            rr(d,(x,500,x+105,820),12,(119,58,53,255),(255,190,120,210),4)
+            d.ellipse((x+18,540,x+87,650),fill=(255,190,76,255))
+        d.text((360,455),"SNACK BAR",font=font(24,True),fill=(255,235,215,230),anchor="mm")
     elif location in ("delivery_room","office_lobby","building_lobby","office","workshop","arcade","car_wash"):
         d.rectangle((28,180,692,875),fill=(5,28,53,180),outline=(*accent,210),width=4)
         for x in [75,240,405,570]:
@@ -225,12 +271,14 @@ def _draw_character_sprite(action,t,hook_style="prop-first"):
         "beachball":(2.8,7.4),"pizza":(5.5,11.8),"slip":(5.0,9.6),
         "cart":(4.8,10.5),"treadmill":(2.0,18.0),"arcade":(7.5,10.8),
         "skateboard":(4.0,11.5),"vacuum":(7.0,12.5),"laser":(5.2,11.8),
-        "snowball":(6.0,14.0)
+        "snowball":(6.0,14.0),"door":(1.0,7.5),"laundry":(7.0,12.5),
+        "sprinkler":(4.0,13.5),"checkout":(1.0,5.0),"kite":(5.0,13.5),
+        "popcorn":(8.0,14.0)
     }
     a,b=run_windows.get(action,(3.0,5.8))
     run=ease(a,a+.9,t)*(1-ease(b-.8,b,t))
     impact = ease(12.6,13.2,t)*(1-ease(14.0,14.8,t))
-    fall = ease(8.0,9.0,t)*(1-ease(11.4,12.4,t)) if action in ("slip","cart","pizza","beachball","chair","arcade","skateboard","snowball","laser","coffee") else 0
+    fall = ease(8.0,9.0,t)*(1-ease(11.4,12.4,t)) if action in ("slip","cart","pizza","beachball","chair","arcade","skateboard","snowball","laser","coffee","door","laundry","sprinkler","checkout","kite","popcorn") else 0
     cold_reaction = (1-ease(0.78,1.12,t)) if hook_style in ("reaction-first","impact-first") else 0.0
     surprise = max(ease(7.0,8.2,t)*(1-ease(10.7,11.7,t)), cold_reaction)
     stride = math.sin(t*12.5)*39*run
@@ -313,6 +361,24 @@ def _draw_character_sprite(action,t,hook_style="prop-first"):
     elif action=="coffee" and 6<t<15:
         left_elbow=(82,160); left_hand=(44,102)
         right_elbow=(250,160); right_hand=(290,105)
+    elif action=="door" and t<8:
+        left_elbow=(70,190); left_hand=(32,160)
+        right_elbow=(255,190); right_hand=(300,160)
+    elif action=="laundry" and 6<t<14:
+        left_elbow=(65,150); left_hand=(28,85)
+        right_elbow=(265,150); right_hand=(305,85)
+    elif action=="sprinkler" and 3<t<15:
+        left_elbow=(70,155); left_hand=(28,92)
+        right_elbow=(260,155); right_hand=(305,92)
+    elif action=="checkout" and t<7:
+        left_elbow=(88,225); left_hand=(60,275)
+        right_elbow=(250,195); right_hand=(300,205)
+    elif action=="kite" and 4<t<15:
+        left_elbow=(80,170); left_hand=(42,110)
+        right_elbow=(250,145); right_hand=(302,75)
+    elif action=="popcorn" and 7<t<15:
+        left_elbow=(70,150); left_hand=(30,80)
+        right_elbow=(260,150); right_hand=(305,80)
     else:
         left_elbow=(88-int(stride*.45),245); left_hand=(62-int(stride*.65),305)
         right_elbow=(242+int(stride*.45),245); right_hand=(268+int(stride*.65),305)
@@ -353,7 +419,7 @@ def _draw_character_sprite(action,t,hook_style="prop-first"):
     else:
         d.ellipse((hx-34,eye_y-13,hx-17,eye_y+14),fill=(18,29,46,255))
         d.ellipse((hx+17,eye_y-13,hx+34,eye_y+14),fill=(18,29,46,255))
-    if surprise or impact or (action in ("vending","remote","elevator") and 8<t<12):
+    if surprise or impact or (action in ("vending","remote","elevator","door","laundry","sprinkler","checkout","kite","popcorn") and 7<t<13):
         d.ellipse((hx-13,hy+22,hx+13,hy+57),fill=(24,35,51,255))
         d.arc((hx-52,hy-49,hx-12,hy-23),190,345,fill=(30,40,55,255),width=6)
         d.arc((hx+12,hy-49,hx+52,hy-23),195,350,fill=(30,40,55,255),width=6)
@@ -445,6 +511,30 @@ def character_position(action,t,hook_style="prop-first"):
         x-=35*ease(8,9,t)*(1-ease(13,14,t))
         y-=90*math.sin(math.pi*ease(9.0,11.2,t)) if 9<t<11.2 else 0
         tilt=-.15*math.sin(t*5)*ease(8,9,t)*(1-ease(13,14,t))
+    elif action=="door":
+        x+=95*ease(1.4,3.0,t)*(1-ease(4.3,5.3,t))
+        x-=80*ease(5.6,6.5,t)*(1-ease(7.8,8.8,t))
+        tilt=.14*math.sin(t*6)*ease(3,5,t)*(1-ease(8,9,t))
+    elif action=="laundry":
+        x-=60*ease(7,8.5,t)*(1-ease(11.5,13,t))
+        y-=100*math.sin(math.pi*ease(9,11.5,t)) if 9<t<11.5 else 0
+        tilt=.25*ease(8.5,9.5,t)*(1-ease(11.5,12.5,t))
+    elif action=="sprinkler":
+        x+=78*math.sin(t*4.3)*ease(3,5,t)*(1-ease(14,15,t))
+        tilt=.34*math.sin(t*5.2)*ease(4,5,t)*(1-ease(14,15,t))
+        y-=28*abs(math.sin(t*5))*ease(4,5,t)*(1-ease(13,14,t))
+    elif action=="checkout":
+        x+=32*ease(1,2.5,t)*(1-ease(5,6,t))
+        y-=28*math.sin(math.pi*ease(6,7,t)) if 6<t<7 else 0
+        tilt=-.12*ease(2,3,t)*(1-ease(6,7,t))
+    elif action=="kite":
+        x+=125*ease(5,8,t)*(1-ease(12,14,t))
+        y-=42*ease(7,9,t)*(1-ease(12,14,t))
+        tilt=-.22*ease(5,6,t)*(1-ease(12,13,t))
+    elif action=="popcorn":
+        x-=48*ease(7,8,t)*(1-ease(12,13,t))
+        y-=54*math.sin(math.pi*ease(9,10.4,t)) if 9<t<10.4 else 0
+        tilt=.20*ease(8,9,t)*(1-ease(12,13,t))
     # A micro-move in the opening beat adds an immediate visual cue.
     if t < 1.1:
         q=(1-ease(.72,1.1,t))
@@ -680,6 +770,93 @@ def draw_props(d,ep,t,cx,hy):
                 y=735+int(14*math.sin(t*4+k))
                 d.ellipse((x-18,y-10,x+18,y+15),fill=(247,243,235,200))
 
+
+    elif act=="door":
+        # Sensor door: panels repeatedly part and close when Orbit approaches.
+        open_q=ease(1.2,2.1,t)*(1-ease(4.1,5.2,t)) + ease(5.7,6.3,t)*(1-ease(7.6,8.4,t))
+        gap=8+132*min(1,open_q)
+        left_edge=548-gap;right_edge=548+gap
+        rr(d,(480,360,690,900),12,(10,25,43,90),(195,228,244,235),4)
+        d.rectangle((480,360,left_edge,900),fill=(82,162,191,185),outline=(207,239,249,255),width=3)
+        d.rectangle((right_edge,360,690,900),fill=(82,162,191,185),outline=(207,239,249,255),width=3)
+        d.rectangle((550,310,634,330),fill=(255,220,105,255))
+        if 4.4<t<5.3 or 7.5<t<8.5:
+            d.text((585,285),"BEEP!",font=font(24,True),fill=(255,93,92,255),anchor="mm")
+    elif act=="laundry":
+        # Washer door, spinning drum and socks ejected in a staged burst.
+        mx,my=585,760
+        rr(d,(mx-85,my-185,mx+85,my+160),18,(202,215,224,255),(74,99,122,255),5)
+        d.ellipse((mx-67,my-112,mx+67,my+22),fill=(13,30,48,255),outline=(190,218,231,255),width=7)
+        d.ellipse((mx-50,my-96,mx+50,my+6),fill=(82,133,158,255),outline=(221,238,245,255),width=3)
+        d.arc((mx-45,my-88,mx+45,my),int(t*85),int(t*85+235),fill=(230,246,250,205),width=5)
+        for x in (mx-42,mx-5,mx+32):
+            d.ellipse((x-13,my+58,x+15,my+84),fill=(255,255,255,235),outline=(150,174,190,255),width=2)
+        if t>7:
+            q=ease(7.0,8.5,t)
+            for k in range(5):
+                sx=mx-35+k*17+math.sin(t*7+k)*20
+                sy=my-25-q*220+abs(math.sin(t*6+k))*35
+                if sy>180:
+                    d.line((sx,sy-18,sx+int(8*math.sin(t*4+k)),sy+13),fill=(245,250,255,255),width=10)
+                    d.ellipse((sx-5,sy+8,sx+12,sy+22),fill=(255,255,255,255))
+    elif act=="sprinkler":
+        sx,sy=575,980
+        rr(d,(sx-48,sy-22,sx+48,sy+18),9,(48,61,74,255),(199,221,230,255),3)
+        d.ellipse((sx-18,sy-35,sx+18,sy+4),fill=(90,177,210,255),outline=(235,248,255,255),width=2)
+        if t>3:
+            angle=t*3.4
+            for arm in range(5):
+                a=angle+arm*math.tau/5
+                ex=sx+int(math.cos(a)*225);ey=sy-150+int(math.sin(a)*100)
+                d.line((sx,sy-22,ex,ey),fill=(125,222,255,175),width=6)
+                for q in range(1,6):
+                    px=sx+(ex-sx)*q/6;py=(sy-22)+(ey-(sy-22))*q/6
+                    d.ellipse((px-4,py-4,px+4,py+4),fill=(193,240,255,220))
+    elif act=="checkout":
+        rr(d,(540,470,690,935),18,(42,55,72,255),(195,218,232,255),4)
+        rr(d,(560,500,670,625),8,(8,23,40,255),(117,222,247,255),3)
+        d.text((615,548),"SCAN ITEM",font=font(15,True),fill=(161,247,213,255),anchor="mm")
+        d.rectangle((555,665,675,690),fill=(27,39,55,255))
+        d.line((565,678,665,678),fill=(255,75,78,220),width=4)
+        rr(d,(560,790,675,885),10,(19,33,48,255),(167,192,208,255),3)
+        # Item slides from scanner to bagging area, then the scale flashes.
+        if t<7.4:
+            ix=510+int(42*ease(3,6,t));iy=735
+            rr(d,(ix-18,iy-20,ix+18,iy+22),7,(240,164,63,255),(255,231,170,255),2)
+        if 7.0<t<11.5:
+            d.ellipse((617,705,647,735),fill=(255,78,78,255))
+            d.text((615,748),"REMOVE",font=font(12,True),fill=(255,225,225,255),anchor="mm")
+    elif act=="kite":
+        q=ease(2,12,t);kx=470+135*math.sin(t*.55);ky=335-125*q+24*math.sin(t*2)
+        # Diamond kite with cross spars and tail bows.
+        d.polygon([(kx,ky-57),(kx+58,ky),(kx,ky+58),(kx-58,ky)],fill=(242,76,112,255),outline=(255,246,230,255))
+        d.line((kx-58,ky,kx+58,ky),fill=(255,241,225,255),width=4)
+        d.line((kx,ky-57,kx,ky+58),fill=(255,241,225,255),width=4)
+        d.line((cx+45,hy+2,kx,ky+58),fill=(255,255,255,235),width=3)
+        for k in range(6):
+            tx=kx+int(16*math.sin(t*2+k));ty=ky+70+k*30
+            d.ellipse((tx-6,ty-5,tx+6,ty+5),fill=(255,211,93,255))
+        if t>11.8:
+            d.line((kx,ky+58,kx+100,ky+110),fill=(255,255,255,110),width=3)
+    elif act=="popcorn":
+        mx,my=580,735
+        rr(d,(mx-70,my-150,mx+70,my+125),18,(25,36,52,255),(248,204,126,255),4)
+        d.rectangle((mx-48,my-120,mx+48,my+70),fill=(248,189,78,220),outline=(255,241,205,255),width=3)
+        d.ellipse((mx-40,my-114,mx+40,my-34),fill=(255,239,198,255))
+        # Random-looking but deterministic kernels rise and scatter after the button press.
+        if t>6.5:
+            for k in range(34):
+                q=(k*0.61803398875)%1
+                phase=(t*1.7+k*.47)
+                px=mx-115+((k*67+int(t*26))%235)
+                py=my-45-int((q*210+abs(math.sin(phase))*85)*ease(6.5,8.2,t))
+                if 8.2<t<15.5:
+                    py += int((t-8.2)*24)
+                if 160<py<1070:
+                    d.ellipse((px-7,py-6,px+7,py+6),fill=(255,211,105,255),outline=(255,248,215,255),width=1)
+        rr(d,(mx-76,910,mx+76,1030),14,(197,50,57,255),(255,222,187,255),4)
+        d.text((mx,970),"POP!",font=font(25,True),fill=(255,248,224,255),anchor="mm")
+
 def _build_world_variation(im, ep, t):
     """Seeded location dressing, time-of-day grading, weather and seasonal motion."""
     seed=int(ep.get("scene_seed",ep.get("background_variant",0)) or 0)
@@ -736,7 +913,11 @@ def _build_world_variation(im, ep, t):
         "skatepark":["rail","ramp_sign","board_rack","safety_sign","bench","cone"],
         "museum":["display_case","pedestal","exhibit_sign","rope_barrier","spotlight","bench"],
         "snowpark":["snowbank","snow_cone","snow_sign","sled","pine_tree","flag"],
-        "cafe":["menu_board","coffee_sign","cup_stack","pastry_case","plant","table"]
+        "cafe":["menu_board","coffee_sign","cup_stack","pastry_case","plant","table"],
+        "mall":["shop_sign","bench","plant","directory","sale_board","floor_tile"],
+        "laundry_room":["laundry_basket","detergent","sock_stack","timer","hanger","towel"],
+        "garden":["flowerpot","watering_can","garden_sign","plant","birdbath","sprinkler"],
+        "cinema_lobby":["movie_poster","ticket_sign","popcorn_bucket","seat","snack_sign","lamp"]
     }
     options=decor.get(loc,["plant","sign","crate","lamp"])
     count=2+(seed%3)
@@ -762,7 +943,11 @@ def _build_world_variation(im, ep, t):
             d.line((x-12,y+15,x+90,y+15),fill=(188,202,217,255),width=8)
             d.line((x,y+15,x,y+70),fill=(75,87,104,255),width=6)
             d.line((x+78,y+15,x+78,y+70),fill=(75,87,104,255),width=6)
-        elif prop in ("display_case","pastry_case"):
+        elif prop in ("laundry_basket","popcorn_bucket","watering_can"):
+            rr(d,(x-8,y+5,x+78,y+65),10,(63,93,116,235),(225,238,246,210),3)
+            for q in range(4):d.arc((x+q*16,y+8,x+q*16+24,y+50),180,350,fill=(240,246,250,160),width=2)
+        elif prop in ("display_case","pastry_case","movie_poster"):
+
             rr(d,(x-8,y-15,x+96,y+75),9,(30,54,77,190),(210,230,241,220),3)
             d.rectangle((x+3,y+22,x+84,y+32),fill=(255,223,167,180))
             d.ellipse((x+23,y-2,x+45,y+20),fill=(232,168,93,220))
@@ -786,7 +971,7 @@ def _build_world_variation(im, ep, t):
             rr(d,(x,y,x+50,y+38),6,color,(255,255,255,170),2)
 
     # Weather and seasonal ambience. Particles move deterministically between frames.
-    outdoor=loc in ("beach","park","city_street","rooftop","skatepark","snowpark")
+    outdoor=loc in ("beach","park","city_street","rooftop","skatepark","snowpark","garden")
     if outdoor and season=="spring":
         for i in range(20):
             x=(i*79+seed%113+int(t*8))%720
@@ -1035,7 +1220,7 @@ def draw_frame(ep,t):
 def render(ep,out):
     cmd=["ffmpeg","-y","-loglevel","error","-f","rawvideo","-vcodec","rawvideo",
          "-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-an",
-         "-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",
+         "-c:v","libx264","-preset","ultrafast","-threads","4","-crf","20","-pix_fmt","yuv420p",
          "-movflags","+faststart",str(out)]
     proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     try:
