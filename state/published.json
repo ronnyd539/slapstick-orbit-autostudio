@@ -258,6 +258,17 @@
       "hook_style": "prop-first",
       "cold_open": "The copier is making copies of everything!",
       "visibility": "private"
+    },
+    "344735c8c04478644e95": {
+      "video_id": "jrf86wDEubQ",
+      "title": "Orbit's Toast Has No Brakes! #Shorts | Slapstick Orbit",
+      "slot": "manual-50766764214-1",
+      "published_at": "2026-12-21T09:10:18.834386+00:00",
+      "story_fingerprint": "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617",
+      "scenario_id": "toaster_pop",
+      "hook_style": "prop-first",
+      "cold_open": "Orbit, incoming toast!",
+      "visibility": "private"
     }
   }
 }

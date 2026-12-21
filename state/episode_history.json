@@ -30,7 +30,8 @@
     "4a1de041075397aef6d4",
     "15423cdf6eeb52cebc90",
     "b6bea9434f7f4d82b481",
-    "264242c91d9756d50a07"
+    "264242c91d9756d50a07",
+    "344735c8c04478644e95"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -63,7 +64,8 @@
     "ac6e7fd04bdc3adf6719f0b4ece75203286ab0fe243f3bc900385749b5f4299b",
     "8acc016a3b87e1aa57a004dc5576b8b6ad6e482fb429d155f8b91c0735f4bbc1",
     "b4cf0002360fd7b11d22f5460065344b67c65fe11a46e7a68ba3681596bf8f27",
-    "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71"
+    "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71",
+    "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -81,10 +83,11 @@
     "remote_pause",
     "photocopier",
     "laundry_pop",
-    "museum_lasers"
+    "museum_lasers",
+    "toaster_pop"
   ],
   "scenario_cycle": 1,
-  "counter": 31,
+  "counter": 32,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -180,6 +183,14 @@
       "title": "Can Orbit Cross Without Touching A Laser? #Shorts | Slapstick Orbit",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-21T08:56:23.245183+00:00"
+    },
+    {
+      "fingerprint": "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617",
+      "scenario_id": "toaster_pop",
+      "text": "Orbit, incoming toast! Two slices of bread were about to change his morning. He slides the bread into the toaster and waits for the click. The toaster pops both slices higher than expected. Breakfast is ready, including an accidental toast helmet. Extra crispy. Extra surprising.",
+      "title": "Orbit's Toast Has No Brakes! #Shorts | Slapstick Orbit",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-21T09:09:46.548364+00:00"
     }
   ],
   "reservations": {
@@ -283,6 +294,14 @@
       "fingerprint": "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71",
       "status": "failed_reserved",
       "updated_at": "2026-12-21T08:56:47.277983+00:00"
+    },
+    "344735c8c04478644e95": {
+      "title": "Orbit's Toast Has No Brakes! #Shorts | Slapstick Orbit",
+      "scenario_id": "toaster_pop",
+      "fingerprint": "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617",
+      "status": "published",
+      "updated_at": "2026-12-21T09:10:18.833379+00:00",
+      "video_id": "jrf86wDEubQ"
     }
   }
 }
