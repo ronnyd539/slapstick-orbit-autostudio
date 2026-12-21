@@ -1,110 +1,284 @@
-"""Free offline, beat-synchronised English voice generation.
+"""Premium free offline US-English narration.
 
-Default: eSpeak NG / eSpeak.
-Optional: Piper only when the model repository license is verified as MIT,
-the model card identifies the LJSpeech dataset as public domain, and the
-workflow has independently approved the model checksum. No paid service is used.
+Priority order:
+  1. Kokoro-82M ONNX, American English af_heart voice (Apache-2.0 model).
+  2. Piper en_US-ljspeech-medium (optional MIT project / public-domain dataset voice).
+  3. eSpeak NG US English (system fallback).
+
+Kokoro is the preferred neural voice. Every sentence is rendered with measured
+wave duration for captions. The full episode is rendered with one engine only;
+if any segment fails, the entire episode retries with the next engine so it never
+mixes unrelated voices in one Short.
 """
-import os, shutil, subprocess, tempfile, wave, struct
+import os
+import shutil
+import subprocess
+import tempfile
+import wave
 from pathlib import Path
 
-RATE=22050
-CHANNELS=1
-SAMPLE_WIDTH=2
-LINE_GAP_SECONDS=0.06
+RATE = 22050
+CHANNELS = 1
+SAMPLE_WIDTH = 2
+BASE_SPEED = 170
+MAX_ATTEMPTS = 7
+
+_KOKORO = None
+_KOKORO_LOAD_ERROR = None
+
+# Slightly livelier hook/escalation and a slower final punchline. These are
+# subtle speed changes, not pitch-shifting or artificial voice cloning.
+_BEAT_SPEED = (0.045, 0.005, -0.015, 0.045, -0.005, -0.045, -0.02)
+_GAPS = (0.14, 0.10, 0.12, 0.17, 0.26, 0.20)
+
 
 def _normalise_wav(source, destination, ffmpeg):
     subprocess.run([
-        ffmpeg,"-y","-loglevel","error","-i",str(source),
-        "-ac","1","-ar",str(RATE),"-sample_fmt","s16",str(destination)
-    ],check=True)
+        ffmpeg, "-y", "-loglevel", "error", "-i", str(source),
+        "-ac", "1", "-ar", str(RATE), "-sample_fmt", "s16", str(destination)
+    ], check=True)
 
-def _synth_one(text, output_path, speed, piper=None, model=None, model_card=None):
-    approved=os.environ.get("PIPER_MODEL_LICENSE_APPROVED","").lower()=="true"
-    repo_license=os.environ.get("PIPER_REPO_LICENSE","").strip().lower()
-    card_text=""
-    if model_card and Path(model_card).is_file():
-        card_text=Path(model_card).read_text(encoding="utf-8",errors="replace").lower()
-    # The model repository is marked MIT; the MODEL_CARD separately says the
-    # LJSpeech training dataset is public domain. Do not confuse these licenses.
-    model_repo_allows=(repo_license=="mit")
-    dataset_allows=("dataset" in card_text and "public domain" in card_text)
-    if (piper and model and model_card and approved and model_repo_allows and dataset_allows
-        and Path(model).is_file() and Path(model_card).is_file()):
-        raw=Path(str(output_path)+".piper.wav")
+
+def _kokoro_files():
+    model = os.environ.get("KOKORO_MODEL")
+    voices = os.environ.get("KOKORO_VOICES")
+    if not model or not voices or not Path(model).is_file() or not Path(voices).is_file():
+        return None
+    return model, voices
+
+
+def _load_kokoro():
+    """Load one CPU ONNX session per production process and reuse it for all beats."""
+    global _KOKORO, _KOKORO_LOAD_ERROR
+    if _KOKORO is not None:
+        return _KOKORO
+    if _KOKORO_LOAD_ERROR is not None:
+        raise RuntimeError(_KOKORO_LOAD_ERROR)
+    files = _kokoro_files()
+    if not files:
+        raise RuntimeError("Kokoro model/voice bundle is not installed.")
+    try:
+        import onnxruntime as ort
+        from kokoro_onnx import Kokoro
+        model, voices = files
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = max(1, min(4, os.cpu_count() or 2))
+        options.inter_op_num_threads = 1
+        options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        session = ort.InferenceSession(
+            model, sess_options=options, providers=["CPUExecutionProvider"]
+        )
+        _KOKORO = Kokoro.from_session(session, voices)
+        return _KOKORO
+    except Exception as exc:
+        _KOKORO_LOAD_ERROR = f"Kokoro initialization failed: {exc!r}"
+        raise RuntimeError(_KOKORO_LOAD_ERROR) from exc
+
+
+def _piper_config():
+    piper = os.environ.get("PIPER_BIN") or shutil.which("piper")
+    model = os.environ.get("PIPER_MODEL")
+    card = os.environ.get("PIPER_MODEL_CARD")
+    approved = os.environ.get("PIPER_MODEL_LICENSE_APPROVED", "").lower() == "true"
+    repo_license = os.environ.get("PIPER_REPO_LICENSE", "").strip().lower()
+    card_text = ""
+    if card and Path(card).is_file():
+        card_text = Path(card).read_text(encoding="utf-8", errors="replace").lower()
+    allowed = ("dataset" in card_text and "public domain" in card_text and repo_license == "mit")
+    if piper and model and Path(model).is_file() and approved and allowed:
+        return piper, model
+    return None
+
+
+def _available_engines():
+    engines = []
+    if _kokoro_files():
         try:
-            length_scale=max(0.82,min(1.0,170.0/max(170.0,float(speed))))
-            subprocess.run([piper,"--model",model,"--output_file",str(raw),
-                            "--length_scale",str(round(length_scale,3))],
-                           input=text,text=True,check=True)
-            ffmpeg=shutil.which("ffmpeg")
-            if not ffmpeg: raise RuntimeError("FFmpeg is required to normalise Piper output.")
-            _normalise_wav(raw,output_path,ffmpeg)
-            raw.unlink(missing_ok=True)
-            return "Piper en_US-ljspeech-medium (US English)"
+            _load_kokoro()
+            engines.append("kokoro")
+            print("TTS: Kokoro neural voice available (" + os.environ.get("KOKORO_VOICE", "af_heart") + ")", flush=True)
         except Exception as exc:
-            print(f"Piper voice unavailable; falling back to eSpeak NG: {exc}",flush=True)
-            raw.unlink(missing_ok=True)
-    espeak=shutil.which("espeak-ng") or shutil.which("espeak")
+            print("TTS: Kokoro unavailable; checking fallbacks:", exc, flush=True)
+    if _piper_config():
+        engines.append("piper")
+        print("TTS: Piper neural fallback available", flush=True)
+    if shutil.which("espeak-ng") or shutil.which("espeak"):
+        engines.append("espeak")
+    if not engines:
+        raise RuntimeError("No free offline TTS engine found. Install Kokoro, Piper or eSpeak NG.")
+    return engines
+
+
+def _synth_kokoro(text, output_path, speed, beat_index):
+    import soundfile as sf
+    engine = _load_kokoro()
+    voice = os.environ.get("KOKORO_VOICE", "af_heart").strip() or "af_heart"
+    # 170 WPM baseline = lively but readable. Speed rises only if the episode
+    # exceeds 19.6s. The hook and escalation are a touch quicker; final joke slower.
+    global_speed = 1.0 + (float(speed) - BASE_SPEED) * 0.003
+    beat_adjust = _BEAT_SPEED[min(beat_index, len(_BEAT_SPEED) - 1)]
+    tts_speed = max(0.92, min(1.24, global_speed + beat_adjust))
+    samples, sample_rate = engine.create(
+        text, voice=voice, speed=tts_speed, lang="en-us"
+    )
+    raw = Path(str(output_path) + ".kokoro.wav")
+    sf.write(str(raw), samples, int(sample_rate), subtype="PCM_16")
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("FFmpeg required to normalize Kokoro output.")
+    _normalise_wav(raw, output_path, ffmpeg)
+    raw.unlink(missing_ok=True)
+    return f"Kokoro-82M {voice} (US English)"
+
+
+def _synth_piper(text, output_path, speed):
+    piper_config = _piper_config()
+    if not piper_config:
+        raise RuntimeError("Approved Piper voice model is unavailable.")
+    piper, model = piper_config
+    raw = Path(str(output_path) + ".piper.wav")
+    length_scale = max(0.82, min(1.0, 170.0 / max(170.0, float(speed))))
+    subprocess.run([
+        piper, "--model", model, "--output_file", str(raw),
+        "--length_scale", str(round(length_scale, 3))
+    ], input=text, text=True, check=True)
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("FFmpeg required to normalize Piper output.")
+    _normalise_wav(raw, output_path, ffmpeg)
+    raw.unlink(missing_ok=True)
+    return "Piper en_US-ljspeech-medium (US English)"
+
+
+def _synth_espeak(text, output_path, speed):
+    espeak = shutil.which("espeak-ng") or shutil.which("espeak")
     if not espeak:
-        raise RuntimeError("No free offline TTS found. Install espeak-ng or configure a licensed Piper voice.")
-    subprocess.run([espeak,"-v","en-us","-s",str(speed),"-p","48","-a","168","-g","8",
-                    "-w",str(output_path),text],check=True)
+        raise RuntimeError("eSpeak NG is not installed.")
+    subprocess.run([
+        espeak, "-v", "en-us", "-s", str(speed), "-p", "48", "-a", "168", "-g", "8",
+        "-w", str(output_path), text
+    ], check=True)
     return "eSpeak NG (US English)"
 
-def synthesize_lines(lines, output_path, max_duration=19.6):
-    """Create one WAV and return caption timings based on measured line durations."""
-    lines=[str(x).strip() for x in lines if str(x).strip()]
-    if not lines: raise ValueError("Episode has no narration lines.")
-    if len(lines)>7: raise ValueError("Narration has too many beats; maximum is seven.")
-    piper=os.environ.get("PIPER_BIN") or shutil.which("piper")
-    model=os.environ.get("PIPER_MODEL")
-    card=os.environ.get("PIPER_MODEL_CARD")
-    with tempfile.TemporaryDirectory(prefix="orbit-tts-") as td:
-        td=Path(td)
-        speed=170
-        chosen_engine=None
-        parts=[]
-        # Up to 230 WPM is the absolute fallback ceiling for six-beat scripts.
-        # The generator keeps each beat distinct; it never silently drops a story beat.
-        for attempt in range(7):
-            parts=[]
-            for i,line in enumerate(lines):
-                path=td/f"line-{i}.wav"
-                chosen_engine=_synth_one(line,path,speed,piper,model,card)
-                with wave.open(str(path),"rb") as w:
-                    if w.getframerate()!=RATE or w.getnchannels()!=CHANNELS or w.getsampwidth()!=SAMPLE_WIDTH:
-                        normal=td/f"normal-{i}.wav"
-                        ffmpeg=shutil.which("ffmpeg")
-                        if not ffmpeg: raise RuntimeError("FFmpeg required to normalise TTS audio.")
-                        _normalise_wav(path,normal,ffmpeg);path=normal
-                    with wave.open(str(path),"rb") as w2:
-                        frames=w2.readframes(w2.getnframes())
-                        duration=w2.getnframes()/w2.getframerate()
-                parts.append((path,frames,duration))
-            total=sum(x[2] for x in parts)+LINE_GAP_SECONDS*(len(parts)-1)
-            if total<=max_duration: break
-            speed += 10
-        if total>max_duration:
-            raise RuntimeError(f"Narration is too long ({total:.1f}s). Shorten the script instead of rushing speech.")
-        gap_frames=int(LINE_GAP_SECONDS*RATE)
-        timings=[];cursor=0.0;audio=bytearray()
-        for i,(path,frames,duration) in enumerate(parts):
-            start=cursor;audio.extend(frames);cursor+=duration
-            end=cursor
-            timings.append({"start":round(start,3),"end":round(end,3),"text":lines[i]})
-            if i<len(parts)-1:
-                audio.extend(b"\x00\x00"*gap_frames);cursor+=gap_frames/RATE
-        with wave.open(str(output_path),"wb") as out:
-            out.setnchannels(CHANNELS);out.setsampwidth(SAMPLE_WIDTH);out.setframerate(RATE)
-            out.writeframes(bytes(audio))
-    return {"engine":chosen_engine,"speed":speed,"duration":round(cursor,3),"timings":timings}
 
-def write_srt(timings,path):
+def _synth_one(text, output_path, speed, engine, beat_index):
+    if engine == "kokoro":
+        return _synth_kokoro(text, output_path, speed, beat_index)
+    if engine == "piper":
+        return _synth_piper(text, output_path, speed)
+    if engine == "espeak":
+        return _synth_espeak(text, output_path, speed)
+    raise ValueError("Unknown TTS engine: " + str(engine))
+
+
+def synthesize_lines(lines, output_path, max_duration=19.6):
+    """Create consistent-voice narration and measured SRT timings for each beat."""
+    lines = [str(x).strip() for x in lines if str(x).strip()]
+    if not lines:
+        raise ValueError("Episode has no narration lines.")
+    if len(lines) > 7:
+        raise ValueError("Narration has too many beats; maximum is seven.")
+    engines = _available_engines()
+    last_error = None
+    with tempfile.TemporaryDirectory(prefix="orbit-tts-") as td:
+        td = Path(td)
+        for engine in engines:
+            speed = BASE_SPEED
+            for attempt in range(MAX_ATTEMPTS):
+                parts = []
+                try:
+                    for index, line in enumerate(lines):
+                        path = td / f"{engine}-line-{index}.wav"
+                        engine_name = _synth_one(line, path, speed, engine, index)
+                        with wave.open(str(path), "rb") as wav:
+                            if (wav.getframerate() != RATE or wav.getnchannels() != CHANNELS
+                                    or wav.getsampwidth() != SAMPLE_WIDTH):
+                                normal = td / f"{engine}-normal-{index}.wav"
+                                ffmpeg = shutil.which("ffmpeg")
+                                if not ffmpeg:
+                                    raise RuntimeError("FFmpeg required to normalize TTS audio.")
+                                _normalise_wav(path, normal, ffmpeg)
+                                path = normal
+                            with wave.open(str(path), "rb") as wav:
+                                frames = wav.readframes(wav.getnframes())
+                                duration = wav.getnframes() / wav.getframerate()
+                        parts.append((path, frames, duration))
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    parts = []
+                    print(f"TTS: {engine} failed; retrying full episode with next engine: {exc!r}", flush=True)
+                    break
+
+                gaps = [_GAPS[min(i, len(_GAPS) - 1)] for i in range(len(parts) - 1)]
+                total = sum(x[2] for x in parts) + sum(gaps)
+                if total <= max_duration:
+                    break
+                speed += 10
+                parts = []
+            else:
+                total = float("inf")
+
+            if parts:
+                gaps = [_GAPS[min(i, len(_GAPS) - 1)] for i in range(len(parts) - 1)]
+                total = sum(x[2] for x in parts) + sum(gaps)
+                if total <= max_duration:
+                    break
+                last_error = RuntimeError(
+                    f"Narration is too long ({total:.1f}s) at safe {engine} speed."
+                )
+                parts = []
+                print(f"TTS: {engine} is too long; trying the next free engine.", flush=True)
+        else:
+            raise RuntimeError(
+                f"No narration engine could fit the full script in {max_duration:.1f}s. "
+                f"Last issue: {last_error!r}. Shorten the script instead of dropping beats."
+            )
+
+        # `parts` contains a complete episode synthesized by one engine only.
+        gaps = [_GAPS[min(i, len(_GAPS) - 1)] for i in range(len(parts) - 1)]
+        timings = []
+        cursor = 0.0
+        audio = bytearray()
+        for i, (_, frames, duration) in enumerate(parts):
+            start = cursor
+            audio.extend(frames)
+            cursor += duration
+            timings.append({"start": round(start, 3), "end": round(cursor, 3), "text": lines[i]})
+            if i < len(parts) - 1:
+                gap_frames = int(gaps[i] * RATE)
+                audio.extend(b"\x00\x00" * gap_frames)
+                cursor += gap_frames / RATE
+        with wave.open(str(output_path), "wb") as out:
+            out.setnchannels(CHANNELS)
+            out.setsampwidth(SAMPLE_WIDTH)
+            out.setframerate(RATE)
+            out.writeframes(bytes(audio))
+    return {
+        "engine": engine_name,
+        "speed": speed,
+        "duration": round(cursor, 3),
+        "timings": timings,
+        "voice": os.environ.get("KOKORO_VOICE", "af_heart") if engine == "kokoro" else None,
+    }
+
+
+def write_srt(timings, path):
     def stamp(seconds):
-        ms=round(seconds*1000);h=ms//3600000;ms%=3600000;m=ms//60000;ms%=60000;s=ms//1000;ms%=1000
+        ms = round(seconds * 1000)
+        h = ms // 3600000
+        ms %= 3600000
+        m = ms // 60000
+        ms %= 60000
+        s = ms // 1000
+        ms %= 1000
         return f"{h:02}:{m:02}:{s:02},{ms:03}"
-    rows=[]
-    for i,item in enumerate(timings,1):
-        rows.extend([str(i),f'{stamp(item["start"])} --> {stamp(item["end"])}',item["text"],""])
-    Path(path).write_text("\n".join(rows),encoding="utf-8")
+    rows = []
+    for i, item in enumerate(timings, 1):
+        rows.extend([
+            str(i),
+            f'{stamp(item["start"])} --> {stamp(item["end"])}',
+            item["text"],
+            "",
+        ])
+    Path(path).write_text("\n".join(rows), encoding="utf-8")

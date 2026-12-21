@@ -56,17 +56,76 @@ jobs:
         run: |
           pip install "piper-tts>=1.2,<2" || echo "Piper install unavailable; eSpeak NG remains enabled."
 
-      - name: Cache free US-English neural voice
+      - name: Try optional Kokoro neural TTS runtime
+        shell: bash
+        run: |
+          pip install "kokoro-onnx==0.6.1" "soundfile>=0.12,<1" \
+            || echo "Kokoro runtime install unavailable; Piper/eSpeak fallback remains enabled."
+
+      - name: Cache free neural voice models
         uses: actions/cache@v4
         with:
           path: .voices
-          key: piper-en-us-ljspeech-medium-v1.0.0-6f52a751
+          key: orbit-kokoro-v1.0-fp32-voices-v1.0-beb0d184-bca610b8-piper-fallback-v1
+          restore-keys: |
+            piper-en-us-ljspeech-medium-v1.0.0-
+
+      - name: Prepare optional Kokoro neural voice
+        shell: bash
+        run: |
+          set -u
+          mkdir -p .voices/kokoro
+          BASE="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1"
+          MODEL=".voices/kokoro/kokoro-v1.0.onnx"
+          VOICES=".voices/kokoro/voices-v1.0.bin"
+
+          download_optional() {
+            local url="$1" target="$2"
+            [ -s "$target" ] && return 0
+            echo "Downloading optional Kokoro asset: $(basename "$target")"
+            if curl --fail --location --silent --show-error \
+              --connect-timeout 20 --max-time 1200 --retry 2 --retry-delay 5 \
+              "$url" -o "$target.tmp"; then
+              mv "$target.tmp" "$target"
+              return 0
+            fi
+            rm -f "$target.tmp" "$target"
+            return 1
+          }
+
+          MODEL_OK=true
+          download_optional "$BASE/kokoro-v1.0.onnx" "$MODEL" || MODEL_OK=false
+          download_optional "$BASE/voices-v1.0.bin" "$VOICES" || MODEL_OK=false
+          MODEL_HASH=false
+          VOICE_HASH=false
+          if [ -s "$MODEL" ] && echo "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a  $MODEL" | sha256sum -c - >/dev/null 2>&1; then MODEL_HASH=true; fi
+          if [ -s "$VOICES" ] && echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  $VOICES" | sha256sum -c - >/dev/null 2>&1; then VOICE_HASH=true; fi
+
+          RUNTIME_OK=false
+          if python -c "import kokoro_onnx, onnxruntime, soundfile" >/dev/null 2>&1; then RUNTIME_OK=true; fi
+          if [ "$MODEL_OK" = true ] && [ "$MODEL_HASH" = true ] \
+             && [ "$VOICE_HASH" = true ] && [ "$RUNTIME_OK" = true ]; then
+            echo "KOKORO_MODEL=$GITHUB_WORKSPACE/$MODEL" >> "$GITHUB_ENV"
+            echo "KOKORO_VOICES=$GITHUB_WORKSPACE/$VOICES" >> "$GITHUB_ENV"
+            echo "KOKORO_VOICE=af_heart" >> "$GITHUB_ENV"
+            echo "Kokoro-82M full-precision model verified; using American English af_heart voice."
+          else
+            echo "Kokoro files/runtime unavailable or checksum failed; Piper/eSpeak fallback will be used."
+          fi
 
       - name: Prepare optional Piper neural voice
         shell: bash
         run: |
           set -u
           mkdir -p .voices
+          if [ -s .voices/kokoro/kokoro-v1.0.onnx ] \
+             && [ -s .voices/kokoro/voices-v1.0.bin ] \
+             && echo "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a  .voices/kokoro/kokoro-v1.0.onnx" | sha256sum -c - >/dev/null 2>&1 \
+             && echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  .voices/kokoro/voices-v1.0.bin" | sha256sum -c - >/dev/null 2>&1 \
+             && python -c "import kokoro_onnx, onnxruntime, soundfile" >/dev/null 2>&1; then
+            echo "Kokoro verified; skipping Piper download to avoid redundant model traffic."
+            exit 0
+          fi
           BASE="https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ljspeech/medium"
           MODEL=".voices/en_US-ljspeech-medium.onnx"
           CONFIG=".voices/en_US-ljspeech-medium.onnx.json"
@@ -138,6 +197,7 @@ jobs:
           YT_CAPTION_REFRESH_TOKEN: ${{ secrets.YT_CAPTION_REFRESH_TOKEN }}
           YT_UPLOAD_CAPTIONS: "true"
           INCLUDE_CHATGPT_CREDIT: "true"
+          KOKORO_VOICE: af_heart
           PUBLISH_PRIVACY: private
         run: python src/producer.py
 
