@@ -1,9 +1,11 @@
 """Premium free offline US-English narration.
 
 Priority order:
-  1. Kokoro-82M ONNX, American English af_heart voice (Apache-2.0 model).
-  2. Piper en_US-ljspeech-medium (optional MIT project / public-domain dataset voice).
-  3. eSpeak NG US English (system fallback).
+  1. Kokoro-82M ONNX, American English am_michael voice (Apache-2.0 model).
+  2. eSpeak NG US English, low-mid synthetic male-style fallback.
+
+Piper's cached LJSpeech voice is a different speaker, so this profile deliberately
+does not switch to it and break the reference-like male voice consistency.
 
 Kokoro is the preferred neural voice. Every sentence is rendered with measured
 wave duration for captions. The full episode is rendered with one engine only;
@@ -20,7 +22,7 @@ from pathlib import Path
 RATE = 22050
 CHANNELS = 1
 SAMPLE_WIDTH = 2
-BASE_SPEED = 176
+BASE_SPEED = 170
 MAX_ATTEMPTS = 13
 
 _KOKORO = None
@@ -28,8 +30,9 @@ _KOKORO_LOAD_ERROR = None
 
 # Slightly livelier hook/escalation and a slower final punchline. These are
 # subtle speed changes, not pitch-shifting or artificial voice cloning.
-_BEAT_SPEED = (0.065, 0.015, -0.005, 0.075, 0.005, -0.055, -0.025)
-_GAPS = (0.12, 0.09, 0.10, 0.14, 0.24, 0.18)
+_BEAT_SPEED = (0.055, 0.005, -0.015, 0.075, 0.0, -0.045, -0.025)
+_GAPS = (0.10, 0.085, 0.09, 0.12, 0.20, 0.14)
+_ESPEAK_BEAT_RATE = (1.055, 1.0, 0.985, 1.075, 1.0, 0.94, 0.97)
 
 
 def _normalise_wav(source, destination, ffmpeg):
@@ -96,29 +99,29 @@ def _available_engines():
         try:
             _load_kokoro()
             engines.append("kokoro")
-            print("TTS: Kokoro neural voice available (" + os.environ.get("KOKORO_VOICE", "af_heart") + ")", flush=True)
+            print("TTS: Kokoro neural voice available (" + os.environ.get("KOKORO_VOICE", "am_michael") + ")", flush=True)
         except Exception as exc:
             print("TTS: Kokoro unavailable; checking fallbacks:", exc, flush=True)
-    if _piper_config():
-        engines.append("piper")
-        print("TTS: Piper neural fallback available", flush=True)
+    # The cached LJSpeech Piper model is a different-speaker voice. Do not switch
+    # to it mid-channel; keeping the reference-like American male voice consistent
+    # is more important than using every available model.
     if shutil.which("espeak-ng") or shutil.which("espeak"):
         engines.append("espeak")
     if not engines:
-        raise RuntimeError("No free offline TTS engine found. Install Kokoro, Piper or eSpeak NG.")
+        raise RuntimeError("No free offline TTS engine found. Install Kokoro or eSpeak NG.")
     return engines
 
 
 def _synth_kokoro(text, output_path, speed, beat_index):
     import soundfile as sf
     engine = _load_kokoro()
-    voice = os.environ.get("KOKORO_VOICE", "af_heart").strip() or "af_heart"
-    # Reference-informed 176 WPM baseline: bright, brisk, conversational American
-    # cartoon narration. Hooks/escalations are more animated; the final punchline
-    # relaxes slightly. Speed rises only when the complete episode exceeds 19.6s.
-    global_speed = 1.0 + (float(speed) - BASE_SPEED) * 0.003
+    voice = os.environ.get("KOKORO_VOICE", "am_michael").strip() or "am_michael"
+    # Reference-informed synthetic US-English male cartoon delivery: mid-low
+    # register, crisp consonants, compact pauses and a lightly mechanical cadence.
+    # The first/escalation beats are slightly brisker; the final punchline eases back.
+    global_speed = 1.0 + (float(speed) - BASE_SPEED) * 0.0032
     beat_adjust = _BEAT_SPEED[min(beat_index, len(_BEAT_SPEED) - 1)]
-    tts_speed = max(0.92, min(1.35, global_speed + beat_adjust))
+    tts_speed = max(0.94, min(1.34, global_speed + beat_adjust))
     samples, sample_rate = engine.create(
         text, voice=voice, speed=tts_speed, lang="en-us"
     )
@@ -151,15 +154,17 @@ def _synth_piper(text, output_path, speed):
     return "Piper en_US-ljspeech-medium (US English)"
 
 
-def _synth_espeak(text, output_path, speed):
+def _synth_espeak(text, output_path, speed, beat_index=0):
     espeak = shutil.which("espeak-ng") or shutil.which("espeak")
     if not espeak:
         raise RuntimeError("eSpeak NG is not installed.")
+    beat_rate = _ESPEAK_BEAT_RATE[min(beat_index, len(_ESPEAK_BEAT_RATE) - 1)]
+    line_speed = max(145, min(330, int(round(float(speed) * beat_rate))))
     subprocess.run([
-        espeak, "-v", "en-us", "-s", str(speed), "-p", "56", "-a", "168", "-g", "6",
+        espeak, "-v", "en-us", "-s", str(line_speed), "-p", "45", "-a", "168", "-g", "4",
         "-w", str(output_path), text
     ], check=True)
-    return "eSpeak NG (US English)"
+    return "eSpeak NG US male-style robotic fallback"
 
 
 def _synth_one(text, output_path, speed, engine, beat_index):
@@ -168,7 +173,7 @@ def _synth_one(text, output_path, speed, engine, beat_index):
     if engine == "piper":
         return _synth_piper(text, output_path, speed)
     if engine == "espeak":
-        return _synth_espeak(text, output_path, speed)
+        return _synth_espeak(text, output_path, speed, beat_index)
     raise ValueError("Unknown TTS engine: " + str(engine))
 
 
@@ -204,7 +209,6 @@ def synthesize_lines(lines, output_path, max_duration=19.6):
                                 frames = wav.readframes(wav.getnframes())
                                 duration = wav.getnframes() / wav.getframerate()
                         parts.append((path, frames, duration))
-                    break
                 except Exception as exc:
                     last_error = exc
                     parts = []
@@ -260,7 +264,7 @@ def synthesize_lines(lines, output_path, max_duration=19.6):
         "speed": speed,
         "duration": round(cursor, 3),
         "timings": timings,
-        "voice": os.environ.get("KOKORO_VOICE", "af_heart") if engine == "kokoro" else None,
+        "voice": os.environ.get("KOKORO_VOICE", "am_michael") if engine == "kokoro" else None,
     }
 
 
