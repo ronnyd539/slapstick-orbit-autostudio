@@ -20,7 +20,7 @@ from pathlib import Path
 RATE = 22050
 CHANNELS = 1
 SAMPLE_WIDTH = 2
-BASE_SPEED = 170
+BASE_SPEED = 176
 MAX_ATTEMPTS = 7
 
 _KOKORO = None
@@ -28,8 +28,8 @@ _KOKORO_LOAD_ERROR = None
 
 # Slightly livelier hook/escalation and a slower final punchline. These are
 # subtle speed changes, not pitch-shifting or artificial voice cloning.
-_BEAT_SPEED = (0.045, 0.005, -0.015, 0.045, -0.005, -0.045, -0.02)
-_GAPS = (0.14, 0.10, 0.12, 0.17, 0.26, 0.20)
+_BEAT_SPEED = (0.065, 0.015, -0.005, 0.075, 0.005, -0.055, -0.025)
+_GAPS = (0.12, 0.09, 0.10, 0.14, 0.24, 0.18)
 
 
 def _normalise_wav(source, destination, ffmpeg):
@@ -113,8 +113,9 @@ def _synth_kokoro(text, output_path, speed, beat_index):
     import soundfile as sf
     engine = _load_kokoro()
     voice = os.environ.get("KOKORO_VOICE", "af_heart").strip() or "af_heart"
-    # 170 WPM baseline = lively but readable. Speed rises only if the episode
-    # exceeds 19.6s. The hook and escalation are a touch quicker; final joke slower.
+    # Reference-informed 176 WPM baseline: bright, brisk, conversational American
+    # cartoon narration. Hooks/escalations are more animated; the final punchline
+    # relaxes slightly. Speed rises only when the complete episode exceeds 19.6s.
     global_speed = 1.0 + (float(speed) - BASE_SPEED) * 0.003
     beat_adjust = _BEAT_SPEED[min(beat_index, len(_BEAT_SPEED) - 1)]
     tts_speed = max(0.92, min(1.24, global_speed + beat_adjust))
@@ -155,7 +156,7 @@ def _synth_espeak(text, output_path, speed):
     if not espeak:
         raise RuntimeError("eSpeak NG is not installed.")
     subprocess.run([
-        espeak, "-v", "en-us", "-s", str(speed), "-p", "48", "-a", "168", "-g", "8",
+        espeak, "-v", "en-us", "-s", str(speed), "-p", "56", "-a", "168", "-g", "6",
         "-w", str(output_path), text
     ], check=True)
     return "eSpeak NG (US English)"
