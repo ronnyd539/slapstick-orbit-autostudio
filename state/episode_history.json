@@ -24,7 +24,8 @@
     "a36bdc353edb4e9b4535",
     "b0a227e4c15397e832e6",
     "fff8ea038231c7dd2648",
-    "fd6008272d6e358a6435"
+    "fd6008272d6e358a6435",
+    "d01c7e681d3aa14b1d73"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -51,7 +52,8 @@
     "52f2717d15487ee8a392d30eade456a958d7553ba098ec255c7923189e469ce8",
     "e7331a2ac2c98f229414bf82ff9a4acfcf1adbb358064c1aeb4ff2654e2c1871",
     "6aa07c4b520e128d0fe13802d39443e38530e329464714a2c07f1181a0a6d425",
-    "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49"
+    "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49",
+    "c96c3968fc9459729da1d05fe189618c0195b0f8f67ed1892b84c7732cd00266"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -63,10 +65,11 @@
     "selfie_slip",
     "elevator_button",
     "car_wash",
-    "snowball_roll"
+    "snowball_roll",
+    "pizza_drone"
   ],
   "scenario_cycle": 1,
-  "counter": 25,
+  "counter": 26,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -114,6 +117,14 @@
       "scenario_id": "snowball_roll",
       "text": "Orbit had one simple winter plan. He kneels down and pats the snow into shape. The ball gathers snow faster than Orbit can chase it. Orbit stands up covered in snow and looks like the snowman. I only wanted a tiny one.",
       "recorded_at": "2026-12-20T15:30:32.085398+00:00"
+    },
+    {
+      "fingerprint": "c96c3968fc9459729da1d05fe189618c0195b0f8f67ed1892b84c7732cd00266",
+      "scenario_id": "pizza_drone",
+      "text": "Orbit, incoming dinner! The drone glides in and carefully lowers the warm pizza box. The drone tilts and the pizza sails straight toward Orbit. Orbit gets dinner delivered directly to his hair. That is what I call a topping delivery.",
+      "title": "Why Is The Pizza Flying Back?! 🍕 #Shorts | Slapstick Orbit",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-21T04:21:50.972264+00:00"
     }
   ],
   "reservations": {
@@ -172,6 +183,13 @@
       "status": "published",
       "updated_at": "2026-12-20T15:31:19.854244+00:00",
       "video_id": "8oAlpOm1bvs"
+    },
+    "d01c7e681d3aa14b1d73": {
+      "title": "Why Is The Pizza Flying Back?! 🍕 #Shorts | Slapstick Orbit",
+      "scenario_id": "pizza_drone",
+      "fingerprint": "c96c3968fc9459729da1d05fe189618c0195b0f8f67ed1892b84c7732cd00266",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-21T04:22:19.093113+00:00"
     }
   }
 }

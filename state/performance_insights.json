@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "views": 9600,
+    "engaged_views": 1800,
+    "likes": 61,
+    "subscribers_gained": 2,
+    "watch_time_hours": 11.2,
+    "stayed_to_watch_pct": 15.4,
+    "swiped_away_pct": 84.6,
+    "top_examples_approx_views": [
+      {
+        "topic": "pizza drone disaster",
+        "views_approx": 1100
+      },
+      {
+        "topic": "inside-out umbrella",
+        "views_approx": 1100
+      },
+      {
+        "topic": "pizza drone variation",
+        "views_approx": 1000
+      },
+      {
+        "topic": "runaway shopping cart",
+        "views_approx": 956
+      },
+      {
+        "topic": "breakfast/toaster launch",
+        "views_approx": 927
+      }
+    ]
+  },
+  "sample_count": 0,
+  "hook_summary": {},
+  "scenario_summary": {},
+  "recommendations": [
+    "Baseline stayed-to-watch is 15.4%. Prioritise an immediate cold-open action and compare three hook styles; do not add an intro or logo slate.",
+    "98.4% of views showed no subtitle/CC track. Upload the English SRT as a native caption track; retain burned-in captions as a visual fallback.",
+    "Top screenshot examples include pizza drone, umbrella, runaway cart and breakfast mishaps. Treat these as concepts to test, not proof that a specific title caused views.",
+    "The United States is 23.9% of geography views, not a majority. Keep clear US-English dialogue but make physical comedy understandable without region-specific slang."
+  ]
+}
