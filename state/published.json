@@ -269,6 +269,17 @@
       "hook_style": "prop-first",
       "cold_open": "Orbit, incoming toast!",
       "visibility": "private"
+    },
+    "fb798c6eadc98fafddba": {
+      "video_id": "Pm-d8z6wgrA",
+      "title": "That Was NOT A Normal Magnet! #Shorts | Slapstick Orbit",
+      "slot": "manual-50767611401-1",
+      "published_at": "2026-12-21T09:15:27.752018+00:00",
+      "story_fingerprint": "5ffd71308817662f9cdb1b670c8f59a54350bbee093bdf2baeaf264bf49e9a77",
+      "scenario_id": "magnet_mess",
+      "hook_style": "reaction-first",
+      "cold_open": "That magnet is way too strong!",
+      "visibility": "private"
     }
   }
 }

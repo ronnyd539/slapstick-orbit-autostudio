@@ -31,7 +31,8 @@
     "15423cdf6eeb52cebc90",
     "b6bea9434f7f4d82b481",
     "264242c91d9756d50a07",
-    "344735c8c04478644e95"
+    "344735c8c04478644e95",
+    "fb798c6eadc98fafddba"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -65,7 +66,8 @@
     "8acc016a3b87e1aa57a004dc5576b8b6ad6e482fb429d155f8b91c0735f4bbc1",
     "b4cf0002360fd7b11d22f5460065344b67c65fe11a46e7a68ba3681596bf8f27",
     "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71",
-    "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617"
+    "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617",
+    "5ffd71308817662f9cdb1b670c8f59a54350bbee093bdf2baeaf264bf49e9a77"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -84,10 +86,11 @@
     "photocopier",
     "laundry_pop",
     "museum_lasers",
-    "toaster_pop"
+    "toaster_pop",
+    "magnet_mess"
   ],
   "scenario_cycle": 1,
-  "counter": 32,
+  "counter": 33,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -191,6 +194,14 @@
       "title": "Orbit's Toast Has No Brakes! #Shorts | Slapstick Orbit",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-21T09:09:46.548364+00:00"
+    },
+    {
+      "fingerprint": "5ffd71308817662f9cdb1b670c8f59a54350bbee093bdf2baeaf264bf49e9a77",
+      "scenario_id": "magnet_mess",
+      "text": "That magnet is way too strong! Orbit found a magnet marked SUPER STRONG. He gives the magnet a careful tap. The workbench rattles as metal objects slide across it. He ends up wearing half the workshop. I am returning this to the drawer.",
+      "title": "That Was NOT A Normal Magnet! #Shorts | Slapstick Orbit",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-21T09:15:03.237711+00:00"
     }
   ],
   "reservations": {
@@ -302,6 +313,14 @@
       "status": "published",
       "updated_at": "2026-12-21T09:10:18.833379+00:00",
       "video_id": "jrf86wDEubQ"
+    },
+    "fb798c6eadc98fafddba": {
+      "title": "That Was NOT A Normal Magnet! #Shorts | Slapstick Orbit",
+      "scenario_id": "magnet_mess",
+      "fingerprint": "5ffd71308817662f9cdb1b670c8f59a54350bbee093bdf2baeaf264bf49e9a77",
+      "status": "published",
+      "updated_at": "2026-12-21T09:15:27.751332+00:00",
+      "video_id": "Pm-d8z6wgrA"
     }
   }
 }
