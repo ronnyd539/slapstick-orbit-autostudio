@@ -1,0 +1,85 @@
+{
+  "source": "YouTube Studio screenshots supplied in chat",
+  "captured_on": "2026-12-21",
+  "period_days": 28,
+  "shorts": {
+    "views": 9600,
+    "engaged_views": 1800,
+    "likes": 61,
+    "subscribers_gained": 2,
+    "watch_time_hours": 11.2,
+    "stayed_to_watch_pct": 15.4,
+    "swiped_away_pct": 84.6,
+    "top_examples_approx_views": [
+      {
+        "topic": "pizza drone disaster",
+        "views_approx": 1100
+      },
+      {
+        "topic": "inside-out umbrella",
+        "views_approx": 1100
+      },
+      {
+        "topic": "pizza drone variation",
+        "views_approx": 1000
+      },
+      {
+        "topic": "runaway shopping cart",
+        "views_approx": 956
+      },
+      {
+        "topic": "breakfast/toaster launch",
+        "views_approx": 927
+      }
+    ]
+  },
+  "recent_48h_views": 4462,
+  "monthly_audience_approx": 1700,
+  "total_subscribers_at_capture": 5,
+  "audience": {
+    "top_geographies_pct": {
+      "United States": 23.9,
+      "Brazil": 10.0,
+      "Indonesia": 7.5,
+      "Philippines": 5.4,
+      "Iraq": 4.4
+    },
+    "age_pct": {
+      "13-17": 7.8,
+      "18-24": 6.9,
+      "25-34": 44.6,
+      "35-44": 32.5,
+      "45-54": 8.1,
+      "55-64": 0.0,
+      "65+": 0.0
+    },
+    "gender_pct": {
+      "female": 54.9,
+      "male": 45.1
+    },
+    "device_watch_time_pct": {
+      "mobile": 60.2,
+      "tv": 20.4,
+      "tablet": 17.3,
+      "computer": 1.9
+    },
+    "new_viewers_pct": 99.9,
+    "casual_viewers_pct": 0.1,
+    "regular_viewers_pct": 0.0
+  },
+  "captions": {
+    "no_subtitles_or_cc_pct": 98.4,
+    "english_pct": 1.4,
+    "portuguese_pct": 0.0,
+    "german_pct": 0.0,
+    "arabic_pct": 0.0
+  },
+  "action_plan": {
+    "primary_issue": "Low viewed-versus-swiped-away rate; make the first 0.5-1.0 seconds immediately visual and specific.",
+    "experiment": "Run a balanced three-style opening test: impact-first, prop-first, reaction-first.",
+    "captions": "Upload a native English caption track from the generated SRT; keep burned-in captions too.",
+    "content": "Continue testing pizza delivery, weather/umbrella, runaway-object and everyday-disaster concepts, but make each episode's conflict and payoff materially different.",
+    "audience": "Keep clear, globally understandable US English; the United States is the largest single geography but not a majority of views.",
+    "cadence": "Keep the existing two-per-day test schedule for now; improve hooks before increasing volume."
+  }
+}

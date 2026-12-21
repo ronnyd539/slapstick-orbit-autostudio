@@ -9,6 +9,8 @@ from asset_manager import choose as choose_asset
 W, H, FPS, DURATION = 720, 1280, 24, 20
 TOTAL = FPS * DURATION
 _BG_CACHE = {}
+_SCENE_BG_CACHE = {}
+_WORLD_VARIATION_CACHE = {}
 _OPTIONAL_IMAGE_CACHE = {}
 
 PALETTES = [
@@ -49,7 +51,7 @@ def gradient(top, bottom):
     strip.putdata([tuple(round(top[c]*(1-y/(H-1))+bottom[c]*(y/(H-1))) for c in range(3)) for y in range(H)])
     return strip.resize((W,H)).convert("RGBA")
 
-def draw_background(location, palette, t, ep=None):
+def _build_static_background(location, palette, t, ep=None):
     top, floor, accent = PALETTES[palette % len(PALETTES)]
     im = gradient(top, floor)
     if ep:
@@ -195,12 +197,32 @@ def draw_background(location, palette, t, ep=None):
         d.ellipse((x,y,x+4,y+4),fill=(*accent,95))
     return im
 
-def _draw_character_sprite(action,t):
+def draw_background(location, palette, t, ep=None):
+    """Reuse expensive static environment renders; animate only light overlays.
+
+    The old path rebuilt the gradient, glow blur, architecture and set dressing
+    for all 480 frames. Caching that layer materially reduces free-runner time.
+    Weather particles, character, props, camera and the beach water remain live.
+    """
+    seed=int((ep or {}).get("scene_seed",(ep or {}).get("background_variant",0)) or 0)
+    key=(location,int(palette)%len(PALETTES),seed%1000000)
+    if key not in _SCENE_BG_CACHE:
+        _SCENE_BG_CACHE[key]=_build_static_background(location,palette,0,ep).convert("RGBA")
+    im=_SCENE_BG_CACHE[key].copy()
+    if location=="beach":
+        d=ImageDraw.Draw(im,"RGBA")
+        for band in range(4):
+            y=627+band*54
+            pts=[(x,y+int(6*math.sin(x*.025+t*1.7+band))) for x in range(0,W+8,8)]
+            line(d,pts,(145,231,242,150),3)
+    return im
+
+def _draw_character_sprite(action,t,hook_style="prop-first"):
     sprite=Image.new("RGBA",(330,520),(0,0,0,0))
     d=ImageDraw.Draw(sprite,"RGBA")
     # Act timing phases
     run_windows={
-        "beachball":(4.0,7.4),"pizza":(8.0,11.8),"slip":(6.0,9.6),
+        "beachball":(2.8,7.4),"pizza":(5.5,11.8),"slip":(5.0,9.6),
         "cart":(4.8,10.5),"treadmill":(2.0,18.0),"arcade":(7.5,10.8),
         "skateboard":(4.0,11.5),"vacuum":(7.0,12.5),"laser":(5.2,11.8),
         "snowball":(6.0,14.0)
@@ -209,14 +231,25 @@ def _draw_character_sprite(action,t):
     run=ease(a,a+.9,t)*(1-ease(b-.8,b,t))
     impact = ease(12.6,13.2,t)*(1-ease(14.0,14.8,t))
     fall = ease(8.0,9.0,t)*(1-ease(11.4,12.4,t)) if action in ("slip","cart","pizza","beachball","chair","arcade","skateboard","snowball","laser","coffee") else 0
-    surprise = ease(7.0,8.2,t)*(1-ease(10.7,11.7,t))
+    cold_reaction = (1-ease(0.78,1.12,t)) if hook_style in ("reaction-first","impact-first") else 0.0
+    surprise = max(ease(7.0,8.2,t)*(1-ease(10.7,11.7,t)), cold_reaction)
     stride = math.sin(t*12.5)*39*run
     # Character anatomy with articulated limb endpoints
     # hips and body
     d.ellipse((126,286,204,350),fill=(249,251,255,255),outline=(206,224,240,255),width=3)
     rr(d,(118,172,212,325),36,(250,252,255,255),(210,228,242,255),4)
-    # arms swing / specific gestures
-    if action in ("pizza","beachball") and 9<t<16:
+    # arms swing / specific gestures. The first second starts with an intentional
+    # reaction/reach pose so the opening frame is not a static standing mascot.
+    if t < 1.08 and hook_style == "reaction-first":
+        left_elbow=(78,160); left_hand=(38,100)
+        right_elbow=(252,160); right_hand=(292,100)
+    elif t < 1.08 and hook_style == "impact-first":
+        left_elbow=(78,154); left_hand=(28,86)
+        right_elbow=(252,154); right_hand=(302,86)
+    elif t < 1.08 and hook_style == "prop-first":
+        left_elbow=(92,215); left_hand=(60,280)
+        right_elbow=(240,185); right_hand=(285,150)
+    elif action in ("pizza","beachball") and 9<t<16:
         left_elbow=(88,185); left_hand=(52,112)
         right_elbow=(250,180); right_hand=(284,105)
     elif action=="slip" and 7<t<12:
@@ -225,9 +258,22 @@ def _draw_character_sprite(action,t):
     elif action in ("wind_spin","balloon") and 4<t<14:
         left_elbow=(95,150); left_hand=(36,100)
         right_elbow=(235,150); right_hand=(294,72)
-    elif action=="vending" and 3<t<13:
-        left_elbow=(92,225); left_hand=(55,277)
-        right_elbow=(248,205); right_hand=(286,230)
+    elif action=="vending" and t<1.15:
+        # Cold open: right hand reaches for the coin slot; left hand shows the last coin.
+        left_elbow=(92,205); left_hand=(72,164)
+        right_elbow=(258,185); right_hand=(307,170)
+    elif action=="vending" and 1.15<=t<4.2:
+        # Orbit checks the empty slot, then leans closer.
+        left_elbow=(90,215); left_hand=(60,245)
+        right_elbow=(250,190); right_hand=(292,210)
+    elif action=="vending" and 4.2<=t<8.5:
+        # Repeated machine taps.
+        left_elbow=(82,155); left_hand=(44,95)
+        right_elbow=(254,155); right_hand=(298,95)
+    elif action=="vending" and 8.5<=t<14:
+        # Surprise as the wrong snacks begin to fall.
+        left_elbow=(75,145); left_hand=(28,80)
+        right_elbow=(258,145); right_hand=(306,78)
     elif action=="remote":
         left_elbow=(90,245); left_hand=(68,305)
         right_elbow=(245,205); right_hand=(294,185)
@@ -317,7 +363,7 @@ def _draw_character_sprite(action,t):
         d.arc((hx-24,hy+15,hx+24,hy+50),5,175,fill=(25,37,52,255),width=6)
     return sprite
 
-def character_position(action,t):
+def character_position(action,t,hook_style="prop-first"):
     x=360;y=860;tilt=0.0
     if action=="beachball":
         x+=75*ease(3.8,5.8,t)-150*ease(8.0,9.8,t)+70*ease(14.3,16.0,t)
@@ -325,9 +371,9 @@ def character_position(action,t):
         if 13<t<14.8:y-=70*math.sin(math.pi*ease(13,14.8,t))
         tilt=-.32*ease(5,6,t)*(1-ease(7,8,t))+.42*ease(13,14,t)*(1-ease(14.5,15.5,t))
     elif action=="pizza":
-        x+=25*math.sin(t*2)+90*ease(8.6,10.3,t)*(1-ease(12.5,14,t))
-        y-=90*math.sin(math.pi*ease(10.2,14,t)) if 10.2<t<14 else 0
-        tilt=.42*ease(10.5,11.4,t)*(1-ease(14,15,t))
+        x+=25*math.sin(t*2)+90*ease(6.8,8.5,t)*(1-ease(12.5,14,t))
+        y-=90*math.sin(math.pi*ease(9.4,13.2,t)) if 9.4<t<13.2 else 0
+        tilt=.42*ease(9.8,10.8,t)*(1-ease(14,15,t))
     elif action=="slip":
         x+=90*ease(8,9,t)*(1-ease(11,12.5,t))
         y+=135*ease(8,9.5,t)*(1-ease(11.8,13,t))
@@ -343,9 +389,12 @@ def character_position(action,t):
         y-=18*abs(math.sin(t*12))
         tilt=-.12+.03*math.sin(t*12)
     elif action=="vending":
-        x+=18*math.sin(t*2.3)
-        y-=18*math.sin(math.pi*ease(8,9,t)) if 8<t<9 else 0
-        tilt=-.12*ease(5,6,t)*(1-ease(10,11,t))
+        x += 28*ease(0.2,1.0,t)*(1-ease(3.2,4.1,t))
+        x += 24*ease(7.5,8.5,t)*(1-ease(10.2,11.2,t))
+        y -= 32*ease(4.0,4.8,t)*(1-ease(5.8,6.6,t))
+        y += 48*ease(10.0,11.0,t)*(1-ease(12.0,13.0,t))
+        tilt = (-.20*ease(.25,1.1,t)*(1-ease(2.4,3.2,t))
+                + .24*ease(7.6,8.5,t)*(1-ease(9.8,10.7,t)))
     elif action=="remote":
         tilt=.05*math.sin(t*2)
         if 7<t<12:tilt=.18
@@ -396,12 +445,25 @@ def character_position(action,t):
         x-=35*ease(8,9,t)*(1-ease(13,14,t))
         y-=90*math.sin(math.pi*ease(9.0,11.2,t)) if 9<t<11.2 else 0
         tilt=-.15*math.sin(t*5)*ease(8,9,t)*(1-ease(13,14,t))
+    # A micro-move in the opening beat adds an immediate visual cue.
+    if t < 1.1:
+        q=(1-ease(.72,1.1,t))
+        if hook_style=="impact-first":
+            y -= 24*q
+            tilt += 0.10*q
+        elif hook_style=="reaction-first":
+            x += 10*q
+            tilt -= 0.08*q
+        else:
+            x -= 9*q
+            tilt += 0.05*q
     y-=4*math.sin(t*3.2)
     return x,y,tilt
 
-def draw_character(im,action,t):
-    x,base,tilt=character_position(action,t)
-    sprite=_draw_character_sprite(action,t)
+def draw_character(im,action,t,ep=None):
+    hook_style=(ep or {}).get("hook_style","prop-first")
+    x,base,tilt=character_position(action,t,hook_style)
+    sprite=_draw_character_sprite(action,t,hook_style)
     # Rotate around character center and place on current action position.
     sprite=sprite.rotate(math.degrees(tilt),resample=Image.Resampling.BICUBIC,expand=False)
     top=int(base-480)
@@ -443,12 +505,14 @@ def draw_props(d,ep,t,cx,hy):
             d.arc((480,490,680,710),180,330,fill=(255,255,255,180),width=8)
     elif act=="pizza":
         # recognizable drone + square pizza box, then a deliberate flight to Orbit
-        dx=650-230*ease(2,5,t);dy=405+18*math.sin(t*4)
+        # Drone enters immediately in the cold open, so viewers see the conflict
+        # before a slow setup can trigger another swipe.
+        dx=610-265*ease(0.35,3.8,t);dy=405+24*math.sin(t*4)
         d.ellipse((dx-54,dy-14,dx+54,dy+14),fill=(15,28,44,255),outline=(105,226,255,255),width=4)
         for side in [-1,1]:
             d.line((dx+side*25,dy,dx+side*75,dy-20),fill=(15,28,44,255),width=8)
             d.ellipse((dx+side*68-13,dy-34,dx+side*68+13,dy-10),outline=(105,226,255,255),width=3)
-        q=ease(7.8,12.8,t);px=dx+(cx-dx)*q;py=dy+140*q-260*math.sin(math.pi*q)
+        q=ease(5.8,10.8,t);px=dx+(cx-dx)*q;py=dy+140*q-260*math.sin(math.pi*q)
         if t>13: px=cx;py=hy-5
         rr(d,(px-58,py-34,px+58,py+29),9,(243,171,62,255),(255,238,189,255),4)
         for ox,oy in [(-18,-16),(16,-4),(2,15)]:
@@ -467,11 +531,52 @@ def draw_props(d,ep,t,cx,hy):
         for k in range(4):
             yy=400+k*80;d.line((60,yy,130,yy-18),fill=(255,255,255,110),width=5)
     elif act=="vending":
-        rr(d,(545,430,680,880),18,(25,40,56,255),(104,218,255,255),5)
-        for yy in [515,630,745]:
-            for xx in [570,625]:
-                rr(d,(xx,yy,xx+37,yy+42),6,(241,148,54,255),(255,224,145,255),2)
-        if t>9: d.ellipse((cx+115,895,cx+155,935),fill=(255,195,65,255))
+        # Large glass vending cabinet with spiral tracks and a clear coin slot.
+        shake = math.sin(t*34)*8*ease(6.8,7.2,t)*(1-ease(9.2,9.8,t))
+        mx=548+shake
+        rr(d,(mx,398,mx+132,895),16,(12,25,43,242),(104,218,255,255),5)
+        rr(d,(mx+10,410,mx+120,814),10,(28,68,94,235),(147,224,250,210),2)
+        # Interior shelves and spirals.
+        for yy in (500,620,740):
+            d.line((mx+17,yy+48,mx+112,yy+48),fill=(125,177,202,190),width=4)
+            for xx in (mx+31,mx+74):
+                rr(d,(xx-13,yy-17,xx+16,yy+24),6,(242,151,65,255),(255,230,160,255),2)
+                d.arc((xx-10,yy+8,xx+18,yy+43),180,350,fill=(195,210,220,220),width=3)
+        # The selected snack gets visibly stuck and wobbles in its spiral.
+        wobble=math.sin(t*16)*5*ease(2.0,2.4,t)*(1-ease(8.2,8.8,t))
+        snack_x=mx+72+wobble
+        snack_y=575+2*math.sin(t*10)
+        if t<8.7:
+            rr(d,(snack_x-16,snack_y-21,snack_x+18,snack_y+24),5,(255,191,58,255),(255,245,193,255),2)
+            d.ellipse((snack_x-7,snack_y-10,snack_x+7,snack_y+5),fill=(210,65,47,255))
+        else:
+            # Wrong snacks tumble first; selected snack finally escapes later.
+            q=ease(8.7,10.1,t)
+            for k in range(3):
+                fall_y=500+k*52+q*250
+                fall_x=mx+35+k*28+math.sin(t*12+k)*10
+                if fall_y<890:
+                    rr(d,(fall_x-13,fall_y-18,fall_x+14,fall_y+19),5,
+                       (255,177-18*k,60+25*k,255),(255,235,180,255),2)
+        # Coin slot and a tiny red status LED.
+        rr(d,(mx+91,835,mx+120,856),5,(6,15,26,255),(190,220,235,255),2)
+        led=(255,65,70,255) if t>1.0 else (85,245,160,255)
+        d.ellipse((mx+100,867,mx+112,879),fill=led)
+        # A gold coin travels from Orbit's fingers into the slot in the first second.
+        coin_q=ease(.05,.95,t)
+        coin_x=480+coin_q*70
+        coin_y=560+coin_q*275
+        if t<1.0:
+            d.ellipse((coin_x-12,coin_y-12,coin_x+12,coin_y+12),
+                      fill=(255,213,78,255),outline=(255,246,190,255),width=3)
+            d.ellipse((coin_x-5,coin_y-5,coin_x+5,coin_y+5),outline=(190,132,35,255),width=2)
+        # A rejected coin drops out near the tray as the punchline beat begins.
+        if t>11.4:
+            q=ease(11.4,12.5,t)
+            reject_x=mx+105+q*30
+            reject_y=865+q*95
+            d.ellipse((reject_x-11,reject_y-11,reject_x+11,reject_y+11),
+                      fill=(255,211,75,255),outline=(255,245,190,255),width=2)
     elif act=="treadmill":
         d.polygon([(150,965),(570,965),(625,1040),(100,1040)],fill=(23,30,42,255))
         d.line((155,984,570,984),fill=(100,220,255,255),width=7)
@@ -575,7 +680,7 @@ def draw_props(d,ep,t,cx,hy):
                 y=735+int(14*math.sin(t*4+k))
                 d.ellipse((x-18,y-10,x+18,y+15),fill=(247,243,235,200))
 
-def apply_world_variation(im, ep, t):
+def _build_world_variation(im, ep, t):
     """Seeded location dressing, time-of-day grading, weather and seasonal motion."""
     seed=int(ep.get("scene_seed",ep.get("background_variant",0)) or 0)
     rng=random.Random(seed)
@@ -725,6 +830,48 @@ def apply_world_variation(im, ep, t):
             d.ellipse((x,y,x+3,y+3),fill=(255,242,170,210))
     return im
 
+def apply_world_variation(im,ep,t):
+    """Cache static set dressing; draw only a small number of live ambience particles.
+
+    Architecture, signs, props, lighting overlays and seasonal dressing are stable
+    within an episode. Rebuilding hundreds of PIL primitives 480 times was the main
+    render-time cost, so cache that layer and animate a compact weather overlay.
+    """
+    seed=int(ep.get("scene_seed",ep.get("background_variant",0)) or 0)
+    key=(seed%1000000,ep.get("location","park"),int(ep.get("palette",0)),
+         ep.get("weather","clear"),ep.get("time_of_day","day"),ep.get("season","summer"))
+    if key not in _WORLD_VARIATION_CACHE:
+        _WORLD_VARIATION_CACHE[key]=_build_world_variation(im.copy(),ep,0).convert("RGBA")
+    out=_WORLD_VARIATION_CACHE[key].copy()
+    d=ImageDraw.Draw(out,"RGBA")
+    weather=ep.get("weather","clear")
+    if weather=="light_rain":
+        for i in range(24):
+            x=(i*53+seed%127+int(t*135+i*9))%720
+            y=(i*91+int(t*225+i*17))%1280
+            d.line((x,y,x-7,y+18),fill=(190,220,255,125),width=2)
+    elif weather=="snow":
+        for i in range(24):
+            x=(i*59+seed%83+int(math.sin(t+i)*17))%720
+            y=(i*73+int(t*34+i*13))%1280
+            d.ellipse((x,y,x+4,y+4),fill=(255,255,255,205))
+    elif weather=="breezy":
+        for i in range(7):
+            x=(i*91+seed%89+int(t*90+i*13))%720
+            y=360+i*95
+            d.arc((x,y,x+48,y+18),180,350,fill=(245,250,255,110),width=3)
+    elif weather=="sparkles":
+        for i in range(14):
+            x=(i*97+seed%71+int(math.sin(t*1.5+i)*13))%720
+            y=(i*113+180+int(math.cos(t+i)*9))%1120
+            d.ellipse((x,y,x+3,y+3),fill=(255,242,170,210))
+    if ep.get("season")=="autumn":
+        for i in range(8):
+            x=(i*83+seed%97+int(t*28*(1+i%2)))%720
+            y=(i*97+int(t*38+i*12))%1180
+            d.ellipse((x,y,x+8,y+5),fill=(236,139,49,190))
+    return out
+
 def apply_camera(im,ep,t):
     """Five-beat virtual camera: establishing, track, reaction close-up, impact, payoff."""
     seed=int(ep.get("scene_seed",0) or 0)
@@ -750,12 +897,26 @@ def apply_camera(im,ep,t):
         zoom+=.025*ease(11.8,12.6,t)*(1-ease(14.6,15.5,t))
     elif mode=="documentary":
         zoom+=.008*math.sin(t*.45+(seed%100)/100)
+    # Retention cold-open: fast 16% punch-in on the first frame, then pull back
+    # into the establishing shot by 1.1s. Subtitle UI is drawn after this crop.
+    hook_style=ep.get("hook_style","prop-first")
+    hook_blend=1-ease(.55,1.12,t)
+    hook_zoom={"impact-first":1.19,"prop-first":1.15,"reaction-first":1.17}.get(hook_style,1.15)
+    zoom=max(zoom,1.0+(hook_zoom-1.0)*hook_blend)
     pan=math.sin(t*.35+(seed%31))*(8 if mode in ("drift_left","drift_right") else 3)
-    shake=ease(12.4,12.8,t)*(1-ease(13.5,14.2,t))
+    focus_shift={
+        "pizza":48,"vending":50,"cart":42,"toaster":40,"arcade":38,
+        "beachball":-30,"skateboard":-18,"snowball":-28,"coffee":35,
+        "balloon":35,"remote":28,"laser":-18
+    }.get(ep.get("action"),0)
+    if hook_style=="prop-first": pan += focus_shift*hook_blend
+    elif hook_style=="impact-first": pan += (focus_shift*.65)*hook_blend
+    shake=(ease(12.4,12.8,t)*(1-ease(13.5,14.2,t)))
+    if t<.72: shake=max(shake,0.18*(1-ease(.38,.72,t)))
     dx=pan + math.sin(t*39+seed%13)*7*shake
     dy=math.cos(t*35+seed%17)*6*shake
     nw=max(W,int(W*zoom));nh=max(H,int(H*zoom))
-    scaled=im.resize((nw,nh),Image.Resampling.LANCZOS)
+    scaled=im.resize((nw,nh),Image.Resampling.BICUBIC)
     left=max(0,min(nw-W,int((nw-W)/2+dx)))
     top=max(0,min(nh-H,int((nh-H)/2+dy)))
     return scaled.crop((left,top,left+W,top+H)).convert("RGBA")
@@ -796,7 +957,7 @@ def draw_frame(ep,t):
     im=draw_background(loc,palette,t,ep)
     im=apply_world_variation(im,ep,t)
     im=draw_optional_assets(im,ep)
-    x,hy=draw_character(im,ep["action"],t)
+    x,hy=draw_character(im,ep["action"],t,ep)
     d=ImageDraw.Draw(im,"RGBA")
     draw_props(d,ep,t,x,hy)
     act=ep["action"]
@@ -808,6 +969,16 @@ def draw_frame(ep,t):
         for a in range(0,360,45):
             r=112;xx=x+math.cos(math.radians(a))*r;yy=hy+math.sin(math.radians(a))*r
             d.text((xx,yy),"✦",font=font(32,True),fill=(255,225,75,255),anchor="mm")
+    # Short action streaks at frame zero make the hook read even before narration.
+    if t < .72:
+        alpha=int(145*(1-t/.72))
+        if ep.get("hook_style")=="reaction-first":
+            for off in (-26,0,26):
+                d.arc((x-104+off,hy-106,x+104+off,hy+106),205,330,fill=(255,225,95,alpha),width=4)
+        else:
+            for k in range(4):
+                yy=500+k*35
+                d.line((70,yy,160,yy-18),fill=(255,255,255,alpha),width=4)
 
     # Cinematic camera affects art/props, but not the subtitle UI.
     im=apply_camera(im,ep,t)

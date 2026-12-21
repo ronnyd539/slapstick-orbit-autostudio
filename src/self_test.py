@@ -6,20 +6,25 @@ import story_engine, scene_engine, asset_manager, audio_engine
 old_history=story_engine.HISTORY_FILE
 with tempfile.TemporaryDirectory() as td:
     story_engine.HISTORY_FILE=Path(td)/"episode_history.json"
-    fingerprints=set(); scripts=set(); scenarios=[]; seeds=set()
+    fingerprints=set(); scripts=set(); scenarios=[]; seeds=set(); hook_styles=[]; title_set=set()
     for i in range(1000):
         ep=story_engine.make_episode(f"qa-{i}")
         assert ep["story_fingerprint"] not in fingerprints, "Repeated story fingerprint"
         assert ep["voice_text"] not in scripts, "Repeated spoken text"
         assert len(ep["voice_lines"])==5, "Expected five narrative beats"
+        assert ep["voice_lines"][0]==ep["cold_open"], "First spoken beat must be the cold open"
+        assert ep["title"].endswith("| Slapstick Orbit"), "Scenario-specific title missing channel suffix"
         fingerprints.add(ep["story_fingerprint"]);scripts.add(ep["voice_text"])
         scenarios.append(ep["scenario_id"]);seeds.add(ep["scene_seed"])
+        hook_styles.append(ep["hook_style"]);title_set.add(ep["title"])
         story_engine.record_episode(ep,status="test")
     scenario_count=len(story_engine.SCENARIOS)
     assert len(set(scenarios[:scenario_count]))==scenario_count, (
         f"First {scenario_count} episodes must cover every core scenario"
     )
     assert len(seeds)>=990, "Scene seeds need broad variation"
+    assert set(hook_styles)=={"impact-first","prop-first","reaction-first"}, "All three hook styles must be tested"
+    assert len(title_set)>=55, "Scenario-specific title pool should be exercised across the test set"
 
     # Check multiple timing points for every action renderer, not just one idle frame.
     for item in story_engine.SCENARIOS:
@@ -27,7 +32,7 @@ with tempfile.TemporaryDirectory() as td:
         ep.update({
             "palette":2,"scene_seed":17329,"background_variant":521,
             "weather":"clear","time_of_day":"day","season":"summer",
-            "camera_mode":"gentle_push","captions":["Orbit makes a plan."],
+            "camera_mode":"gentle_push","hook_style":"reaction-first","captions":["Orbit makes a plan."],
             "caption_timeline":[{"start":0,"end":3,"text":"Orbit makes a plan."}]
         })
         for moment in (1.0,5.5,9.5,13.5,17.5):
@@ -66,6 +71,6 @@ with tempfile.TemporaryDirectory() as td:
             music=Path(ad)/f"{action}-music.wav"
             audio_engine.create_audio(sfx,music,action,20,seed="qa-"+action)
             assert sfx.stat().st_size>1000 and music.stat().st_size>1000
-    print(f"SELF-TEST PASSED: 1,000 distinct scripts; {scenario_count}/{scenario_count} scenario coverage; "
-          f"{scenario_count}/{scenario_count} scene renders; audio, world-variation, reservation and license checks.")
+    print(f"SELF-TEST PASSED: 1,000 distinct cold-open scripts; {scenario_count}/{scenario_count} scenario coverage; "
+          f"three hook styles; {scenario_count}/{scenario_count} scene renders; audio, world-variation, reservation and license checks.")
 story_engine.HISTORY_FILE=old_history

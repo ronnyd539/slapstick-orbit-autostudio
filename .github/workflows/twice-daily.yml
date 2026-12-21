@@ -123,6 +123,9 @@ jobs:
       - name: Validate stories and all action scenes
         run: python src/self_test.py
 
+      - name: Print channel retention recommendations
+        run: python src/analytics_feedback.py
+
       - name: Render, quality-check and upload privately
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -130,6 +133,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
           PUBLISH_PRIVACY: private
+          YT_UPLOAD_CAPTIONS: "true"
         run: python src/producer.py
 
       - name: Save episode history even when production fails
@@ -138,8 +142,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f state/episode_history.json ]; then git add state/episode_history.json; fi
-          if [ -f state/published.json ]; then git add state/published.json; fi
+          for file in state/episode_history.json state/published.json state/hook_performance.json state/performance_insights.json; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "Record Orbit episode reservation and upload status"
             git fetch origin main

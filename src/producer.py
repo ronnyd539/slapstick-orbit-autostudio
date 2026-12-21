@@ -64,7 +64,7 @@ def validate_video(path,ffprobe):
 def make_preview_assets(final,episode):
     ffmpeg=shutil.which("ffmpeg")
     thumb=WORK/f"thumbnail-{episode['episode_id']}.jpg"
-    subprocess.run([ffmpeg,"-y","-loglevel","error","-ss","5","-i",str(final),
+    subprocess.run([ffmpeg,"-y","-loglevel","error","-ss","0.75","-i",str(final),
                     "-frames:v","1","-q:v","2",str(thumb)],check=True)
     return thumb
 
@@ -121,7 +121,7 @@ def main():
         thumb=make_preview_assets(final,ep)
 
         from youtube_upload import upload_video
-        video_id=upload_video(str(final),ep,os.environ.get("YT_CHANNEL_ID"))
+        video_id=upload_video(str(final),ep,os.environ.get("YT_CHANNEL_ID"),caption_path=str(srt))
         # Persist the YouTube ID to the fingerprint ledger immediately. If the
         # next JSON write or Actions git commit fails, a retry can recover it.
         record_episode(ep,video_id,status="published")
@@ -132,6 +132,9 @@ def main():
             "video_id":video_id,"title":ep["title"],"slot":slot,
             "published_at":datetime.now(timezone.utc).isoformat(),
             "story_fingerprint":ep["story_fingerprint"],
+            "scenario_id":ep.get("scenario_id"),
+            "hook_style":ep.get("hook_style"),
+            "cold_open":ep.get("cold_open"),
             "visibility":os.environ.get("PUBLISH_PRIVACY","private")
         }
         atomic_json(STATE_FILE,state)

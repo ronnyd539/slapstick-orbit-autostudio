@@ -8,7 +8,10 @@ from googleapiclient.errors import HttpError
 
 SCOPES=[
  "https://www.googleapis.com/auth/youtube.upload",
- "https://www.googleapis.com/auth/youtube.readonly"
+ "https://www.googleapis.com/auth/youtube.readonly",
+ # Required only for native caption-track insertion. Existing refresh tokens
+ # must be re-authorised by the owner to grant this additional scope.
+ "https://www.googleapis.com/auth/youtube.force-ssl"
 ]
 
 
@@ -44,7 +47,52 @@ def _find_existing_upload(youtube, episode_id, channel_id=None):
                 return item["id"]
     return None
 
-def upload_video(path,episode,channel_id=None):
+
+def _ensure_caption_track(youtube, video_id, caption_path):
+    """Attach an English caption track when enabled and OAuth allows it.
+
+    This is deliberately non-fatal: the SRT remains in the Actions artifact and
+    can be uploaded manually if the existing refresh token lacks youtube.force-ssl.
+    """
+    enabled=os.environ.get("YT_UPLOAD_CAPTIONS","true").strip().lower() in ("1","true","yes","on")
+    if not enabled:
+        print("Native caption upload disabled; SRT retained as an artifact.",flush=True)
+        return False
+    if not caption_path or not os.path.isfile(caption_path):
+        print("Caption SRT missing; video upload remains successful.",flush=True)
+        return False
+    try:
+        tracks=youtube.captions().list(part="snippet",videoId=video_id).execute().get("items",[])
+        for track in tracks:
+            snippet=track.get("snippet",{})
+            if snippet.get("language")=="en" and snippet.get("name")=="English (US) — Slapstick Orbit":
+                print("English (US) caption track already exists; skipping duplicate.",flush=True)
+                return True
+        media=MediaFileUpload(caption_path,mimetype="application/octet-stream",resumable=True)
+        result=youtube.captions().insert(
+            part="snippet",
+            body={"snippet":{"videoId":video_id,"language":"en",
+                             "name":"English (US) — Slapstick Orbit","isDraft":False}},
+            media_body=media
+        ).execute()
+        print("Native English captions uploaded:",result.get("id","(no caption id)"),flush=True)
+        return True
+    except HttpError as exc:
+        code=getattr(exc.resp,"status",0)
+        if code in (401,403):
+            print("Native captions were not attached because the current OAuth grant may not include youtube.force-ssl. "
+                  "The video upload succeeded and its SRT is saved in the run artifact. "
+                  "Re-authorise the YouTube OAuth refresh token with youtube.force-ssl to enable automatic CC tracks.",
+                  flush=True)
+        else:
+            print(f"Caption upload failed with HTTP {code}; video remains uploaded and SRT is retained.",flush=True)
+        return False
+    except Exception as exc:
+        print(f"Caption upload was skipped; video upload remains successful: {exc!r}",flush=True)
+        return False
+
+
+def upload_video(path,episode,channel_id=None,caption_path=None):
     required=["YT_CLIENT_ID","YT_CLIENT_SECRET","YT_REFRESH_TOKEN"]
     missing=[key for key in required if not os.environ.get(key)]
     if missing:
@@ -66,6 +114,7 @@ def upload_video(path,episode,channel_id=None):
     # Idempotency guard: look for a previous upload bearing this episode marker.
     existing=_find_existing_upload(youtube,episode["episode_id"],channel_id)
     if existing:
+        _ensure_caption_track(youtube,existing,caption_path)
         return existing
     privacy=os.environ.get("PUBLISH_PRIVACY","private").lower()
     if privacy not in ("private","unlisted","public"):
@@ -108,4 +157,5 @@ def upload_video(path,episode,channel_id=None):
     video_id=response.get("id")
     if not video_id:
         raise RuntimeError("YouTube API returned no video ID.")
+    _ensure_caption_track(youtube,video_id,caption_path)
     return video_id
