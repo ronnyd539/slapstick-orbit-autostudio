@@ -52,8 +52,30 @@ def _video_service():
 
 
 def _caption_service():
-    """Optional separate force-ssl grant; may fail without affecting upload."""
-    creds = _credentials(CAPTION_SCOPES)
+    """Optional separate force-ssl grant, using its own OAuth client and token.
+
+    These three GitHub secrets are independent from the working video-upload
+    credentials. If they are absent or invalid, native captions are skipped.
+    """
+    required = [
+        "YT_CAPTION_CLIENT_ID",
+        "YT_CAPTION_CLIENT_SECRET",
+        "YT_CAPTION_REFRESH_TOKEN",
+    ]
+    missing = [key for key in required if not os.environ.get(key)]
+    if missing:
+        raise RuntimeError(
+            "Optional native captions are not configured. Add GitHub secrets: "
+            + ", ".join(missing)
+        )
+    creds = Credentials(
+        None,
+        refresh_token=os.environ["YT_CAPTION_REFRESH_TOKEN"],
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=os.environ["YT_CAPTION_CLIENT_ID"],
+        client_secret=os.environ["YT_CAPTION_CLIENT_SECRET"],
+        scopes=CAPTION_SCOPES,
+    )
     creds.refresh(Request())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
@@ -110,9 +132,9 @@ def _ensure_caption_track(video_id, caption_path):
         caption_youtube = _caption_service()
     except RefreshError as exc:
         print(
-            "Native captions skipped: the existing refresh token does not include "
-            "youtube.force-ssl. The video upload is unaffected; the timed SRT remains "
-            f"in the Actions artifact. Details: {exc}",
+            "Native captions skipped: the optional caption grant is missing or does "
+            "not include youtube.force-ssl. Video upload is unaffected; timed SRT "
+            f"remains in the Actions artifact. Details: {exc}",
             flush=True,
         )
         return False

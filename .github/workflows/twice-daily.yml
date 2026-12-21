@@ -132,8 +132,13 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
-          PUBLISH_PRIVACY: private
+          # Separate optional OAuth client/token for native captions.
+          # Missing caption secrets never block the video upload.
+          YT_CAPTION_CLIENT_ID: ${{ secrets.YT_CAPTION_CLIENT_ID }}
+          YT_CAPTION_CLIENT_SECRET: ${{ secrets.YT_CAPTION_CLIENT_SECRET }}
+          YT_CAPTION_REFRESH_TOKEN: ${{ secrets.YT_CAPTION_REFRESH_TOKEN }}
           YT_UPLOAD_CAPTIONS: "true"
+          PUBLISH_PRIVACY: private
         run: python src/producer.py
 
       - name: Save episode history even when production fails
