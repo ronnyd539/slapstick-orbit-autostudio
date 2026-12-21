@@ -106,13 +106,17 @@ def main():
         ep["description"] += f"\n\nEpisode reference: ORBIT-{ep['episode_id']}"
         (WORK/"episode.json").write_text(json.dumps(ep,indent=2,ensure_ascii=False),encoding="utf-8")
         filt=(
+            # Split the normalized voice: sidechaincompress consumes one copy to
+            # duck the music, while amix consumes the other copy as the foreground.
+            # Reusing one labelled FFmpeg output pad twice causes "matches no streams"
+            # / "Error initializing complex filters: Invalid argument".
             "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=20,"
-            "atrim=0:20,aresample=48000[voice];"
+            "atrim=0:20,aresample=48000,asplit=2[voice_mix][voice_sc];"
             "[2:a]volume=0.52,aresample=48000[sfx];"
             "[3:a]volume=0.16,aresample=48000[music];"
-            "[music][voice]sidechaincompress=threshold=0.018:ratio=5:attack=18:release=260[ducked];"
-            "[voice][sfx][ducked]amix=inputs=3:duration=first:dropout_transition=0.6,"
-            "alimiter=limit=0.94[a]"
+            "[music][voice_sc]sidechaincompress=threshold=0.018:ratio=5:attack=18:release=260[ducked_music];"
+            "[voice_mix][sfx][ducked_music]amix=inputs=3:duration=first:dropout_transition=0.6[mixed];"
+            "[mixed]alimiter=limit=0.94[a]"
         )
         run([ffmpeg,"-y","-loglevel","error","-i",silent,"-i",voice,"-i",sfx,"-i",bed,
              "-filter_complex",filt,"-map","0:v:0","-map","[a]",
