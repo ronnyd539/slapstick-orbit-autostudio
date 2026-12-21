@@ -38,6 +38,8 @@ with tempfile.TemporaryDirectory() as td:
         assert ep["story_fingerprint"] not in fingerprints, "Repeated story fingerprint"
         assert ep["voice_text"] not in scripts, "Repeated spoken text"
         assert len(ep["voice_lines"])==6, "Expected six narrative beats (cold open + context + 4 story beats)"
+        assert sum(len(x.split()) for x in ep["voice_lines"])<=48, "Narration must fit the compact six-beat budget"
+        assert all(len(x.split())<=8 for x in ep["voice_lines"][:5]), "Story beats exceed the voice line budget"
         assert ep["voice_lines"][0]==ep["cold_open"], "First spoken beat must be the cold open"
         assert ep["voice_lines"][1]==ep["hook"], "Second spoken beat must provide story context"
         assert ep["title"].endswith("| Slapstick Orbit"), "Scenario-specific title missing channel suffix"

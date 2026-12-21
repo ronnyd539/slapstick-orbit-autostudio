@@ -21,7 +21,7 @@ RATE = 22050
 CHANNELS = 1
 SAMPLE_WIDTH = 2
 BASE_SPEED = 176
-MAX_ATTEMPTS = 7
+MAX_ATTEMPTS = 13
 
 _KOKORO = None
 _KOKORO_LOAD_ERROR = None
@@ -118,7 +118,7 @@ def _synth_kokoro(text, output_path, speed, beat_index):
     # relaxes slightly. Speed rises only when the complete episode exceeds 19.6s.
     global_speed = 1.0 + (float(speed) - BASE_SPEED) * 0.003
     beat_adjust = _BEAT_SPEED[min(beat_index, len(_BEAT_SPEED) - 1)]
-    tts_speed = max(0.92, min(1.24, global_speed + beat_adjust))
+    tts_speed = max(0.92, min(1.35, global_speed + beat_adjust))
     samples, sample_rate = engine.create(
         text, voice=voice, speed=tts_speed, lang="en-us"
     )
@@ -138,7 +138,7 @@ def _synth_piper(text, output_path, speed):
         raise RuntimeError("Approved Piper voice model is unavailable.")
     piper, model = piper_config
     raw = Path(str(output_path) + ".piper.wav")
-    length_scale = max(0.82, min(1.0, 170.0 / max(170.0, float(speed))))
+    length_scale = max(0.70, min(1.0, 170.0 / max(170.0, float(speed))))
     subprocess.run([
         piper, "--model", model, "--output_file", str(raw),
         "--length_scale", str(round(length_scale, 3))
