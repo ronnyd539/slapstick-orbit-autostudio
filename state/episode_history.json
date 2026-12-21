@@ -29,7 +29,8 @@
     "17a45d6723516884f715",
     "4a1de041075397aef6d4",
     "15423cdf6eeb52cebc90",
-    "b6bea9434f7f4d82b481"
+    "b6bea9434f7f4d82b481",
+    "264242c91d9756d50a07"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -61,7 +62,8 @@
     "e64d6f59254d9f33b32bdf3445181420fe859b621d0ac268e36f14b1d3545321",
     "ac6e7fd04bdc3adf6719f0b4ece75203286ab0fe243f3bc900385749b5f4299b",
     "8acc016a3b87e1aa57a004dc5576b8b6ad6e482fb429d155f8b91c0735f4bbc1",
-    "b4cf0002360fd7b11d22f5460065344b67c65fe11a46e7a68ba3681596bf8f27"
+    "b4cf0002360fd7b11d22f5460065344b67c65fe11a46e7a68ba3681596bf8f27",
+    "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -78,10 +80,11 @@
     "treadmill_speed",
     "remote_pause",
     "photocopier",
-    "laundry_pop"
+    "laundry_pop",
+    "museum_lasers"
   ],
   "scenario_cycle": 1,
-  "counter": 30,
+  "counter": 31,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -169,6 +172,14 @@
       "title": "Orbit's Laundry Day Went FULL CHAOS! #Shorts | Slapstick Orbit",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-21T08:52:06.869238+00:00"
+    },
+    {
+      "fingerprint": "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71",
+      "scenario_id": "museum_lasers",
+      "text": "The laser grid is waking up! Orbit spotted a shiny display behind a warning sign. He crouches and looks for a safe path across the gallery. Red security beams switch on around his sneakers. Orbit ends up standing perfectly still inside a beam-shaped outline. I would like the safe route, please.",
+      "title": "Can Orbit Cross Without Touching A Laser? #Shorts | Slapstick Orbit",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-21T08:56:23.245183+00:00"
     }
   ],
   "reservations": {
@@ -265,6 +276,13 @@
       "fingerprint": "b4cf0002360fd7b11d22f5460065344b67c65fe11a46e7a68ba3681596bf8f27",
       "status": "failed_reserved",
       "updated_at": "2026-12-21T08:52:34.299600+00:00"
+    },
+    "264242c91d9756d50a07": {
+      "title": "Can Orbit Cross Without Touching A Laser? #Shorts | Slapstick Orbit",
+      "scenario_id": "museum_lasers",
+      "fingerprint": "b62f260d9f341e84cf368512967fb9895be89d331e5c633e6a34f8bb99f27e71",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-21T08:56:47.277983+00:00"
     }
   }
 }
