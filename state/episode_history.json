@@ -34,7 +34,8 @@
     "344735c8c04478644e95",
     "fb798c6eadc98fafddba",
     "174e5634a1818d38a0d0",
-    "25f4eee0bcf5f785a542"
+    "25f4eee0bcf5f785a542",
+    "34e736a5fb5eee546ddc"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -71,7 +72,8 @@
     "48de7870a89185563cbbfbde0b06e8eee699e96fae7c3f40b372c60290964617",
     "5ffd71308817662f9cdb1b670c8f59a54350bbee093bdf2baeaf264bf49e9a77",
     "aca1976ad3d8bc5a708395963876e6da2e912c4c46e74441cb6f25cfbfe21288",
-    "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487"
+    "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487",
+    "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -93,10 +95,11 @@
     "toaster_pop",
     "magnet_mess",
     "sprinkler_spin",
-    "kite_escape"
+    "kite_escape",
+    "popcorn_burst"
   ],
   "scenario_cycle": 1,
-  "counter": 35,
+  "counter": 36,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -224,6 +227,14 @@
       "title": "He Tried To Fly A Kite… The Kite Flew HIM! #Shorts | Slapstick Orbit",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-21T11:28:48.494272+00:00"
+    },
+    {
+      "fingerprint": "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491",
+      "scenario_id": "popcorn_burst",
+      "text": "The popcorn machine will not stop! Orbit wanted a movie snack. He checks the serving size. The machine keeps popping until popcorn bounces across… Orbit leaves with one popcorn. I ordered a snack, not a storm!",
+      "title": "The Popcorn Machine Would NOT Stop! #Shorts | Slapstick Orbit",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-21T11:40:19.853212+00:00"
     }
   ],
   "reservations": {
@@ -358,6 +369,14 @@
       "fingerprint": "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487",
       "status": "failed_reserved",
       "updated_at": "2026-12-21T11:28:57.695599+00:00"
+    },
+    "34e736a5fb5eee546ddc": {
+      "title": "The Popcorn Machine Would NOT Stop! #Shorts | Slapstick Orbit",
+      "scenario_id": "popcorn_burst",
+      "fingerprint": "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491",
+      "status": "published",
+      "updated_at": "2026-12-21T11:40:44.673162+00:00",
+      "video_id": "Fq823kCT3i4"
     }
   }
 }

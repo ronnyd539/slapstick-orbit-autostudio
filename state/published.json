@@ -291,6 +291,17 @@
       "hook_style": "impact-first",
       "cold_open": "The sprinkler is chasing Orbit!",
       "visibility": "private"
+    },
+    "34e736a5fb5eee546ddc": {
+      "video_id": "Fq823kCT3i4",
+      "title": "The Popcorn Machine Would NOT Stop! #Shorts | Slapstick Orbit",
+      "slot": "manual-50792465166-1",
+      "published_at": "2026-12-21T11:40:44.674151+00:00",
+      "story_fingerprint": "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491",
+      "scenario_id": "popcorn_burst",
+      "hook_style": "reaction-first",
+      "cold_open": "The popcorn machine will not stop!",
+      "visibility": "private"
     }
   }
 }
