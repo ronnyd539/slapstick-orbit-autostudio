@@ -37,7 +37,8 @@
     "25f4eee0bcf5f785a542",
     "34e736a5fb5eee546ddc",
     "be9c28e2fb5cf2b0d930",
-    "107fead0c55911cb66db"
+    "107fead0c55911cb66db",
+    "454b0b3abc0533180d0f"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -77,7 +78,8 @@
     "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487",
     "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491",
     "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d",
-    "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe"
+    "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe",
+    "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -102,10 +104,11 @@
     "kite_escape",
     "popcorn_burst",
     "self_checkout",
-    "automatic_door"
+    "automatic_door",
+    "skateboard_wobble"
   ],
   "scenario_cycle": 1,
-  "counter": 38,
+  "counter": 39,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -257,6 +260,14 @@
       "title": "He Tried To Walk Through… The Door Said NO! #Shorts | Slapstick Orbit",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-21T12:33:53.761298+00:00"
+    },
+    {
+      "fingerprint": "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88",
+      "scenario_id": "skateboard_wobble",
+      "text": "Orbit, stay on the skateboard! Orbit watched one tutorial. He nods and rolls toward the ramp. A pebble sends the board wobbling sideways. Orbit lands on his feet. I meant to dismount.",
+      "title": "Orbit Tried ONE Skateboard Trick… 😳 #Shorts | Slapstick Orbit",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-21T12:40:34.360982+00:00"
     }
   ],
   "reservations": {
@@ -414,6 +425,14 @@
       "fingerprint": "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe",
       "status": "failed_reserved",
       "updated_at": "2026-12-21T12:33:55.671429+00:00"
+    },
+    "454b0b3abc0533180d0f": {
+      "title": "Orbit Tried ONE Skateboard Trick… 😳 #Shorts | Slapstick Orbit",
+      "scenario_id": "skateboard_wobble",
+      "fingerprint": "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88",
+      "status": "published",
+      "updated_at": "2026-12-21T12:40:54.115162+00:00",
+      "video_id": "mgIFqw74-9I"
     }
   }
 }

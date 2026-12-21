@@ -313,6 +313,17 @@
       "hook_style": "impact-first",
       "cold_open": "The self-checkout is arguing again!",
       "visibility": "private"
+    },
+    "454b0b3abc0533180d0f": {
+      "video_id": "mgIFqw74-9I",
+      "title": "Orbit Tried ONE Skateboard Trick… 😳 #Shorts | Slapstick Orbit",
+      "slot": "manual-50802616183-1",
+      "published_at": "2026-12-21T12:40:54.115925+00:00",
+      "story_fingerprint": "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88",
+      "scenario_id": "skateboard_wobble",
+      "hook_style": "reaction-first",
+      "cold_open": "Orbit, stay on the skateboard!",
+      "visibility": "private"
     }
   }
 }
