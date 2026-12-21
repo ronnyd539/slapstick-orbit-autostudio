@@ -38,7 +38,8 @@
     "34e736a5fb5eee546ddc",
     "be9c28e2fb5cf2b0d930",
     "107fead0c55911cb66db",
-    "454b0b3abc0533180d0f"
+    "454b0b3abc0533180d0f",
+    "87990aa5175be2586e64"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -79,7 +80,8 @@
     "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491",
     "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d",
     "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe",
-    "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88"
+    "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88",
+    "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -105,10 +107,11 @@
     "popcorn_burst",
     "self_checkout",
     "automatic_door",
-    "skateboard_wobble"
+    "skateboard_wobble",
+    "office_chair"
   ],
   "scenario_cycle": 1,
-  "counter": 39,
+  "counter": 40,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -268,6 +271,14 @@
       "title": "Orbit Tried ONE Skateboard Trick… 😳 #Shorts | Slapstick Orbit",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-21T12:40:34.360982+00:00"
+    },
+    {
+      "fingerprint": "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d",
+      "scenario_id": "office_chair",
+      "text": "He just wanted to sit down! Orbit rolled his new chair into the perfect… He takes aim. The chair rolls away every time he gets… The chair stops only after Orbit gives up. That chair has commitment issues.",
+      "title": "The World's Most Uncooperative Chair! 😂 #Shorts | Slapstick Orbit",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-21T13:53:29.654547+00:00"
     }
   ],
   "reservations": {
@@ -433,6 +444,14 @@
       "status": "published",
       "updated_at": "2026-12-21T12:40:54.115162+00:00",
       "video_id": "mgIFqw74-9I"
+    },
+    "87990aa5175be2586e64": {
+      "title": "The World's Most Uncooperative Chair! 😂 #Shorts | Slapstick Orbit",
+      "scenario_id": "office_chair",
+      "fingerprint": "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d",
+      "status": "published",
+      "updated_at": "2026-12-21T13:53:49.868377+00:00",
+      "video_id": "SMSRvZ1EIS4"
     }
   }
 }

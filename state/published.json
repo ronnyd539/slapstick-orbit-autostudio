@@ -324,6 +324,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Orbit, stay on the skateboard!",
       "visibility": "private"
+    },
+    "87990aa5175be2586e64": {
+      "video_id": "SMSRvZ1EIS4",
+      "title": "The World's Most Uncooperative Chair! 😂 #Shorts | Slapstick Orbit",
+      "slot": "20261221-1352",
+      "published_at": "2026-12-21T13:53:49.869127+00:00",
+      "story_fingerprint": "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d",
+      "scenario_id": "office_chair",
+      "hook_style": "impact-first",
+      "cold_open": "He just wanted to sit down!",
+      "visibility": "private"
     }
   }
 }
