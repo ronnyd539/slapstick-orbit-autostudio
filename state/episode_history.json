@@ -35,7 +35,8 @@
     "fb798c6eadc98fafddba",
     "174e5634a1818d38a0d0",
     "25f4eee0bcf5f785a542",
-    "34e736a5fb5eee546ddc"
+    "34e736a5fb5eee546ddc",
+    "be9c28e2fb5cf2b0d930"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -73,7 +74,8 @@
     "5ffd71308817662f9cdb1b670c8f59a54350bbee093bdf2baeaf264bf49e9a77",
     "aca1976ad3d8bc5a708395963876e6da2e912c4c46e74441cb6f25cfbfe21288",
     "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487",
-    "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491"
+    "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491",
+    "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -96,10 +98,11 @@
     "magnet_mess",
     "sprinkler_spin",
     "kite_escape",
-    "popcorn_burst"
+    "popcorn_burst",
+    "self_checkout"
   ],
   "scenario_cycle": 1,
-  "counter": 36,
+  "counter": 37,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -235,6 +238,14 @@
       "title": "The Popcorn Machine Would NOT Stop! #Shorts | Slapstick Orbit",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-21T11:40:19.853212+00:00"
+    },
+    {
+      "fingerprint": "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d",
+      "scenario_id": "self_checkout",
+      "text": "The self-checkout is arguing again! Orbit had one item and one bag. He follows the screen's instructions. The scanner beeps, then forgets the item. The screen accepts the bag, not the item. The bag passed. I did not.",
+      "title": "The Shopping Bag Failed The Test! #Shorts | Slapstick Orbit",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-21T12:22:19.229372+00:00"
     }
   ],
   "reservations": {
@@ -377,6 +388,14 @@
       "status": "published",
       "updated_at": "2026-12-21T11:40:44.673162+00:00",
       "video_id": "Fq823kCT3i4"
+    },
+    "be9c28e2fb5cf2b0d930": {
+      "title": "The Shopping Bag Failed The Test! #Shorts | Slapstick Orbit",
+      "scenario_id": "self_checkout",
+      "fingerprint": "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d",
+      "status": "published",
+      "updated_at": "2026-12-21T12:22:39.039733+00:00",
+      "video_id": "vuGtjnegirU"
     }
   }
 }

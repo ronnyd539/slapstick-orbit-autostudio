@@ -302,6 +302,17 @@
       "hook_style": "reaction-first",
       "cold_open": "The popcorn machine will not stop!",
       "visibility": "private"
+    },
+    "be9c28e2fb5cf2b0d930": {
+      "video_id": "vuGtjnegirU",
+      "title": "The Shopping Bag Failed The Test! #Shorts | Slapstick Orbit",
+      "slot": "manual-50799515495-1",
+      "published_at": "2026-12-21T12:22:39.040553+00:00",
+      "story_fingerprint": "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d",
+      "scenario_id": "self_checkout",
+      "hook_style": "impact-first",
+      "cold_open": "The self-checkout is arguing again!",
+      "visibility": "private"
     }
   }
 }
