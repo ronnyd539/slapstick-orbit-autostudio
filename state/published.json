@@ -236,6 +236,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Orbit, those legs are not ready!",
       "visibility": "private"
+    },
+    "4a1de041075397aef6d4": {
+      "video_id": "GHsIo12UVO8",
+      "title": "He Paused The WHOLE ROOM?! 📺 #Shorts | Slapstick Orbit",
+      "slot": "manual-50732579641-1",
+      "published_at": "2026-12-21T05:07:14.796796+00:00",
+      "story_fingerprint": "ac6e7fd04bdc3adf6719f0b4ece75203286ab0fe243f3bc900385749b5f4299b",
+      "scenario_id": "remote_pause",
+      "hook_style": "impact-first",
+      "cold_open": "Why did everything freeze?!",
+      "visibility": "private"
     }
   }
 }
