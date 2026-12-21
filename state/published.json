@@ -225,6 +225,17 @@
       "published_at": "2026-12-20T15:31:19.854883+00:00",
       "story_fingerprint": "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49",
       "visibility": "private"
+    },
+    "17a45d6723516884f715": {
+      "video_id": "PSjaHSOGrWw",
+      "title": "He Chose Beginner Mode… BIG Mistake! #Shorts | Slapstick Orbit",
+      "slot": "manual-50728449920-1",
+      "published_at": "2026-12-21T04:31:09.961175+00:00",
+      "story_fingerprint": "e64d6f59254d9f33b32bdf3445181420fe859b621d0ac268e36f14b1d3545321",
+      "scenario_id": "treadmill_speed",
+      "hook_style": "reaction-first",
+      "cold_open": "Orbit, those legs are not ready!",
+      "visibility": "private"
     }
   }
 }

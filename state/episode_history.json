@@ -25,7 +25,8 @@
     "b0a227e4c15397e832e6",
     "fff8ea038231c7dd2648",
     "fd6008272d6e358a6435",
-    "d01c7e681d3aa14b1d73"
+    "d01c7e681d3aa14b1d73",
+    "17a45d6723516884f715"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -53,7 +54,8 @@
     "e7331a2ac2c98f229414bf82ff9a4acfcf1adbb358064c1aeb4ff2654e2c1871",
     "6aa07c4b520e128d0fe13802d39443e38530e329464714a2c07f1181a0a6d425",
     "6976c8d3354197f537419767874c82d3bea2c743c13309701f66557ed9aa6c49",
-    "c96c3968fc9459729da1d05fe189618c0195b0f8f67ed1892b84c7732cd00266"
+    "c96c3968fc9459729da1d05fe189618c0195b0f8f67ed1892b84c7732cd00266",
+    "e64d6f59254d9f33b32bdf3445181420fe859b621d0ac268e36f14b1d3545321"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -66,10 +68,11 @@
     "elevator_button",
     "car_wash",
     "snowball_roll",
-    "pizza_drone"
+    "pizza_drone",
+    "treadmill_speed"
   ],
   "scenario_cycle": 1,
-  "counter": 26,
+  "counter": 27,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -125,6 +128,14 @@
       "title": "Why Is The Pizza Flying Back?! 🍕 #Shorts | Slapstick Orbit",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-21T04:21:50.972264+00:00"
+    },
+    {
+      "fingerprint": "e64d6f59254d9f33b32bdf3445181420fe859b621d0ac268e36f14b1d3545321",
+      "scenario_id": "treadmill_speed",
+      "text": "Orbit, those legs are not ready! He steps on carefully and gives a confident thumbs-up. The treadmill turns a warm-up into a sprint challenge. The belt stops and Orbit is still doing tiny running steps. New personal best. Probably.",
+      "title": "He Chose Beginner Mode… BIG Mistake! #Shorts | Slapstick Orbit",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-21T04:30:40.344086+00:00"
     }
   ],
   "reservations": {
@@ -190,6 +201,14 @@
       "fingerprint": "c96c3968fc9459729da1d05fe189618c0195b0f8f67ed1892b84c7732cd00266",
       "status": "failed_reserved",
       "updated_at": "2026-12-21T04:22:19.093113+00:00"
+    },
+    "17a45d6723516884f715": {
+      "title": "He Chose Beginner Mode… BIG Mistake! #Shorts | Slapstick Orbit",
+      "scenario_id": "treadmill_speed",
+      "fingerprint": "e64d6f59254d9f33b32bdf3445181420fe859b621d0ac268e36f14b1d3545321",
+      "status": "published",
+      "updated_at": "2026-12-21T04:31:09.960270+00:00",
+      "video_id": "PSjaHSOGrWw"
     }
   }
 }
