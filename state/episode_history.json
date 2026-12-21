@@ -36,7 +36,8 @@
     "174e5634a1818d38a0d0",
     "25f4eee0bcf5f785a542",
     "34e736a5fb5eee546ddc",
-    "be9c28e2fb5cf2b0d930"
+    "be9c28e2fb5cf2b0d930",
+    "107fead0c55911cb66db"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -75,7 +76,8 @@
     "aca1976ad3d8bc5a708395963876e6da2e912c4c46e74441cb6f25cfbfe21288",
     "c9f91badbd6d9e923c5edc586805cf15d091bdadc4e540f8299639308677b487",
     "c353451ec929d6a5e3fc59c6624478c09841d6d62695fe534b8197cbb3d24491",
-    "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d"
+    "6043efbdb81ce893cba0916c81249dcc69025e35be3f44b71408c69355720c4d",
+    "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -99,10 +101,11 @@
     "sprinkler_spin",
     "kite_escape",
     "popcorn_burst",
-    "self_checkout"
+    "self_checkout",
+    "automatic_door"
   ],
   "scenario_cycle": 1,
-  "counter": 37,
+  "counter": 38,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -246,6 +249,14 @@
       "title": "The Shopping Bag Failed The Test! #Shorts | Slapstick Orbit",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-21T12:22:19.229372+00:00"
+    },
+    {
+      "fingerprint": "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe",
+      "scenario_id": "automatic_door",
+      "text": "The doors keep changing their minds! The mall entrance looked like the easiest obstacle… He takes one step forward. Orbit steps left. Orbit gets inside. I will use the other door next…",
+      "title": "He Tried To Walk Through… The Door Said NO! #Shorts | Slapstick Orbit",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-21T12:33:53.761298+00:00"
     }
   ],
   "reservations": {
@@ -396,6 +407,13 @@
       "status": "published",
       "updated_at": "2026-12-21T12:22:39.039733+00:00",
       "video_id": "vuGtjnegirU"
+    },
+    "107fead0c55911cb66db": {
+      "title": "He Tried To Walk Through… The Door Said NO! #Shorts | Slapstick Orbit",
+      "scenario_id": "automatic_door",
+      "fingerprint": "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-21T12:33:55.671429+00:00"
     }
   }
 }
