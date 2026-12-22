@@ -2,6 +2,7 @@
 import tempfile, hashlib, json, gc
 from pathlib import Path
 import story_engine, scene_engine, asset_manager, audio_engine
+from youtube_upload import clean_public_description, episode_recovery_tag
 
 old_history=story_engine.HISTORY_FILE
 old_history_fn=story_engine._history
@@ -40,7 +41,8 @@ with tempfile.TemporaryDirectory() as td:
         assert len(ep["voice_lines"])==6, "Expected six narrative beats (cold open + context + 4 story beats)"
         assert ep["voice_lines"][0]==ep["cold_open"], "First spoken beat must be the cold open"
         assert ep["voice_lines"][1]==ep["hook"], "Second spoken beat must provide story context"
-        assert ep["title"].endswith("| Slapstick Orbit"), "Scenario-specific title missing channel suffix"
+        assert "#Shorts" not in ep["title"] and "| Slapstick Orbit" not in ep["title"], "Boilerplate title suffix must stay out of the title"
+        assert 1 <= len(ep["title"]) <= 100, "YouTube title length is invalid"
         fingerprints.add(ep["story_fingerprint"]);scripts.add(ep["voice_text"])
         scenarios.append(ep["scenario_id"]);seeds.add(ep["scene_seed"])
         hook_styles.append(ep["hook_style"]);title_set.add(ep["title"])
@@ -122,6 +124,29 @@ with tempfile.TemporaryDirectory() as td:
     ledger=json.loads(story_engine.HISTORY_FILE.read_text(encoding="utf-8"))
     saved=ledger["reservations"][reserved["episode_id"]]
     assert saved["status"]=="published" and saved["video_id"]=="QA_VIDEO_ID"
+
+    print("QA: checking clean public descriptions and internal recovery", flush=True)
+    sample_description = (
+        "The machine ate his money!
+
+"
+        "Creative planning assisted by ChatGPT. Original Orbit cartoon production by Slapstick Orbit.
+
+"
+        "Episode reference: ORBIT-abc123
+"
+        "ORBIT_EPISODE_ID=abc123
+
+"
+        "Third-party asset credits:\n- Test Asset — Creator; https://example.com; CC-BY-4.0"
+    )
+    clean = clean_public_description(sample_description)
+    assert "ChatGPT" not in clean and "Episode reference:" not in clean and "ORBIT_EPISODE_ID=" not in clean
+    assert "Third-party asset credits:" in clean and "CC-BY-4.0" in clean
+    tag_a = episode_recovery_tag("abc123")
+    tag_b = episode_recovery_tag("abc123")
+    assert tag_a == tag_b and tag_a.startswith("orbit_internal_")
+    assert "abc123" not in clean, "Internal ID leaked into public description"
 
     print("QA: checking audio and licenses", flush=True)
     # Optional asset registry fails closed on non-commercial/unknown licenses.

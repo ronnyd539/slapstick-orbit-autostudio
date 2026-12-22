@@ -28,6 +28,30 @@ def main():
             rows=list(csv.DictReader(handle))
     report={"baseline":baseline.get("shorts",{}),"sample_count":len(rows),
             "hook_summary":{},"scenario_summary":{},"recommendations":[]}
+    # A one-video snapshot is useful for prioritising experiments, but it must
+    # never override the channel-wide baseline or auto-tune hook weights alone.
+    recent_path = STATE/"latest_short_snapshot.json"
+    if recent_path.exists():
+        try:
+            recent = json.loads(recent_path.read_text(encoding="utf-8"))
+            views = int(recent.get("views", 0))
+            stayed = float(recent.get("stayed_to_watch_pct", 0))
+            if views > 0 and stayed > 0:
+                report["recent_single_video_snapshot"] = {
+                    "views": views, "stayed_to_watch_pct": stayed,
+                    "swiped_away_pct": recent.get("swiped_away_pct"),
+                    "sample_warning": recent.get("sample_warning", "Single-video sample")
+                }
+                if views < 500:
+                    report["recommendations"].append(
+                        f"Recent Short: {views} views and {stayed:.1f}% stayed-to-watch. Treat as an early signal only; keep all three hook styles balanced until a larger sample is available."
+                    )
+                if stayed < 15:
+                    report["recommendations"].append(
+                        "Prioritise a visible story-object/action in frame one, start motion immediately, remove any intro slate, and make the opening narration describe the same visible action."
+                    )
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            report["recommendations"].append("Recent one-video snapshot could not be parsed; channel-wide baseline remains unchanged.")
     if not rows:
         stayed=baseline.get("shorts",{}).get("stayed_to_watch_pct")
         if stayed is not None and stayed<25:

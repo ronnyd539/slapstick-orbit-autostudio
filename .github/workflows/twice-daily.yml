@@ -81,7 +81,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in state/episode_history.json state/published.json state/hook_performance.json state/performance_insights.json; do
+          for file in state/episode_history.json state/published.json state/hook_performance.json state/performance_insights.json state/latest_short_snapshot.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
           if ! git diff --cached --quiet; then

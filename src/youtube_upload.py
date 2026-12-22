@@ -96,6 +96,14 @@ def _caption_service():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+def episode_recovery_tag(episode_id):
+    """Deterministic internal YouTube tag; never appears in the description."""
+    safe = re.sub(r"[^a-zA-Z0-9]", "", str(episode_id)).lower()[:20]
+    if not safe:
+        raise ValueError("Episode ID cannot produce a recovery tag.")
+    return "orbit_internal_" + safe
+
+
 def _find_existing_upload(youtube, episode_id, channel_id=None):
     """Recover a prior upload if a runner died before committing its video ID."""
     marker = f"ORBIT_EPISODE_ID={episode_id}"
@@ -124,9 +132,14 @@ def _find_existing_upload(youtube, episode_id, channel_id=None):
         details = youtube.videos().list(
             part="snippet,status", id=",".join(chunk)
         ).execute()
+        recovery_tag = episode_recovery_tag(episode_id)
         for item in details.get("items", []):
-            description = item.get("snippet", {}).get("description", "")
-            if marker in description:
+            snippet = item.get("snippet", {})
+            description = snippet.get("description", "")
+            tags = set(snippet.get("tags", []) or [])
+            # New uploads are recovered through hidden tag metadata. The old
+            # description marker remains supported for videos uploaded pre-patch.
+            if marker in description or recovery_tag in tags:
                 print("Recovered existing YouTube upload:", item["id"], flush=True)
                 return item["id"]
     return None
@@ -209,6 +222,22 @@ def _ensure_caption_track(video_id, caption_path):
         return False
 
 
+def _video_tags(episode):
+    tags = []
+    for value in episode.get("tags", []) or []:
+        value = str(value).strip()
+        if value and value not in tags:
+            tags.append(value[:100])
+    internal = episode_recovery_tag(episode["episode_id"])
+    # YouTube limits tags by count and aggregate characters. Reserve one slot
+    # for the internal recovery marker and leave a margin below 500 characters.
+    tags = tags[:29]
+    while tags and sum(len(x) for x in tags) + len(internal) > 470:
+        tags.pop()
+    tags.append(internal)
+    return tags
+
+
 def upload_video(path, episode, channel_id=None, caption_path=None):
     # Critical fix: this service does NOT request youtube.force-ssl.
     youtube = _video_service()
@@ -237,7 +266,9 @@ def upload_video(path, episode, channel_id=None, caption_path=None):
         "snippet": {
             "title": episode["title"][:100],
             "description": description[:5000],
-            "tags": episode.get("tags", [])[:30],
+            # Hidden metadata tag preserves crash-recovery deduplication without
+            # exposing internal episode IDs in the public description.
+            "tags": _video_tags(episode),
             "categoryId": "24",
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en-US",

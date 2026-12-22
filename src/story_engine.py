@@ -623,7 +623,10 @@ def make_episode(slot_key):
             hook=rng.choice(variants["hook"])
             cold_open=rng.choice(COLD_OPEN_VARIANTS[base["id"]])
             raw_title=rng.choice(TITLE_VARIANTS[base["id"]])
-            title=(raw_title+" #Shorts | Slapstick Orbit")[:100]
+            title=raw_title.strip()
+            if len(title)>90:
+                clipped=title[:87].rsplit(" ",1)[0].rstrip()
+                title=(clipped or title[:87].rstrip())+"…"
             if title in recent_titles:
                 continue
             setup=rng.choice(variants["setup"])
@@ -665,7 +668,7 @@ def make_episode(slot_key):
                 "camera_mode":camera_mode,"background_variant":background_variant,
                 "action_style":action_style,"shot_plan":shot_plan,
                 "title":title,
-                "short_title":raw_title[:42],
+                "short_title":title[:42],
                 "cold_open":cold_open,
                 # Balanced three-way hook experiment; later per-video analytics can
                 # identify which opening style earns more "stayed to watch".
