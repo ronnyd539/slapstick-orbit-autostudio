@@ -390,6 +390,17 @@
       "hook_style": "reaction-first",
       "cold_open": "The cart is faster than Orbit!",
       "visibility": "private"
+    },
+    "2fd0fe54e507575a3282": {
+      "video_id": "dxM-p4OQLU8",
+      "title": "The Sprinkler Started Chasing Orbit! 💦",
+      "slot": "manual-50984627758-1",
+      "published_at": "2026-12-22T05:52:01.050274+00:00",
+      "story_fingerprint": "9cb2d32cb58f68dc8ae0ae7c16c027b1caf1e533f4c57e0b46a56d3368d40e2f",
+      "scenario_id": "sprinkler_spin",
+      "hook_style": "impact-first",
+      "cold_open": "One flower caused a water disaster!",
+      "visibility": "private"
     }
   }
 }
