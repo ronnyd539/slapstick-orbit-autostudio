@@ -49,7 +49,8 @@
     "6e364078a14bbab05ca2",
     "e689864b801ddab19743",
     "24b8f658fa7abd4b63d8",
-    "b48dccbe0a22109f1fb0"
+    "b48dccbe0a22109f1fb0",
+    "93586b88780fbc73cd9b"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -101,7 +102,8 @@
     "0d9a351496dc955e000c8dd355952a6a60668510d528a2effb5e4f042bee5def",
     "2a35b55ae55db92ff333318a6cdbe760a12307d94a8f3f372b85d054ee5c8988",
     "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94",
-    "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9"
+    "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9",
+    "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -111,10 +113,11 @@
     "umbrella_wind",
     "balloon_escape",
     "toaster_pop",
-    "snowball_roll"
+    "snowball_roll",
+    "automatic_door"
   ],
   "scenario_cycle": 2,
-  "counter": 50,
+  "counter": 51,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -362,6 +365,14 @@
       "title": "Orbit Started A Tiny Snowball… OOPS!",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-22T13:52:45.090072+00:00"
+    },
+    {
+      "fingerprint": "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19",
+      "scenario_id": "automatic_door",
+      "text": "The sensor is following the shopping bag! Orbit was sure the mall doors would open… He checks the sensor. The doors keep opening before he reaches them. He walks through backward. The doors close. At least the bag made it.",
+      "title": "Orbit vs. One Very Confused Door 😂",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-22T16:06:00.119949+00:00"
     }
   ],
   "reservations": {
@@ -613,6 +624,13 @@
       "status": "published",
       "updated_at": "2026-12-22T13:53:02.086469+00:00",
       "video_id": "YH2EFMc5ra8"
+    },
+    "93586b88780fbc73cd9b": {
+      "title": "Orbit vs. One Very Confused Door 😂",
+      "scenario_id": "automatic_door",
+      "fingerprint": "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-22T16:06:17.820789+00:00"
     }
   }
 }
