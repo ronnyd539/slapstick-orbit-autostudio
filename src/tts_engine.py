@@ -1,79 +1,90 @@
-"""Single fixed Slapstick Orbit robotic narrator.
+"""Slapstick Orbit: one fixed reference-style neural narrator.
 
-There is deliberately ONE TTS engine and ONE voice:
-  eSpeak NG, en-us, pitch 50.
-
-No cloud TTS, speaker alternatives or engine switching.
-The voice identity and pitch remain fixed. Only speaking rate and pauses are
-adjusted per story beat and, when needed, per complete episode to fit the
-20-second Short. Captions use measured WAV durations.
+Only voice: Piper en_US-ljspeech-medium (US English, single-speaker female preset).
+No eSpeak, Kokoro, cloud TTS or alternative speaker fallback is allowed.
+The speaker identity stays fixed; only phoneme length and beat pauses are adjusted.
 """
-from pathlib import Path
-import shutil
-import subprocess
+from __future__ import annotations
+
+import os
 import tempfile
 import wave
+from pathlib import Path
 
-RATE = 22050
+ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = Path(os.environ.get(
+    "PIPER_MODEL",
+    str(ROOT / ".voices" / "en_US-ljspeech-medium.onnx"),
+)).expanduser()
+
+VOICE_NAME = "en_US-ljspeech-medium"
+SAMPLE_RATE = 22050
 CHANNELS = 1
 SAMPLE_WIDTH = 2
-VOICE = "en-us"       # Fixed American-English robotic voice
-PITCH = 50             # Tuned against the uploaded Shopping Cart reference
-AMPLITUDE = 168        # Fixed loudness setting
-BASE_SPEED = 170       # Words per minute before scene adjustments
-MAX_BASE_SPEED = 298   # Same voice; rate may rise to fit the short
-SPEED_STEP = 8
+MAX_LENGTH_SCALE = 1.0       # natural reference pace
+MIN_LENGTH_SCALE = 0.74      # faster than this can damage intelligibility
+LENGTH_SCALE_STEP = 0.05
 
-# Beat index: cold open, context, setup, escalation, payoff, punchline.
-# The speaker stays the same. Only rate and silence vary with the scene.
-BEAT_RATE = (1.055, 1.000, 0.985, 1.075, 1.000, 0.940, 0.970)
-BEAT_GAP = (0.10, 0.085, 0.09, 0.12, 0.20, 0.14, 0.14)
-WORD_GAP = 4
+# Piper length_scale < 1 speaks faster; > 1 speaks slower.
+# Opening/action beats are brisker; the final punchline relaxes slightly.
+BEAT_LENGTH = (0.94, 1.00, 1.02, 0.91, 1.00, 1.07, 1.03)
+BEAT_GAP = (0.09, 0.08, 0.09, 0.11, 0.18, 0.15, 0.14)
 
 
-def _find_espeak_ng():
-    exe = shutil.which("espeak-ng")
-    if not exe:
+def _load_voice():
+    if not MODEL_PATH.is_file():
         raise RuntimeError(
-            "The fixed Orbit robotic voice requires the espeak-ng executable. "
-            "Install it with: sudo apt-get install espeak-ng"
+            f"The one approved Orbit voice model is missing: {MODEL_PATH}. "
+            "Install the fixed Piper en_US-ljspeech-medium model; no alternate "
+            "voice will be selected."
         )
-    return exe
+    config_path = MODEL_PATH.with_suffix(MODEL_PATH.suffix + ".json")
+    if not config_path.is_file():
+        raise RuntimeError(f"Piper voice configuration is missing: {config_path}")
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+    except ImportError as exc:
+        raise RuntimeError(
+            "Piper TTS is not installed. Install piper-tts; Orbit will not "
+            "switch to eSpeak, Kokoro or another speaker."
+        ) from exc
+    voice = PiperVoice.load(str(MODEL_PATH))
+    return voice, SynthesisConfig
 
 
-def _synth_line(exe, text, output_path, base_speed, beat_index):
-    rate = int(round(base_speed * BEAT_RATE[min(beat_index, len(BEAT_RATE) - 1)]))
-    rate = max(150, min(330, rate))
-    subprocess.run(
-        [
-            exe,
-            "-v", VOICE,
-            "-s", str(rate),
-            "-p", str(PITCH),
-            "-a", str(AMPLITUDE),
-            "-g", str(WORD_GAP),
-            "-w", str(output_path),
-            text,
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-        text=True,
-    )
-    with wave.open(str(output_path), "rb") as wav:
-        if (wav.getframerate() != RATE or wav.getnchannels() != CHANNELS
-                or wav.getsampwidth() != SAMPLE_WIDTH):
+def _read_wav(path: Path):
+    with wave.open(str(path), "rb") as wav:
+        params = (wav.getframerate(), wav.getnchannels(), wav.getsampwidth())
+        if params != (SAMPLE_RATE, CHANNELS, SAMPLE_WIDTH):
             raise RuntimeError(
-                f"Unexpected eSpeak WAV format: {wav.getframerate()} Hz, "
-                f"{wav.getnchannels()} channels, {wav.getsampwidth()} bytes/sample."
+                f"Unexpected {VOICE_NAME} WAV format {params}; expected "
+                f"({SAMPLE_RATE}, {CHANNELS}, {SAMPLE_WIDTH})."
             )
         frames = wav.readframes(wav.getnframes())
         duration = wav.getnframes() / wav.getframerate()
-    return frames, duration, rate
+    return frames, duration
+
+
+def _synthesize_one(voice, SynthesisConfig, text: str, output_path: Path,
+                    base_length_scale: float, beat_index: int):
+    beat_factor = BEAT_LENGTH[min(beat_index, len(BEAT_LENGTH) - 1)]
+    length_scale = max(0.68, min(1.15, base_length_scale * beat_factor))
+    settings = SynthesisConfig(
+        volume=1.0,
+        length_scale=length_scale,
+        noise_scale=0.667,
+        noise_w_scale=0.8,
+        normalize_audio=True,
+        sentence_silence=0.0,
+    )
+    with wave.open(str(output_path), "wb") as wav_file:
+        voice.synthesize_wav(text, wav_file, syn_config=settings)
+    frames, duration = _read_wav(output_path)
+    return frames, duration, length_scale
 
 
 def synthesize_lines(lines, output_path, max_duration=19.6):
-    """Synthesize all beats using the one fixed robotic voice; return SRT timings."""
+    """Synthesize every narration beat using the one fixed Piper voice."""
     clean_lines = [str(line).strip() for line in lines if str(line).strip()]
     if not clean_lines:
         raise ValueError("Episode has no narration lines.")
@@ -82,50 +93,44 @@ def synthesize_lines(lines, output_path, max_duration=19.6):
     if max_duration <= 0:
         raise ValueError("max_duration must be positive.")
 
-    exe = _find_espeak_ng()
+    voice, SynthesisConfig = _load_voice()
     last_duration = None
     chosen = None
 
-    with tempfile.TemporaryDirectory(prefix="orbit-single-robot-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="orbit-piper-ljspeech-") as temp_dir:
         temp = Path(temp_dir)
-        base_speed = BASE_SPEED
-        while base_speed <= MAX_BASE_SPEED:
+        base_length = MAX_LENGTH_SCALE
+        while base_length >= MIN_LENGTH_SCALE - 1e-9:
             parts = []
-            try:
-                for index, line in enumerate(clean_lines):
-                    line_path = temp / f"beat-{index + 1}.wav"
-                    frames, duration, line_rate = _synth_line(
-                        exe, line, line_path, base_speed, index
-                    )
-                    parts.append((frames, duration, line_rate))
-            except Exception as exc:
-                raise RuntimeError(
-                    "The single fixed eSpeak NG en-us robotic voice failed to "
-                    f"synthesize a beat: {exc!r}"
-                ) from exc
+            for index, line in enumerate(clean_lines):
+                line_path = temp / f"beat-{index + 1}.wav"
+                frames, duration, scale = _synthesize_one(
+                    voice, SynthesisConfig, line, line_path, base_length, index
+                )
+                parts.append((frames, duration, scale))
 
             gaps = [BEAT_GAP[min(i, len(BEAT_GAP) - 1)]
                     for i in range(len(parts) - 1)]
             total = sum(part[1] for part in parts) + sum(gaps)
             last_duration = total
             if total <= max_duration:
-                chosen = (parts, gaps, base_speed)
+                chosen = (parts, gaps, base_length)
                 break
-            base_speed += SPEED_STEP
+            base_length -= LENGTH_SCALE_STEP
 
     if chosen is None:
         raise RuntimeError(
-            f"The fixed Orbit robotic voice needs {last_duration:.2f}s even at "
-            f"the maximum safe rate ({MAX_BASE_SPEED} WPM). Shorten the script; "
-            "no alternate voice will be selected."
+            f"The fixed {VOICE_NAME} narration needs {last_duration:.2f}s even "
+            f"at the fastest quality guard ({MIN_LENGTH_SCALE:.2f}). Shorten "
+            "the script; Orbit will not switch to another voice or discard beats."
         )
 
-    parts, gaps, used_base_speed = chosen
+    parts, gaps, used_base_length = chosen
     audio = bytearray()
     timings = []
     cursor = 0.0
-    used_rates = []
-    for index, (frames, duration, line_rate) in enumerate(parts):
+    scales = []
+    for index, (frames, duration, scale) in enumerate(parts):
         start = cursor
         audio.extend(frames)
         cursor += duration
@@ -134,26 +139,27 @@ def synthesize_lines(lines, output_path, max_duration=19.6):
             "end": round(cursor, 3),
             "text": clean_lines[index],
         })
-        used_rates.append(line_rate)
+        scales.append(round(scale, 3))
         if index < len(parts) - 1:
-            gap_frames = int(round(gaps[index] * RATE))
+            gap_frames = int(round(gaps[index] * SAMPLE_RATE))
             audio.extend(b"\x00\x00" * gap_frames)
-            cursor += gap_frames / RATE
+            cursor += gap_frames / SAMPLE_RATE
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(output_path), "wb") as output:
         output.setnchannels(CHANNELS)
         output.setsampwidth(SAMPLE_WIDTH)
-        output.setframerate(RATE)
+        output.setframerate(SAMPLE_RATE)
         output.writeframes(bytes(audio))
 
     return {
-        "engine": "eSpeak NG (single fixed engine)",
-        "voice": "en-us robotic US English",
-        "pitch": PITCH,
-        "base_speed": used_base_speed,
-        "beat_speeds": used_rates,
+        "engine": "Piper TTS (single fixed neural voice)",
+        "voice": VOICE_NAME,
+        "language": "en_US",
+        "speaker_count": 1,
+        "base_length_scale": round(used_base_length, 3),
+        "beat_length_scales": scales,
         "duration": round(cursor, 3),
         "timings": timings,
     }

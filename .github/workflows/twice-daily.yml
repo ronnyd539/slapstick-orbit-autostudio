@@ -26,7 +26,7 @@ jobs:
       - name: Exclude generated runner files from git status
         shell: bash
         run: |
-          printf '%s\n' '/work/' >> .git/info/exclude
+          printf '%s\n' '/work/' '/.voices/' >> .git/info/exclude
 
       - name: Create unique episode slot
         shell: bash
@@ -40,10 +40,7 @@ jobs:
       - name: Install free rendering and voice tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
-          command -v espeak-ng
-          espeak-ng --voices=en-us | head -n 5
-          echo "Orbit narration: fixed eSpeak NG en-us voice, pitch 50; only speaking rate changes by beat."
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -53,6 +50,63 @@ jobs:
 
       - name: Install project dependencies
         run: pip install -r requirements.txt
+
+      - name: Install the one fixed Piper narrator
+        run: |
+          python -m pip install "piper-tts>=1.9,<2"
+          python -c "from piper_tts import PiperVoice, SynthesisConfig; print('Piper API ready')"
+
+      - name: Cache the fixed US-English voice
+        uses: actions/cache@v4
+        with:
+          path: .voices
+          key: orbit-piper-en-us-ljspeech-medium-v1-6f52a751
+
+      - name: Download and verify the fixed voice only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .voices
+          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium"
+          MODEL=".voices/en_US-ljspeech-medium.onnx"
+          CONFIG=".voices/en_US-ljspeech-medium.onnx.json"
+          CARD=".voices/MODEL_CARD"
+          META=".voices/REPO_METADATA.json"
+          if [ ! -s "$MODEL" ]; then
+            curl -fL --retry 8 --retry-all-errors --retry-delay 8 --retry-max-time 300 "$BASE/en_US-ljspeech-medium.onnx" -o "$MODEL"
+          fi
+          if [ ! -s "$CONFIG" ]; then
+            curl -fL --retry 8 --retry-all-errors --retry-delay 8 --retry-max-time 180 "$BASE/en_US-ljspeech-medium.onnx.json" -o "$CONFIG"
+          fi
+          if [ ! -s "$CARD" ]; then
+            curl -fL --retry 8 --retry-all-errors --retry-delay 8 --retry-max-time 180 "$BASE/MODEL_CARD" -o "$CARD"
+          fi
+          if [ ! -s "$META" ]; then
+            curl -fL --retry 5 --retry-all-errors --retry-delay 8 --retry-max-time 180 \
+              "https://huggingface.co/api/models/rhasspy/piper-voices" -o "$META"
+          fi
+          echo "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22  $MODEL" | sha256sum -c -
+          grep -qi "public domain" "$CARD"
+          python - "$META" <<'PY'
+          import json, sys
+          data=json.load(open(sys.argv[1],encoding="utf-8"))
+          license_id=(data.get("cardData") or {}).get("license") or data.get("license") or ""
+          print("Piper voice repository license:", license_id)
+          raise SystemExit(0 if str(license_id).lower()=="mit" else 1)
+          PY
+          python - "$MODEL" "$CONFIG" <<'PY'
+          import json, os, sys
+          model, config=sys.argv[1:]
+          data=json.load(open(config,encoding="utf-8"))
+          lang=data.get("language",{}).get("code")
+          sample_rate=data.get("audio",{}).get("sample_rate")
+          speakers=data.get("num_speakers")
+          assert lang == "en_US", f"Unexpected language: {lang}"
+          assert sample_rate == 22050, f"Unexpected sample rate: {sample_rate}"
+          assert speakers == 1, f"Expected one speaker, got {speakers}"
+          assert os.path.getsize(model) > 50_000_000, "Voice model is incomplete"
+          print("Verified fixed Piper en_US-ljspeech-medium; one US-English speaker.")
+          PY
 
       - name: Validate stories and all action scenes
         run: python src/self_test.py
@@ -71,7 +125,8 @@ jobs:
           YT_CAPTION_CLIENT_SECRET: ${{ secrets.YT_CAPTION_CLIENT_SECRET }}
           YT_CAPTION_REFRESH_TOKEN: ${{ secrets.YT_CAPTION_REFRESH_TOKEN }}
           YT_UPLOAD_CAPTIONS: "true"
-          # Single fixed robotic voice is built into src/tts_engine.py; no voice selectors.
+          PIPER_MODEL: ${{ github.workspace }}/.voices/en_US-ljspeech-medium.onnx
+          # Single fixed Piper LJSpeech speaker; no alternate voice or fallback.
           PUBLISH_PRIVACY: private
         run: python src/producer.py
 
