@@ -1,0 +1,64 @@
+SLAPSTICK ORBIT — NEXT 20 SHORTS EXPERIMENT PLAN
+Based on the 2026-11-23 to 2026-12-21 YouTube Studio export.
+
+DATA SIGNALS
+- Total row: 11,530 views, 12.8374 watch hours, 5 subscribers.
+- 29 listed video rows: 11,503 views and 12.7959 hours; 27 views and some totals
+  are outside the listed video rows. Do not silently force totals to reconcile.
+- Weighted average duration from listed rows: 4.00 seconds.
+- Weighted average watched percentage: about 19.2%.
+- Strongest retention with >=100 views:
+  1. Shopping Cart Escape: 1,106 views; 6.59s; 31.4%.
+  2. Beach Ball Boomerang: 167 views; 5.02s; 23.9% (small sample).
+  3. Umbrella Has Other Plans: 870 views; 4.44s; 21.1%.
+  4. Vending Machine Won: 862 views; 4.32s; 20.6%.
+- Highest reach: Pizza Drone Disaster, 1,151 views, but 3.80s average (16.5%).
+- This shows reach and retention are not the same. Do not simply clone the top-view
+  story. Use the strongest retention structures as creative lessons.
+
+CREATIVE RULES FOR EACH NEW SHORT
+1. Frame zero: the story object is already moving or about to cause trouble.
+2. First spoken sentence names the visible event; no introduction or logo.
+3. By 1.5 seconds, viewer understands what Orbit wants and what went wrong.
+4. Each story must have a different prop interaction, escalation and payoff.
+5. Keep the one fixed robotic en-US voice. Change rate/pauses by beat only.
+6. Put a visible caption on the first action. Keep it short and readable on a phone.
+7. SFX must land exactly on prop contact, impact, reversal and final gag.
+8. Use a loop-friendly ending where the final motion can lead into frame zero.
+9. Keep clean descriptions. Do not place internal episode IDs in public metadata/description.
+10. Keep the current two-a-day schedule while measuring results.
+
+20 EXPERIMENTS (NOT DUPLICATE REMAKES)
+1. The Cart Pulls Orbit Backwards — shopping bag snags and cart rolls away.
+2. The Umbrella Becomes a Sail — wind spins Orbit past the bus stop.
+3. The Vending Spiral Reverses — snack stops, then every spiral turns backwards.
+4. The Beach Ball Bank Shot — ball rebounds off three harmless surfaces into Orbit's hands.
+5. The Pizza Drone Wrong Address — drone follows Orbit's moving shadow instead of him.
+6. The Toaster Double Launch — toast pops in staggered timing, then lands as a sandwich.
+7. The Claw Machine Picks Orbit's Shoe — claw returns shoe with a tiny prize attached.
+8. The Elevator Button Echo — every press triggers a different harmless door opening.
+9. The Snowball Collects Decorations — it becomes a rolling snowman, not a dangerous impact.
+10. The Robot Vacuum Returns Everything — steals sock, then brings back a whole laundry pile.
+11. The Kite Uses Orbit as an Anchor — wind shifts and the kite gently reels him around a tree.
+12. The Self-Checkout Compliment Loop — scanner praises every wrong item.
+13. The Popcorn Bucket Overflow — kernels bounce rhythmically into the bucket.
+14. The Automatic Door Politeness Trap — Orbit steps back and the door mirrors him.
+15. The Photocopier Makes a Paper Orbit — paper copies form a harmless spiral around him.
+16. The Sprinkler Predicts His Steps — Orbit dodges; sprinkler tracks the wrong shadow.
+17. The Office Chair Pit Stop — chair rolls away, returns with a tiny traffic cone.
+18. The Washing Machine Sock Portal — one sock exits as a pair of mismatched socks.
+19. The Car Wash Foam Beard — foam covers Orbit, then reveals his same surprised face.
+20. The Treadmill Reverse Button — treadmill slows, then belt carries a snack toward him.
+
+MEASUREMENT
+After each Short has enough data, record:
+- views
+- viewed-versus-swiped-away
+- average view duration
+- average percentage viewed
+- likes, shares, subscribers gained
+- scenario ID and hook style
+
+Use at least four videos and 300 views per opening style before changing hook weights.
+Do not treat title CTR from low thumbnail-impression counts as a Shorts-feed success metric.
+Do not claim these ideas will go viral; use the test data to choose the next batch.
