@@ -47,7 +47,8 @@
     "4e26499107209b9dfc6b",
     "2fd0fe54e507575a3282",
     "6e364078a14bbab05ca2",
-    "e689864b801ddab19743"
+    "e689864b801ddab19743",
+    "24b8f658fa7abd4b63d8"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -97,7 +98,8 @@
     "9fe87c9ee46ef4b1dc5e6f98c29f5f24d49f65e796880eb3b53f258673fb0c24",
     "9cb2d32cb58f68dc8ae0ae7c16c027b1caf1e533f4c57e0b46a56d3368d40e2f",
     "0d9a351496dc955e000c8dd355952a6a60668510d528a2effb5e4f042bee5def",
-    "2a35b55ae55db92ff333318a6cdbe760a12307d94a8f3f372b85d054ee5c8988"
+    "2a35b55ae55db92ff333318a6cdbe760a12307d94a8f3f372b85d054ee5c8988",
+    "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -105,10 +107,11 @@
     "cart_runaway",
     "sprinkler_spin",
     "umbrella_wind",
-    "balloon_escape"
+    "balloon_escape",
+    "toaster_pop"
   ],
   "scenario_cycle": 2,
-  "counter": 48,
+  "counter": 49,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -340,6 +343,14 @@
       "title": "Orbit Tried To Hold One Balloon…",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-22T09:33:12.547675+00:00"
+    },
+    {
+      "fingerprint": "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94",
+      "scenario_id": "toaster_pop",
+      "text": "Breakfast has officially left the toaster! Orbit put breakfast in the toaster and waited. The toaster starts rumbling like a tiny engine. The toaster pops both slices higher than expected. One slice lands in his hand. The other… Breakfast and a new hairstyle.",
+      "title": "Breakfast Just Launched Into ORBIT! 🍞",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-22T11:34:16.260974+00:00"
     }
   ],
   "reservations": {
@@ -576,6 +587,13 @@
       "fingerprint": "2a35b55ae55db92ff333318a6cdbe760a12307d94a8f3f372b85d054ee5c8988",
       "status": "failed_reserved",
       "updated_at": "2026-12-22T09:33:35.257016+00:00"
+    },
+    "24b8f658fa7abd4b63d8": {
+      "title": "Breakfast Just Launched Into ORBIT! 🍞",
+      "scenario_id": "toaster_pop",
+      "fingerprint": "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-22T11:34:28.255594+00:00"
     }
   }
 }
