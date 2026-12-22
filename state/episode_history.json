@@ -40,7 +40,8 @@
     "107fead0c55911cb66db",
     "454b0b3abc0533180d0f",
     "87990aa5175be2586e64",
-    "f78eb3f2c5e3fd326072"
+    "f78eb3f2c5e3fd326072",
+    "1f594bde1a84f10a2345"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -83,7 +84,8 @@
     "5c80f60dccdb49b307c99267122e3ebf0415a0d8cdf81570e3b846e5bc5008fe",
     "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88",
     "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d",
-    "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e"
+    "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e",
+    "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac"
   ],
   "scenario_ids": [
     "vending_snack",
@@ -111,10 +113,11 @@
     "automatic_door",
     "skateboard_wobble",
     "office_chair",
-    "arcade_prize"
+    "arcade_prize",
+    "coffee_machine"
   ],
   "scenario_cycle": 1,
-  "counter": 41,
+  "counter": 42,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -290,6 +293,14 @@
       "title": "Orbit Finally Won… Sort Of! #Shorts | Slapstick Orbit",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-21T15:43:07.914650+00:00"
+    },
+    {
+      "fingerprint": "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac",
+      "scenario_id": "coffee_machine",
+      "text": "Orbit, that is not a latte! Orbit ordered a coffee with just a foam. He holds the cup with both hands. A mountain of foam rises over the rim. The machine stops with a foam cloud shaped… I will just have water next time.",
+      "title": "The Coffee Machine Became A VOLCANO! ☕ #Shorts | Slapstick Orbit",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-22T02:20:33.521489+00:00"
     }
   ],
   "reservations": {
@@ -471,6 +482,14 @@
       "status": "published",
       "updated_at": "2026-12-21T15:43:28.374705+00:00",
       "video_id": "UNG9SO15HzM"
+    },
+    "1f594bde1a84f10a2345": {
+      "title": "The Coffee Machine Became A VOLCANO! ☕ #Shorts | Slapstick Orbit",
+      "scenario_id": "coffee_machine",
+      "fingerprint": "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac",
+      "status": "published",
+      "updated_at": "2026-12-22T02:21:00.629423+00:00",
+      "video_id": "qF5HeFxH5dg"
     }
   }
 }

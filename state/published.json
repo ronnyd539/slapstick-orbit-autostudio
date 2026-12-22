@@ -346,6 +346,17 @@
       "hook_style": "prop-first",
       "cold_open": "Orbit wanted a toy, not a shoe-lift!",
       "visibility": "private"
+    },
+    "1f594bde1a84f10a2345": {
+      "video_id": "qF5HeFxH5dg",
+      "title": "The Coffee Machine Became A VOLCANO! ☕ #Shorts | Slapstick Orbit",
+      "slot": "manual-50952905326-1",
+      "published_at": "2026-12-22T02:21:00.630433+00:00",
+      "story_fingerprint": "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac",
+      "scenario_id": "coffee_machine",
+      "hook_style": "reaction-first",
+      "cold_open": "Orbit, that is not a latte!",
+      "visibility": "private"
     }
   }
 }
