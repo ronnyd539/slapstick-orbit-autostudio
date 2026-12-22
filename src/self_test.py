@@ -126,20 +126,16 @@ with tempfile.TemporaryDirectory() as td:
     assert saved["status"]=="published" and saved["video_id"]=="QA_VIDEO_ID"
 
     print("QA: checking clean public descriptions and internal recovery", flush=True)
-    sample_description = (
-        "The machine ate his money!
-
-"
-        "Creative planning assisted by ChatGPT. Original Orbit cartoon production by Slapstick Orbit.
-
-"
-        "Episode reference: ORBIT-abc123
-"
-        "ORBIT_EPISODE_ID=abc123
-
-"
-        "Third-party asset credits:\n- Test Asset — Creator; https://example.com; CC-BY-4.0"
-    )
+    sample_description = "\n".join([
+        "The machine ate his money!",
+        "Creative planning assisted by ChatGPT. Original Orbit cartoon production by Slapstick Orbit.",
+        "",
+        "Episode reference: ORBIT-abc123",
+        "ORBIT_EPISODE_ID=abc123",
+        "",
+        "Third-party asset credits:",
+        "- Test Asset — Creator; https://example.com; CC-BY-4.0",
+    ])
     clean = clean_public_description(sample_description)
     assert "ChatGPT" not in clean and "Episode reference:" not in clean and "ORBIT_EPISODE_ID=" not in clean
     assert "Third-party asset credits:" in clean and "CC-BY-4.0" in clean
