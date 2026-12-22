@@ -401,6 +401,17 @@
       "hook_style": "impact-first",
       "cold_open": "One flower caused a water disaster!",
       "visibility": "private"
+    },
+    "6e364078a14bbab05ca2": {
+      "video_id": "yc0tE4jw2yU",
+      "title": "The Wind Won This Fight…",
+      "slot": "manual-50990794581-1",
+      "published_at": "2026-12-22T06:31:04.285221+00:00",
+      "story_fingerprint": "0d9a351496dc955e000c8dd355952a6a60668510d528a2effb5e4f042bee5def",
+      "scenario_id": "umbrella_wind",
+      "hook_style": "prop-first",
+      "cold_open": "Hold that umbrella tight!",
+      "visibility": "private"
     }
   }
 }
