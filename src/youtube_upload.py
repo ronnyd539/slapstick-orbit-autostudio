@@ -12,6 +12,7 @@ The SRT file remains available in the GitHub Actions artifact.
 import os
 import time
 import random
+import re
 
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
@@ -43,6 +44,21 @@ def _credentials(scopes):
         scopes=scopes,
     )
 
+
+def clean_public_description(description):
+    """Strip internal production notes from new public YouTube descriptions."""
+    text = str(description or "")
+    unwanted = re.compile(
+        r"(?im)^[ \t]*(?:"
+        r"Creative planning assisted by ChatGPT\.[^\r\n]*|"
+        r"Original Orbit cartoon production by Slapstick Orbit\.?|"
+        r"Episode reference:[ \t]*ORBIT-[^\r\n]*|"
+        r"ORBIT_EPISODE_ID=[A-Za-z0-9_-]+"
+        r")[ \t]*$"
+    )
+    text = unwanted.sub("", text)
+    text = re.sub(r"\n[ \t]*\n(?:[ \t]*\n)+", "\n\n", text)
+    return text.strip()
 
 def _video_service():
     """Refresh only the scopes known to be granted by the existing token."""
@@ -214,10 +230,8 @@ def upload_video(path, episode, channel_id=None, caption_path=None):
     if privacy not in ("private", "unlisted", "public"):
         raise ValueError("PUBLISH_PRIVACY must be private, unlisted or public.")
 
-    description = episode["description"]
-    marker = f"ORBIT_EPISODE_ID={episode['episode_id']}"
-    if marker not in description:
-        description = description.rstrip() + "\n\n" + marker
+    # Public description contains story copy only; identifiers remain in internal state.
+    description = clean_public_description(episode.get("description", ""))
 
     body = {
         "snippet": {

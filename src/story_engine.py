@@ -679,7 +679,6 @@ def make_episode(slot_key):
                     hook+" "+payoff+
                     "\n\nOriginal Slapstick Orbit cartoon comedy.\n"
                     "#Shorts #2DAnimation #CartoonComedy"
-                    + ("\n\nCreative planning assisted by ChatGPT. Original Orbit cartoon production by Slapstick Orbit." if os.environ.get("INCLUDE_CHATGPT_CREDIT", "true").lower() in ("1","true","yes") else "")
                 ),
                 "tags":["Shorts","2D animation","cartoon comedy","funny animation","Slapstick Orbit"],
                 "history_counter":counter+1,

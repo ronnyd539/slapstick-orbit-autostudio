@@ -71,7 +71,6 @@ jobs:
           YT_CAPTION_CLIENT_SECRET: ${{ secrets.YT_CAPTION_CLIENT_SECRET }}
           YT_CAPTION_REFRESH_TOKEN: ${{ secrets.YT_CAPTION_REFRESH_TOKEN }}
           YT_UPLOAD_CAPTIONS: "true"
-          INCLUDE_CHATGPT_CREDIT: "true"
           # Single fixed robotic voice is built into src/tts_engine.py; no voice selectors.
           PUBLISH_PRIVACY: private
         run: python src/producer.py

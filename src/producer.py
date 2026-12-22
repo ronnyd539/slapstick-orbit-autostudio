@@ -103,7 +103,6 @@ def main():
         credits=asset_manager.credits()
         if credits:
             ep["description"] += "\n\n"+credits
-        ep["description"] += f"\n\nEpisode reference: ORBIT-{ep['episode_id']}"
         (WORK/"episode.json").write_text(json.dumps(ep,indent=2,ensure_ascii=False),encoding="utf-8")
         filt=(
             # Split the normalized voice: sidechaincompress consumes one copy to
