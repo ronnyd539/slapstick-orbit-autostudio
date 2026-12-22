@@ -43,7 +43,8 @@
     "f78eb3f2c5e3fd326072",
     "1f594bde1a84f10a2345",
     "31cf4c0758b15207be11",
-    "beee94474c0284fd2b82"
+    "beee94474c0284fd2b82",
+    "4e26499107209b9dfc6b"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -89,14 +90,16 @@
     "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e",
     "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac",
     "725455c5531383149dc011c5a481f08f21f3c82591b18f0642a609a9050a307a",
-    "97a47b381adb3f2ea4411b0e322c85cc7815c2c78d5ce54a7fa28232704d1bc3"
+    "97a47b381adb3f2ea4411b0e322c85cc7815c2c78d5ce54a7fa28232704d1bc3",
+    "9fe87c9ee46ef4b1dc5e6f98c29f5f24d49f65e796880eb3b53f258673fb0c24"
   ],
   "scenario_ids": [
     "remote_pause",
-    "photocopier"
+    "photocopier",
+    "cart_runaway"
   ],
   "scenario_cycle": 2,
-  "counter": 44,
+  "counter": 45,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -296,6 +299,14 @@
       "title": "Orbit Made One Copy… Then THIS! 😂",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-22T04:58:27.587187+00:00"
+    },
+    {
+      "fingerprint": "9fe87c9ee46ef4b1dc5e6f98c29f5f24d49f65e796880eb3b53f258673fb0c24",
+      "scenario_id": "cart_runaway",
+      "text": "The cart is faster than Orbit! Orbit found a shopping cart with suspiciously smooth… He grabs one item, then lets go. The cart rolls away. The cart stops. Orbit slides past. One item. A thousand steps.",
+      "title": "He Needed ONE Item. Then The Cart Ran!",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-22T05:02:16.752208+00:00"
     }
   ],
   "reservations": {
@@ -501,6 +512,14 @@
       "status": "published",
       "updated_at": "2026-12-22T04:58:53.970123+00:00",
       "video_id": "AhhPSukwaUI"
+    },
+    "4e26499107209b9dfc6b": {
+      "title": "He Needed ONE Item. Then The Cart Ran!",
+      "scenario_id": "cart_runaway",
+      "fingerprint": "9fe87c9ee46ef4b1dc5e6f98c29f5f24d49f65e796880eb3b53f258673fb0c24",
+      "status": "published",
+      "updated_at": "2026-12-22T05:02:39.621193+00:00",
+      "video_id": "xh1ZxjhQ2is"
     }
   }
 }

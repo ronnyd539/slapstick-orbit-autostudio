@@ -379,6 +379,17 @@
       "hook_style": "prop-first",
       "cold_open": "The copier is making copies of everything!",
       "visibility": "private"
+    },
+    "4e26499107209b9dfc6b": {
+      "video_id": "xh1ZxjhQ2is",
+      "title": "He Needed ONE Item. Then The Cart Ran!",
+      "slot": "manual-50977159000-1",
+      "published_at": "2026-12-22T05:02:39.622218+00:00",
+      "story_fingerprint": "9fe87c9ee46ef4b1dc5e6f98c29f5f24d49f65e796880eb3b53f258673fb0c24",
+      "scenario_id": "cart_runaway",
+      "hook_style": "reaction-first",
+      "cold_open": "The cart is faster than Orbit!",
+      "visibility": "private"
     }
   }
 }
