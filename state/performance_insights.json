@@ -34,9 +34,17 @@
   "hook_summary": {},
   "scenario_summary": {},
   "recommendations": [
+    "Recent Short: 196 views and 10.5% stayed-to-watch. Treat as an early signal only; keep all three hook styles balanced until a larger sample is available.",
+    "Prioritise a visible story-object/action in frame one, start motion immediately, remove any intro slate, and make the opening narration describe the same visible action.",
     "Baseline stayed-to-watch is 15.4%. Prioritise an immediate cold-open action and compare three hook styles; do not add an intro or logo slate.",
     "98.4% of views showed no subtitle/CC track. Upload the English SRT as a native caption track; retain burned-in captions as a visual fallback.",
     "Top screenshot examples include pizza drone, umbrella, runaway cart and breakfast mishaps. Treat these as concepts to test, not proof that a specific title caused views.",
     "The United States is 23.9% of geography views, not a majority. Keep clear US-English dialogue but make physical comedy understandable without region-specific slang."
-  ]
+  ],
+  "recent_single_video_snapshot": {
+    "views": 196,
+    "stayed_to_watch_pct": 10.5,
+    "swiped_away_pct": 89.5,
+    "sample_warning": "Small single-video sample; do not treat as a channel-wide baseline or automatically change hook weights."
+  }
 }

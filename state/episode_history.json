@@ -41,7 +41,8 @@
     "454b0b3abc0533180d0f",
     "87990aa5175be2586e64",
     "f78eb3f2c5e3fd326072",
-    "1f594bde1a84f10a2345"
+    "1f594bde1a84f10a2345",
+    "31cf4c0758b15207be11"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -85,39 +86,14 @@
     "3b37d4b4ba620eae079432756a4eeab2e3a7e7a77a39550cbfbd53432fb59d88",
     "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d",
     "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e",
-    "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac"
+    "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac",
+    "725455c5531383149dc011c5a481f08f21f3c82591b18f0642a609a9050a307a"
   ],
   "scenario_ids": [
-    "vending_snack",
-    "umbrella_wind",
-    "cart_runaway",
-    "balloon_escape",
-    "beachball_bounce",
-    "robot_vacuum",
-    "selfie_slip",
-    "elevator_button",
-    "car_wash",
-    "snowball_roll",
-    "pizza_drone",
-    "treadmill_speed",
-    "remote_pause",
-    "photocopier",
-    "laundry_pop",
-    "museum_lasers",
-    "toaster_pop",
-    "magnet_mess",
-    "sprinkler_spin",
-    "kite_escape",
-    "popcorn_burst",
-    "self_checkout",
-    "automatic_door",
-    "skateboard_wobble",
-    "office_chair",
-    "arcade_prize",
-    "coffee_machine"
+    "remote_pause"
   ],
-  "scenario_cycle": 1,
-  "counter": 42,
+  "scenario_cycle": 2,
+  "counter": 43,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -301,6 +277,14 @@
       "title": "The Coffee Machine Became A VOLCANO! ☕ #Shorts | Slapstick Orbit",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-22T02:20:33.521489+00:00"
+    },
+    {
+      "fingerprint": "725455c5531383149dc011c5a481f08f21f3c82591b18f0642a609a9050a307a",
+      "scenario_id": "remote_pause",
+      "text": "Orbit pressed the wrong button! Orbit found a remote with one mysterious button. He points it at the screen. Even the clock stops, but Orbit keeps moving. He finally finds the button that says undo. Is there a return policy?",
+      "title": "He Paused The WHOLE ROOM?! 📺",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-22T04:52:34.545729+00:00"
     }
   ],
   "reservations": {
@@ -490,6 +474,14 @@
       "status": "published",
       "updated_at": "2026-12-22T02:21:00.629423+00:00",
       "video_id": "qF5HeFxH5dg"
+    },
+    "31cf4c0758b15207be11": {
+      "title": "He Paused The WHOLE ROOM?! 📺",
+      "scenario_id": "remote_pause",
+      "fingerprint": "725455c5531383149dc011c5a481f08f21f3c82591b18f0642a609a9050a307a",
+      "status": "published",
+      "updated_at": "2026-12-22T04:53:00.931880+00:00",
+      "video_id": "V4dOKa0_lME"
     }
   }
 }

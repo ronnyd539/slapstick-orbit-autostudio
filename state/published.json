@@ -357,6 +357,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Orbit, that is not a latte!",
       "visibility": "private"
+    },
+    "31cf4c0758b15207be11": {
+      "video_id": "V4dOKa0_lME",
+      "title": "He Paused The WHOLE ROOM?! 📺",
+      "slot": "manual-50975769512-1",
+      "published_at": "2026-12-22T04:53:00.932843+00:00",
+      "story_fingerprint": "725455c5531383149dc011c5a481f08f21f3c82591b18f0642a609a9050a307a",
+      "scenario_id": "remote_pause",
+      "hook_style": "impact-first",
+      "cold_open": "Orbit pressed the wrong button!",
+      "visibility": "private"
     }
   }
 }
