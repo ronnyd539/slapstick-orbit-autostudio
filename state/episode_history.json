@@ -48,7 +48,8 @@
     "2fd0fe54e507575a3282",
     "6e364078a14bbab05ca2",
     "e689864b801ddab19743",
-    "24b8f658fa7abd4b63d8"
+    "24b8f658fa7abd4b63d8",
+    "b48dccbe0a22109f1fb0"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -99,7 +100,8 @@
     "9cb2d32cb58f68dc8ae0ae7c16c027b1caf1e533f4c57e0b46a56d3368d40e2f",
     "0d9a351496dc955e000c8dd355952a6a60668510d528a2effb5e4f042bee5def",
     "2a35b55ae55db92ff333318a6cdbe760a12307d94a8f3f372b85d054ee5c8988",
-    "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94"
+    "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94",
+    "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -108,10 +110,11 @@
     "sprinkler_spin",
     "umbrella_wind",
     "balloon_escape",
-    "toaster_pop"
+    "toaster_pop",
+    "snowball_roll"
   ],
   "scenario_cycle": 2,
-  "counter": 49,
+  "counter": 50,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -351,6 +354,14 @@
       "title": "Breakfast Just Launched Into ORBIT! 🍞",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-22T11:34:16.260974+00:00"
+    },
+    {
+      "fingerprint": "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9",
+      "scenario_id": "snowball_roll",
+      "text": "The snowball is growing by the second! Orbit decided to roll one little snowball. He rolls a tiny snowball between both hands. The snowball rolls downhill. The ball passes him. Next time, I am building indoors.",
+      "title": "Orbit Started A Tiny Snowball… OOPS!",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-22T13:52:45.090072+00:00"
     }
   ],
   "reservations": {
@@ -594,6 +605,14 @@
       "fingerprint": "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94",
       "status": "failed_reserved",
       "updated_at": "2026-12-22T11:34:28.255594+00:00"
+    },
+    "b48dccbe0a22109f1fb0": {
+      "title": "Orbit Started A Tiny Snowball… OOPS!",
+      "scenario_id": "snowball_roll",
+      "fingerprint": "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9",
+      "status": "published",
+      "updated_at": "2026-12-22T13:53:02.086469+00:00",
+      "video_id": "YH2EFMc5ra8"
     }
   }
 }

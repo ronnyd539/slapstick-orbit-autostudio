@@ -412,6 +412,17 @@
       "hook_style": "prop-first",
       "cold_open": "Hold that umbrella tight!",
       "visibility": "private"
+    },
+    "b48dccbe0a22109f1fb0": {
+      "video_id": "YH2EFMc5ra8",
+      "title": "Orbit Started A Tiny Snowball… OOPS!",
+      "slot": "20261222-1352",
+      "published_at": "2026-12-22T13:53:02.087388+00:00",
+      "story_fingerprint": "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9",
+      "scenario_id": "snowball_roll",
+      "hook_style": "prop-first",
+      "cold_open": "The snowball is growing by the second!",
+      "visibility": "private"
     }
   }
 }
