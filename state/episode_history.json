@@ -42,7 +42,8 @@
     "87990aa5175be2586e64",
     "f78eb3f2c5e3fd326072",
     "1f594bde1a84f10a2345",
-    "31cf4c0758b15207be11"
+    "31cf4c0758b15207be11",
+    "beee94474c0284fd2b82"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -87,13 +88,15 @@
     "7dcebd95fcea3d93734fe80fec947860bab94efd7797c31055e2e5780dd7288d",
     "514d92a17b86040f9cf9f5adfc34cd72d43854f4ac80793178fdfd9ddc70332e",
     "8481cad9ec04fdfe85bc355daeb1c68886dbf936faec64ff1577cffd20b440ac",
-    "725455c5531383149dc011c5a481f08f21f3c82591b18f0642a609a9050a307a"
+    "725455c5531383149dc011c5a481f08f21f3c82591b18f0642a609a9050a307a",
+    "97a47b381adb3f2ea4411b0e322c85cc7815c2c78d5ce54a7fa28232704d1bc3"
   ],
   "scenario_ids": [
-    "remote_pause"
+    "remote_pause",
+    "photocopier"
   ],
   "scenario_cycle": 2,
-  "counter": 43,
+  "counter": 44,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -285,6 +288,14 @@
       "title": "He Paused The WHOLE ROOM?! 📺",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-22T04:52:34.545729+00:00"
+    },
+    {
+      "fingerprint": "97a47b381adb3f2ea4411b0e322c85cc7815c2c78d5ce54a7fa28232704d1bc3",
+      "scenario_id": "photocopier",
+      "text": "The copier is making copies of everything! Orbit needed one copy before the office meeting. He places the page on the glass. The copier starts producing copies of the copy… He walks away with a paper cape made… I am switching to handwriting.",
+      "title": "Orbit Made One Copy… Then THIS! 😂",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-22T04:58:27.587187+00:00"
     }
   ],
   "reservations": {
@@ -482,6 +493,14 @@
       "status": "published",
       "updated_at": "2026-12-22T04:53:00.931880+00:00",
       "video_id": "V4dOKa0_lME"
+    },
+    "beee94474c0284fd2b82": {
+      "title": "Orbit Made One Copy… Then THIS! 😂",
+      "scenario_id": "photocopier",
+      "fingerprint": "97a47b381adb3f2ea4411b0e322c85cc7815c2c78d5ce54a7fa28232704d1bc3",
+      "status": "published",
+      "updated_at": "2026-12-22T04:58:53.970123+00:00",
+      "video_id": "AhhPSukwaUI"
     }
   }
 }

@@ -368,6 +368,17 @@
       "hook_style": "impact-first",
       "cold_open": "Orbit pressed the wrong button!",
       "visibility": "private"
+    },
+    "beee94474c0284fd2b82": {
+      "video_id": "AhhPSukwaUI",
+      "title": "Orbit Made One Copy… Then THIS! 😂",
+      "slot": "manual-50976607444-1",
+      "published_at": "2026-12-22T04:58:53.971490+00:00",
+      "story_fingerprint": "97a47b381adb3f2ea4411b0e322c85cc7815c2c78d5ce54a7fa28232704d1bc3",
+      "scenario_id": "photocopier",
+      "hook_style": "prop-first",
+      "cold_open": "The copier is making copies of everything!",
+      "visibility": "private"
     }
   }
 }
