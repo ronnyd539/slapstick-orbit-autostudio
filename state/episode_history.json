@@ -52,7 +52,8 @@
     "b48dccbe0a22109f1fb0",
     "93586b88780fbc73cd9b",
     "76efffa0463be2d83e38",
-    "916687935c2b3576e4bf"
+    "916687935c2b3576e4bf",
+    "4b0b2f0c4dced60766fb"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -107,7 +108,8 @@
     "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9",
     "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19",
     "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f",
-    "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207"
+    "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207",
+    "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -120,10 +122,11 @@
     "snowball_roll",
     "automatic_door",
     "kite_escape",
-    "office_chair"
+    "office_chair",
+    "museum_lasers"
   ],
   "scenario_cycle": 2,
-  "counter": 53,
+  "counter": 54,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -395,6 +398,14 @@
       "title": "His Office Chair Just RAN AWAY! 🪑",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-23T03:03:13.719933+00:00"
+    },
+    {
+      "fingerprint": "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391",
+      "scenario_id": "museum_lasers",
+      "text": "Orbit is running out of safe steps! Orbit wanted one close look at the exhibit. He checks the ceiling, floor and both walls. One beam sweeps across the floor. Orbit ends up standing still inside a beam-shaped… I was looking, not touching!",
+      "title": "Orbit Entered The Museum Laser Maze!",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-23T03:04:35.879786+00:00"
     }
   ],
   "reservations": {
@@ -668,6 +679,14 @@
       "status": "published",
       "updated_at": "2026-12-23T03:03:29.094796+00:00",
       "video_id": "D_UfiFPk5R8"
+    },
+    "4b0b2f0c4dced60766fb": {
+      "title": "Orbit Entered The Museum Laser Maze!",
+      "scenario_id": "museum_lasers",
+      "fingerprint": "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391",
+      "status": "published",
+      "updated_at": "2026-12-23T03:05:01.228035+00:00",
+      "video_id": "92SvNJy_494"
     }
   }
 }

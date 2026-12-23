@@ -434,6 +434,17 @@
       "hook_style": "prop-first",
       "cold_open": "The chair is running away!",
       "visibility": "private"
+    },
+    "4b0b2f0c4dced60766fb": {
+      "video_id": "92SvNJy_494",
+      "title": "Orbit Entered The Museum Laser Maze!",
+      "slot": "manual-51233994089-1",
+      "published_at": "2026-12-23T03:05:01.229290+00:00",
+      "story_fingerprint": "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391",
+      "scenario_id": "museum_lasers",
+      "hook_style": "reaction-first",
+      "cold_open": "Orbit is running out of safe steps!",
+      "visibility": "private"
     }
   }
 }
