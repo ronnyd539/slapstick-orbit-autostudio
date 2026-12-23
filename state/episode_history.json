@@ -54,7 +54,8 @@
     "76efffa0463be2d83e38",
     "916687935c2b3576e4bf",
     "4b0b2f0c4dced60766fb",
-    "08ab414586b1f3cc0902"
+    "08ab414586b1f3cc0902",
+    "0e1623c10bc5a3da02d8"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -111,7 +112,8 @@
     "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f",
     "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207",
     "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391",
-    "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac"
+    "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac",
+    "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -126,10 +128,11 @@
     "kite_escape",
     "office_chair",
     "museum_lasers",
-    "laundry_pop"
+    "laundry_pop",
+    "coffee_machine"
   ],
   "scenario_cycle": 2,
-  "counter": 55,
+  "counter": 56,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -417,6 +420,14 @@
       "title": "One Load Of Laundry. Twenty Flying Socks!",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-23T03:05:59.985827+00:00"
+    },
+    {
+      "fingerprint": "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c",
+      "scenario_id": "coffee_machine",
+      "text": "The coffee foam is overflowing! Orbit wanted a quiet coffee before work. He places a cup beneath the spout. A mountain of foam rises over the rim. Orbit walks away carrying a spoon-sized coffee. I said a little foam!",
+      "title": "Orbit Ordered A Coffee. Got A Foam Storm!",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-23T03:07:13.747290+00:00"
     }
   ],
   "reservations": {
@@ -706,6 +717,14 @@
       "status": "published",
       "updated_at": "2026-12-23T03:06:20.666845+00:00",
       "video_id": "LNWBysk9W64"
+    },
+    "0e1623c10bc5a3da02d8": {
+      "title": "Orbit Ordered A Coffee. Got A Foam Storm!",
+      "scenario_id": "coffee_machine",
+      "fingerprint": "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c",
+      "status": "published",
+      "updated_at": "2026-12-23T03:07:29.274750+00:00",
+      "video_id": "2Kmsbc82Fy0"
     }
   }
 }

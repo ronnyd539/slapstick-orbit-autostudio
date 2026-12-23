@@ -456,6 +456,17 @@
       "hook_style": "impact-first",
       "cold_open": "That washer is shaking way too much!",
       "visibility": "private"
+    },
+    "0e1623c10bc5a3da02d8": {
+      "video_id": "2Kmsbc82Fy0",
+      "title": "Orbit Ordered A Coffee. Got A Foam Storm!",
+      "slot": "manual-51234447671-1",
+      "published_at": "2026-12-23T03:07:29.275829+00:00",
+      "story_fingerprint": "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c",
+      "scenario_id": "coffee_machine",
+      "hook_style": "prop-first",
+      "cold_open": "The coffee foam is overflowing!",
+      "visibility": "private"
     }
   }
 }
