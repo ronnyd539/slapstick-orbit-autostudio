@@ -478,6 +478,17 @@
       "hook_style": "reaction-first",
       "cold_open": "That drone has lost the pizza!",
       "visibility": "private"
+    },
+    "03dade9ad88a64be6e6e": {
+      "video_id": "HAg1cGiRKCc",
+      "title": "He Paid For ONE Snack… Nope! 😂",
+      "slot": "20261223-1540",
+      "published_at": "2026-12-23T15:44:53.870983+00:00",
+      "story_fingerprint": "bbdacee1cad6aed98f754af9c5ce6b70b7b48ea8c263cd0dea355eb9d1606ff6",
+      "scenario_id": "vending_snack",
+      "hook_style": "impact-first",
+      "cold_open": "That snack is one inch from freedom!",
+      "visibility": "private"
     }
   }
 }

@@ -56,7 +56,8 @@
     "4b0b2f0c4dced60766fb",
     "08ab414586b1f3cc0902",
     "0e1623c10bc5a3da02d8",
-    "ac570d6d13720cb60d6f"
+    "ac570d6d13720cb60d6f",
+    "03dade9ad88a64be6e6e"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -115,7 +116,8 @@
     "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391",
     "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac",
     "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c",
-    "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4"
+    "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4",
+    "bbdacee1cad6aed98f754af9c5ce6b70b7b48ea8c263cd0dea355eb9d1606ff6"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -132,10 +134,11 @@
     "museum_lasers",
     "laundry_pop",
     "coffee_machine",
-    "pizza_drone"
+    "pizza_drone",
+    "vending_snack"
   ],
   "scenario_cycle": 2,
-  "counter": 57,
+  "counter": 58,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -439,6 +442,14 @@
       "title": "Why Is The Pizza Flying Back?! 🍕",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-23T13:51:35.386072+00:00"
+    },
+    {
+      "fingerprint": "bbdacee1cad6aed98f754af9c5ce6b70b7b48ea8c263cd0dea355eb9d1606ff6",
+      "scenario_id": "vending_snack",
+      "text": "That snack is one inch from freedom! Orbit found one snack left. He inserts a coin. The machine flashes a cheerful error. Orbit catches the snack after it escapes… I paid for a workout!",
+      "title": "He Paid For ONE Snack… Nope! 😂",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-23T15:44:29.231419+00:00"
     }
   ],
   "reservations": {
@@ -744,6 +755,14 @@
       "status": "published",
       "updated_at": "2026-12-23T13:52:00.190743+00:00",
       "video_id": "IkAY3x3Z5Jc"
+    },
+    "03dade9ad88a64be6e6e": {
+      "title": "He Paid For ONE Snack… Nope! 😂",
+      "scenario_id": "vending_snack",
+      "fingerprint": "bbdacee1cad6aed98f754af9c5ce6b70b7b48ea8c263cd0dea355eb9d1606ff6",
+      "status": "published",
+      "updated_at": "2026-12-23T15:44:53.869101+00:00",
+      "video_id": "HAg1cGiRKCc"
     }
   }
 }
