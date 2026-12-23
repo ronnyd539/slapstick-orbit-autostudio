@@ -423,6 +423,17 @@
       "hook_style": "prop-first",
       "cold_open": "The snowball is growing by the second!",
       "visibility": "private"
+    },
+    "916687935c2b3576e4bf": {
+      "video_id": "D_UfiFPk5R8",
+      "title": "His Office Chair Just RAN AWAY! 🪑",
+      "slot": "manual-51233814067-1",
+      "published_at": "2026-12-23T03:03:29.095638+00:00",
+      "story_fingerprint": "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207",
+      "scenario_id": "office_chair",
+      "hook_style": "prop-first",
+      "cold_open": "The chair is running away!",
+      "visibility": "private"
     }
   }
 }

@@ -51,7 +51,8 @@
     "24b8f658fa7abd4b63d8",
     "b48dccbe0a22109f1fb0",
     "93586b88780fbc73cd9b",
-    "76efffa0463be2d83e38"
+    "76efffa0463be2d83e38",
+    "916687935c2b3576e4bf"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -105,7 +106,8 @@
     "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94",
     "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9",
     "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19",
-    "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f"
+    "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f",
+    "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -117,10 +119,11 @@
     "toaster_pop",
     "snowball_roll",
     "automatic_door",
-    "kite_escape"
+    "kite_escape",
+    "office_chair"
   ],
   "scenario_cycle": 2,
-  "counter": 52,
+  "counter": 53,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -384,6 +387,14 @@
       "title": "Orbit vs. The Strongest Breeze Ever!",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-23T02:53:50.994458+00:00"
+    },
+    {
+      "fingerprint": "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207",
+      "scenario_id": "office_chair",
+      "text": "The chair is running away! Orbit wanted to sit down before his coffee… He lines up the seat. The wheels move as he bends his knees. The chair rolls back to him. The floor has better customer service.",
+      "title": "His Office Chair Just RAN AWAY! 🪑",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-23T03:03:13.719933+00:00"
     }
   ],
   "reservations": {
@@ -649,6 +660,14 @@
       "fingerprint": "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f",
       "status": "failed_reserved",
       "updated_at": "2026-12-23T02:54:12.760270+00:00"
+    },
+    "916687935c2b3576e4bf": {
+      "title": "His Office Chair Just RAN AWAY! 🪑",
+      "scenario_id": "office_chair",
+      "fingerprint": "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207",
+      "status": "published",
+      "updated_at": "2026-12-23T03:03:29.094796+00:00",
+      "video_id": "D_UfiFPk5R8"
     }
   }
 }
