@@ -55,7 +55,8 @@
     "916687935c2b3576e4bf",
     "4b0b2f0c4dced60766fb",
     "08ab414586b1f3cc0902",
-    "0e1623c10bc5a3da02d8"
+    "0e1623c10bc5a3da02d8",
+    "ac570d6d13720cb60d6f"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -113,7 +114,8 @@
     "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207",
     "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391",
     "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac",
-    "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c"
+    "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c",
+    "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -129,10 +131,11 @@
     "office_chair",
     "museum_lasers",
     "laundry_pop",
-    "coffee_machine"
+    "coffee_machine",
+    "pizza_drone"
   ],
   "scenario_cycle": 2,
-  "counter": 56,
+  "counter": 57,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -428,6 +431,14 @@
       "title": "Orbit Ordered A Coffee. Got A Foam Storm!",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-23T03:07:13.747290+00:00"
+    },
+    {
+      "fingerprint": "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4",
+      "scenario_id": "pizza_drone",
+      "text": "That drone has lost the pizza! Orbit ordered dinner from a flying delivery drone. The drone glides in. A sudden wobble sends the pizza box on… A warm pizza box settles on Orbit like… Five stars for delivery. Zero for aim.",
+      "title": "Why Is The Pizza Flying Back?! 🍕",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-23T13:51:35.386072+00:00"
     }
   ],
   "reservations": {
@@ -725,6 +736,14 @@
       "status": "published",
       "updated_at": "2026-12-23T03:07:29.274750+00:00",
       "video_id": "2Kmsbc82Fy0"
+    },
+    "ac570d6d13720cb60d6f": {
+      "title": "Why Is The Pizza Flying Back?! 🍕",
+      "scenario_id": "pizza_drone",
+      "fingerprint": "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4",
+      "status": "published",
+      "updated_at": "2026-12-23T13:52:00.190743+00:00",
+      "video_id": "IkAY3x3Z5Jc"
     }
   }
 }

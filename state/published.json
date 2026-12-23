@@ -467,6 +467,17 @@
       "hook_style": "prop-first",
       "cold_open": "The coffee foam is overflowing!",
       "visibility": "private"
+    },
+    "ac570d6d13720cb60d6f": {
+      "video_id": "IkAY3x3Z5Jc",
+      "title": "Why Is The Pizza Flying Back?! 🍕",
+      "slot": "20261223-1350",
+      "published_at": "2026-12-23T13:52:00.192715+00:00",
+      "story_fingerprint": "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4",
+      "scenario_id": "pizza_drone",
+      "hook_style": "reaction-first",
+      "cold_open": "That drone has lost the pizza!",
+      "visibility": "private"
     }
   }
 }
