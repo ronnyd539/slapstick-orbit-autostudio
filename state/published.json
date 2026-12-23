@@ -445,6 +445,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Orbit is running out of safe steps!",
       "visibility": "private"
+    },
+    "08ab414586b1f3cc0902": {
+      "video_id": "LNWBysk9W64",
+      "title": "One Load Of Laundry. Twenty Flying Socks!",
+      "slot": "manual-51234231969-1",
+      "published_at": "2026-12-23T03:06:20.668021+00:00",
+      "story_fingerprint": "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac",
+      "scenario_id": "laundry_pop",
+      "hook_style": "impact-first",
+      "cold_open": "That washer is shaking way too much!",
+      "visibility": "private"
     }
   }
 }

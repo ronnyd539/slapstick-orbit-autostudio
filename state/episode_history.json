@@ -53,7 +53,8 @@
     "93586b88780fbc73cd9b",
     "76efffa0463be2d83e38",
     "916687935c2b3576e4bf",
-    "4b0b2f0c4dced60766fb"
+    "4b0b2f0c4dced60766fb",
+    "08ab414586b1f3cc0902"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -109,7 +110,8 @@
     "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19",
     "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f",
     "c0adc6282f638705d7ab8fcf47b5e9f3a35e6d51c281211d2ec062d4c6975207",
-    "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391"
+    "97147b8b39511ac62ec6ee3c4ccd4c8302dc001f43df3e968cf7234b7008e391",
+    "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -123,10 +125,11 @@
     "automatic_door",
     "kite_escape",
     "office_chair",
-    "museum_lasers"
+    "museum_lasers",
+    "laundry_pop"
   ],
   "scenario_cycle": 2,
-  "counter": 54,
+  "counter": 55,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -406,6 +409,14 @@
       "title": "Orbit Entered The Museum Laser Maze!",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-23T03:04:35.879786+00:00"
+    },
+    {
+      "fingerprint": "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac",
+      "scenario_id": "laundry_pop",
+      "text": "That washer is shaking way too much! Orbit thought laundry was the safest household chore. He adds one scoop of detergent. The washer rattles. Orbit catches one sock. Two socks in. A circus out!",
+      "title": "One Load Of Laundry. Twenty Flying Socks!",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-23T03:05:59.985827+00:00"
     }
   ],
   "reservations": {
@@ -687,6 +698,14 @@
       "status": "published",
       "updated_at": "2026-12-23T03:05:01.228035+00:00",
       "video_id": "92SvNJy_494"
+    },
+    "08ab414586b1f3cc0902": {
+      "title": "One Load Of Laundry. Twenty Flying Socks!",
+      "scenario_id": "laundry_pop",
+      "fingerprint": "af93a9a227b6025a79d1d12a307efef03e344959a76e64900edc3729427e84ac",
+      "status": "published",
+      "updated_at": "2026-12-23T03:06:20.666845+00:00",
+      "video_id": "LNWBysk9W64"
     }
   }
 }
