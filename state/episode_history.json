@@ -50,7 +50,8 @@
     "e689864b801ddab19743",
     "24b8f658fa7abd4b63d8",
     "b48dccbe0a22109f1fb0",
-    "93586b88780fbc73cd9b"
+    "93586b88780fbc73cd9b",
+    "76efffa0463be2d83e38"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -103,7 +104,8 @@
     "2a35b55ae55db92ff333318a6cdbe760a12307d94a8f3f372b85d054ee5c8988",
     "dcb7495a9d6c7eae1b3e9c3c76f8c129b0d0ba8843a8c57d7eb2fd8a571e6e94",
     "6536a40ac1ad41e269b43962b1c9477e692763974b025f83717570fe04b01ed9",
-    "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19"
+    "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19",
+    "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -114,10 +116,11 @@
     "balloon_escape",
     "toaster_pop",
     "snowball_roll",
-    "automatic_door"
+    "automatic_door",
+    "kite_escape"
   ],
   "scenario_cycle": 2,
-  "counter": 51,
+  "counter": 52,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -373,6 +376,14 @@
       "title": "Orbit vs. One Very Confused Door 😂",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-22T16:06:00.119949+00:00"
+    },
+    {
+      "fingerprint": "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f",
+      "scenario_id": "kite_escape",
+      "text": "The kite is pulling Orbit away! Orbit brought a tiny kite to the park. He checks the tail. The kite dives. Orbit stops running. At least the kite had fun.",
+      "title": "Orbit vs. The Strongest Breeze Ever!",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-23T02:53:50.994458+00:00"
     }
   ],
   "reservations": {
@@ -631,6 +642,13 @@
       "fingerprint": "e2c9e03417fed4a5a31eb3ca5ed4f141b725ecdf69304add60d92cbef5fa8c19",
       "status": "failed_reserved",
       "updated_at": "2026-12-22T16:06:17.820789+00:00"
+    },
+    "76efffa0463be2d83e38": {
+      "title": "Orbit vs. The Strongest Breeze Ever!",
+      "scenario_id": "kite_escape",
+      "fingerprint": "270c5eff750e9edd00ead7300b6e74aca5e3d955346634731780ba18132ef13f",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-23T02:54:12.760270+00:00"
     }
   }
 }
