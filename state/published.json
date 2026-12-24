@@ -511,6 +511,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Orbit should have read the warning!",
       "visibility": "private"
+    },
+    "ea8a46021bb2db0d5414": {
+      "video_id": "WerBQEttTvA",
+      "title": "The Shopping Bag Failed The Test!",
+      "slot": "manual-51567281576-1",
+      "published_at": "2026-12-24T10:39:11.539062+00:00",
+      "story_fingerprint": "e0447edf34e79a8ea130b0a86c8b23b731605425cef5bf0b3a2ca9e47ecacf9f",
+      "scenario_id": "self_checkout",
+      "hook_style": "impact-first",
+      "cold_open": "The checkout says there is an extra item!",
+      "visibility": "private"
     }
   }
 }

@@ -59,7 +59,8 @@
     "ac570d6d13720cb60d6f",
     "03dade9ad88a64be6e6e",
     "a4e4509c6ba8990cf53e",
-    "f53db382961fb6ee2ffb"
+    "f53db382961fb6ee2ffb",
+    "ea8a46021bb2db0d5414"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -121,7 +122,8 @@
     "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4",
     "bbdacee1cad6aed98f754af9c5ce6b70b7b48ea8c263cd0dea355eb9d1606ff6",
     "b5eae1336af48132ad7580aed08d7ad81ab00ed61afc162d0593f61cf75ff2a3",
-    "81df444d753d8a3d66d3f62de5eea657f2aff6f814f97e6f918f3d13ec6afcc4"
+    "81df444d753d8a3d66d3f62de5eea657f2aff6f814f97e6f918f3d13ec6afcc4",
+    "e0447edf34e79a8ea130b0a86c8b23b731605425cef5bf0b3a2ca9e47ecacf9f"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -141,10 +143,11 @@
     "pizza_drone",
     "vending_snack",
     "popcorn_burst",
-    "magnet_mess"
+    "magnet_mess",
+    "self_checkout"
   ],
   "scenario_cycle": 2,
-  "counter": 60,
+  "counter": 61,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -472,6 +475,14 @@
       "title": "Orbit Became A Walking Toolbox! 😂",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-24T10:36:17.217712+00:00"
+    },
+    {
+      "fingerprint": "e0447edf34e79a8ea130b0a86c8b23b731605425cef5bf0b3a2ca9e47ecacf9f",
+      "scenario_id": "self_checkout",
+      "text": "The checkout says there is an extra item! The screen promised a quick checkout. He scans it and reaches for the bag. The screen keeps asking for help. The screen accepts the bag, not the item. The bag passed. I did not.",
+      "title": "The Shopping Bag Failed The Test!",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-24T10:38:45.468431+00:00"
     }
   ],
   "reservations": {
@@ -801,6 +812,14 @@
       "status": "published",
       "updated_at": "2026-12-24T10:36:35.679045+00:00",
       "video_id": "q_VAP5CJY_I"
+    },
+    "ea8a46021bb2db0d5414": {
+      "title": "The Shopping Bag Failed The Test!",
+      "scenario_id": "self_checkout",
+      "fingerprint": "e0447edf34e79a8ea130b0a86c8b23b731605425cef5bf0b3a2ca9e47ecacf9f",
+      "status": "published",
+      "updated_at": "2026-12-24T10:39:11.537626+00:00",
+      "video_id": "WerBQEttTvA"
     }
   }
 }
