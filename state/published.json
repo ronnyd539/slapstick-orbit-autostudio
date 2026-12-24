@@ -522,6 +522,17 @@
       "hook_style": "impact-first",
       "cold_open": "The checkout says there is an extra item!",
       "visibility": "private"
+    },
+    "e8ce1330963d73a9f9d8": {
+      "video_id": "IxBOkfKtgKo",
+      "title": "That Beach Ball Came Back For REVENGE! 🏖️",
+      "slot": "20261224-1351",
+      "published_at": "2026-12-24T13:53:02.200862+00:00",
+      "story_fingerprint": "ecd7ac40e1e2fab26fb7fd936bd11ddae5ff71b59b7e5cfdbcea97ef0ef29eae",
+      "scenario_id": "beachball_bounce",
+      "hook_style": "prop-first",
+      "cold_open": "That bounce is heading straight back!",
+      "visibility": "private"
     }
   }
 }
