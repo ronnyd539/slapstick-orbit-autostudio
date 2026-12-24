@@ -533,6 +533,17 @@
       "hook_style": "prop-first",
       "cold_open": "That bounce is heading straight back!",
       "visibility": "private"
+    },
+    "5935ab4faf259b8f4785": {
+      "video_id": "XsAYduQ3t98",
+      "title": "Orbit Pressed The WRONG Button!",
+      "slot": "20261224-1540",
+      "published_at": "2026-12-24T15:41:10.388010+00:00",
+      "story_fingerprint": "39d8959934d101c8d40a063f77b986e9109092b68981f7bd1468a642b7ad98d2",
+      "scenario_id": "car_wash",
+      "hook_style": "reaction-first",
+      "cold_open": "Orbit pressed the big button!",
+      "visibility": "private"
     }
   }
 }
