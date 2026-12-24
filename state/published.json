@@ -489,6 +489,17 @@
       "hook_style": "impact-first",
       "cold_open": "That snack is one inch from freedom!",
       "visibility": "private"
+    },
+    "a4e4509c6ba8990cf53e": {
+      "video_id": "XgWWm2DfQR8",
+      "title": "The Popcorn Machine Would NOT Stop!",
+      "slot": "manual-51565652005-1",
+      "published_at": "2026-12-24T10:29:39.516330+00:00",
+      "story_fingerprint": "b5eae1336af48132ad7580aed08d7ad81ab00ed61afc162d0593f61cf75ff2a3",
+      "scenario_id": "popcorn_burst",
+      "hook_style": "prop-first",
+      "cold_open": "That is too much popcorn!",
+      "visibility": "private"
     }
   }
 }
