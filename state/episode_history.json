@@ -58,7 +58,8 @@
     "0e1623c10bc5a3da02d8",
     "ac570d6d13720cb60d6f",
     "03dade9ad88a64be6e6e",
-    "a4e4509c6ba8990cf53e"
+    "a4e4509c6ba8990cf53e",
+    "f53db382961fb6ee2ffb"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -119,7 +120,8 @@
     "dc8fe6452430fac3fc216a752cbefd057f8ee00edc3976e7f1e1c1aee23fb90c",
     "4424b540b8cb7c50dbb0314fc88cc83a07709ef44c5aabc99afcf025d84ae4b4",
     "bbdacee1cad6aed98f754af9c5ce6b70b7b48ea8c263cd0dea355eb9d1606ff6",
-    "b5eae1336af48132ad7580aed08d7ad81ab00ed61afc162d0593f61cf75ff2a3"
+    "b5eae1336af48132ad7580aed08d7ad81ab00ed61afc162d0593f61cf75ff2a3",
+    "81df444d753d8a3d66d3f62de5eea657f2aff6f814f97e6f918f3d13ec6afcc4"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -138,10 +140,11 @@
     "coffee_machine",
     "pizza_drone",
     "vending_snack",
-    "popcorn_burst"
+    "popcorn_burst",
+    "magnet_mess"
   ],
   "scenario_cycle": 2,
-  "counter": 59,
+  "counter": 60,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -461,6 +464,14 @@
       "title": "The Popcorn Machine Would NOT Stop!",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-24T10:29:24.031030+00:00"
+    },
+    {
+      "fingerprint": "81df444d753d8a3d66d3f62de5eea657f2aff6f814f97e6f918f3d13ec6afcc4",
+      "scenario_id": "magnet_mess",
+      "text": "Orbit should have read the warning! Orbit wanted to test a mysterious workshop magnet. He holds the magnet over a tray… Bolts begin sticking to the magnet. The magnet works perfectly. A little too perfectly. Next time, read the label.",
+      "title": "Orbit Became A Walking Toolbox! 😂",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-24T10:36:17.217712+00:00"
     }
   ],
   "reservations": {
@@ -782,6 +793,14 @@
       "status": "published",
       "updated_at": "2026-12-24T10:29:39.514596+00:00",
       "video_id": "XgWWm2DfQR8"
+    },
+    "f53db382961fb6ee2ffb": {
+      "title": "Orbit Became A Walking Toolbox! 😂",
+      "scenario_id": "magnet_mess",
+      "fingerprint": "81df444d753d8a3d66d3f62de5eea657f2aff6f814f97e6f918f3d13ec6afcc4",
+      "status": "published",
+      "updated_at": "2026-12-24T10:36:35.679045+00:00",
+      "video_id": "q_VAP5CJY_I"
     }
   }
 }
