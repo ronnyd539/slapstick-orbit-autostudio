@@ -544,6 +544,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Orbit pressed the big button!",
       "visibility": "private"
+    },
+    "5f15566c7d811162a1dc": {
+      "video_id": "B4qo53JC_98",
+      "title": "The Smart Vacuum Got TOO Smart!",
+      "slot": "manual-51621557880-1",
+      "published_at": "2026-12-24T16:09:39.516371+00:00",
+      "story_fingerprint": "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645",
+      "scenario_id": "robot_vacuum",
+      "hook_style": "impact-first",
+      "cold_open": "Orbit's sock is on the run!",
+      "visibility": "private"
     }
   }
 }

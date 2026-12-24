@@ -62,7 +62,8 @@
     "f53db382961fb6ee2ffb",
     "ea8a46021bb2db0d5414",
     "e8ce1330963d73a9f9d8",
-    "5935ab4faf259b8f4785"
+    "5935ab4faf259b8f4785",
+    "5f15566c7d811162a1dc"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -127,7 +128,8 @@
     "81df444d753d8a3d66d3f62de5eea657f2aff6f814f97e6f918f3d13ec6afcc4",
     "e0447edf34e79a8ea130b0a86c8b23b731605425cef5bf0b3a2ca9e47ecacf9f",
     "ecd7ac40e1e2fab26fb7fd936bd11ddae5ff71b59b7e5cfdbcea97ef0ef29eae",
-    "39d8959934d101c8d40a063f77b986e9109092b68981f7bd1468a642b7ad98d2"
+    "39d8959934d101c8d40a063f77b986e9109092b68981f7bd1468a642b7ad98d2",
+    "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -150,10 +152,11 @@
     "magnet_mess",
     "self_checkout",
     "beachball_bounce",
-    "car_wash"
+    "car_wash",
+    "robot_vacuum"
   ],
   "scenario_cycle": 2,
-  "counter": 63,
+  "counter": 64,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -505,6 +508,14 @@
       "title": "Orbit Pressed The WRONG Button!",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-24T15:40:51.188507+00:00"
+    },
+    {
+      "fingerprint": "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645",
+      "scenario_id": "robot_vacuum",
+      "text": "Orbit's sock is on the run! Orbit pressed start and expected a quiet clean. He drops one crumb. The robot catches his loose shoelace. The machine finishes its route. I am not part of the floor.",
+      "title": "The Smart Vacuum Got TOO Smart!",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-24T16:09:14.861434+00:00"
     }
   ],
   "reservations": {
@@ -858,6 +869,14 @@
       "status": "published",
       "updated_at": "2026-12-24T15:41:10.386963+00:00",
       "video_id": "XsAYduQ3t98"
+    },
+    "5f15566c7d811162a1dc": {
+      "title": "The Smart Vacuum Got TOO Smart!",
+      "scenario_id": "robot_vacuum",
+      "fingerprint": "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645",
+      "status": "published",
+      "updated_at": "2026-12-24T16:09:39.514870+00:00",
+      "video_id": "B4qo53JC_98"
     }
   }
 }
