@@ -63,7 +63,8 @@
     "ea8a46021bb2db0d5414",
     "e8ce1330963d73a9f9d8",
     "5935ab4faf259b8f4785",
-    "5f15566c7d811162a1dc"
+    "5f15566c7d811162a1dc",
+    "0641a85f47b185d8a991"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -129,7 +130,8 @@
     "e0447edf34e79a8ea130b0a86c8b23b731605425cef5bf0b3a2ca9e47ecacf9f",
     "ecd7ac40e1e2fab26fb7fd936bd11ddae5ff71b59b7e5cfdbcea97ef0ef29eae",
     "39d8959934d101c8d40a063f77b986e9109092b68981f7bd1468a642b7ad98d2",
-    "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645"
+    "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645",
+    "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -153,10 +155,11 @@
     "self_checkout",
     "beachball_bounce",
     "car_wash",
-    "robot_vacuum"
+    "robot_vacuum",
+    "selfie_slip"
   ],
   "scenario_cycle": 2,
-  "counter": 64,
+  "counter": 65,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -516,6 +519,14 @@
       "title": "The Smart Vacuum Got TOO Smart!",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-24T16:09:14.861434+00:00"
+    },
+    {
+      "fingerprint": "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3",
+      "scenario_id": "selfie_slip",
+      "text": "Who put a banana there?! Orbit found the perfect place for a profile… He checks the camera. A banana peel glides into his path like… The selfie is flawless. Orbit is flat on… Nailed the pose. Missed the floor.",
+      "title": "One Selfie. One Banana. TOTAL Disaster. 📸😂",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-25T13:47:18.987672+00:00"
     }
   ],
   "reservations": {
@@ -877,6 +888,14 @@
       "status": "published",
       "updated_at": "2026-12-24T16:09:39.514870+00:00",
       "video_id": "B4qo53JC_98"
+    },
+    "0641a85f47b185d8a991": {
+      "title": "One Selfie. One Banana. TOTAL Disaster. 📸😂",
+      "scenario_id": "selfie_slip",
+      "fingerprint": "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3",
+      "status": "published",
+      "updated_at": "2026-12-25T13:47:44.155949+00:00",
+      "video_id": "_qM6rScjgwI"
     }
   }
 }

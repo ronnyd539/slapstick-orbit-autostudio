@@ -555,6 +555,17 @@
       "hook_style": "impact-first",
       "cold_open": "Orbit's sock is on the run!",
       "visibility": "private"
+    },
+    "0641a85f47b185d8a991": {
+      "video_id": "_qM6rScjgwI",
+      "title": "One Selfie. One Banana. TOTAL Disaster. 📸😂",
+      "slot": "20261225-1346",
+      "published_at": "2026-12-25T13:47:44.157499+00:00",
+      "story_fingerprint": "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3",
+      "scenario_id": "selfie_slip",
+      "hook_style": "prop-first",
+      "cold_open": "Who put a banana there?!",
+      "visibility": "private"
     }
   }
 }
