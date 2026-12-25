@@ -566,6 +566,17 @@
       "hook_style": "prop-first",
       "cold_open": "Who put a banana there?!",
       "visibility": "private"
+    },
+    "63d5d66f26332fc6d8ed": {
+      "video_id": "1o2rd_Axb9s",
+      "title": "Why Did EVERY Floor Start Dinging?!",
+      "slot": "20261225-1536",
+      "published_at": "2026-12-25T15:37:25.678493+00:00",
+      "story_fingerprint": "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83",
+      "scenario_id": "elevator_button",
+      "hook_style": "reaction-first",
+      "cold_open": "Orbit just summoned every floor!",
+      "visibility": "private"
     }
   }
 }

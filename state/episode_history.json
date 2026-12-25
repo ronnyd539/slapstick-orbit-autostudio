@@ -64,7 +64,8 @@
     "e8ce1330963d73a9f9d8",
     "5935ab4faf259b8f4785",
     "5f15566c7d811162a1dc",
-    "0641a85f47b185d8a991"
+    "0641a85f47b185d8a991",
+    "63d5d66f26332fc6d8ed"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -131,7 +132,8 @@
     "ecd7ac40e1e2fab26fb7fd936bd11ddae5ff71b59b7e5cfdbcea97ef0ef29eae",
     "39d8959934d101c8d40a063f77b986e9109092b68981f7bd1468a642b7ad98d2",
     "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645",
-    "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3"
+    "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3",
+    "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -156,10 +158,11 @@
     "beachball_bounce",
     "car_wash",
     "robot_vacuum",
-    "selfie_slip"
+    "selfie_slip",
+    "elevator_button"
   ],
   "scenario_cycle": 2,
-  "counter": 65,
+  "counter": 66,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -527,6 +530,14 @@
       "title": "One Selfie. One Banana. TOTAL Disaster. 📸😂",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-25T13:47:18.987672+00:00"
+    },
+    {
+      "fingerprint": "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83",
+      "scenario_id": "elevator_button",
+      "text": "Orbit just summoned every floor! Orbit needed one quiet elevator ride… The button lights up and he waits politely. The elevator gets confused. The doors open behind him. At least I got my steps!",
+      "title": "Why Did EVERY Floor Start Dinging?!",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-25T15:37:11.270804+00:00"
     }
   ],
   "reservations": {
@@ -896,6 +907,14 @@
       "status": "published",
       "updated_at": "2026-12-25T13:47:44.155949+00:00",
       "video_id": "_qM6rScjgwI"
+    },
+    "63d5d66f26332fc6d8ed": {
+      "title": "Why Did EVERY Floor Start Dinging?!",
+      "scenario_id": "elevator_button",
+      "fingerprint": "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83",
+      "status": "published",
+      "updated_at": "2026-12-25T15:37:25.677392+00:00",
+      "video_id": "1o2rd_Axb9s"
     }
   }
 }
