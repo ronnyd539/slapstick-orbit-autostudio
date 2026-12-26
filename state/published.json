@@ -588,6 +588,17 @@
       "hook_style": "impact-first",
       "cold_open": "Somebody stop that treadmill!",
       "visibility": "private"
+    },
+    "14e49d858440648a5799": {
+      "video_id": "3sWNUGTCDfY",
+      "title": "The Skateboard Had Other Plans!",
+      "slot": "20261226-1526",
+      "published_at": "2026-12-26T15:27:10.621634+00:00",
+      "story_fingerprint": "9908f1860d044b6b98afe66b628c4e338f236bd7bc7496b9d8748732a401e3f2",
+      "scenario_id": "skateboard_wobble",
+      "hook_style": "prop-first",
+      "cold_open": "Orbit, stay on the skateboard!",
+      "visibility": "private"
     }
   }
 }

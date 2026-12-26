@@ -66,7 +66,8 @@
     "5f15566c7d811162a1dc",
     "0641a85f47b185d8a991",
     "63d5d66f26332fc6d8ed",
-    "e92f4970c93bf843ecaf"
+    "e92f4970c93bf843ecaf",
+    "14e49d858440648a5799"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -135,7 +136,8 @@
     "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645",
     "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3",
     "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83",
-    "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe"
+    "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe",
+    "9908f1860d044b6b98afe66b628c4e338f236bd7bc7496b9d8748732a401e3f2"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -162,10 +164,11 @@
     "robot_vacuum",
     "selfie_slip",
     "elevator_button",
-    "treadmill_speed"
+    "treadmill_speed",
+    "skateboard_wobble"
   ],
   "scenario_cycle": 2,
-  "counter": 67,
+  "counter": 68,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -549,6 +552,14 @@
       "title": "Orbit vs. The Fastest Treadmill!",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-26T13:38:22.227519+00:00"
+    },
+    {
+      "fingerprint": "9908f1860d044b6b98afe66b628c4e338f236bd7bc7496b9d8748732a401e3f2",
+      "scenario_id": "skateboard_wobble",
+      "text": "Orbit, stay on the skateboard! Orbit tried one beginner trick. He nods and rolls toward the ramp. A pebble sends the board wobbling sideways. Orbit sticks the landing. That counts as a first try.",
+      "title": "The Skateboard Had Other Plans!",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-26T15:26:46.873069+00:00"
     }
   ],
   "reservations": {
@@ -934,6 +945,14 @@
       "status": "published",
       "updated_at": "2026-12-26T13:38:51.388172+00:00",
       "video_id": "yvNCbfScaAQ"
+    },
+    "14e49d858440648a5799": {
+      "title": "The Skateboard Had Other Plans!",
+      "scenario_id": "skateboard_wobble",
+      "fingerprint": "9908f1860d044b6b98afe66b628c4e338f236bd7bc7496b9d8748732a401e3f2",
+      "status": "published",
+      "updated_at": "2026-12-26T15:27:10.619556+00:00",
+      "video_id": "3sWNUGTCDfY"
     }
   }
 }
