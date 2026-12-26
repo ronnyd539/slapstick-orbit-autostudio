@@ -65,7 +65,8 @@
     "5935ab4faf259b8f4785",
     "5f15566c7d811162a1dc",
     "0641a85f47b185d8a991",
-    "63d5d66f26332fc6d8ed"
+    "63d5d66f26332fc6d8ed",
+    "e92f4970c93bf843ecaf"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -133,7 +134,8 @@
     "39d8959934d101c8d40a063f77b986e9109092b68981f7bd1468a642b7ad98d2",
     "b871ce673d83e79522a4daf7f2a7b3cf8c39c12e848a81345bd491ee7f803645",
     "6a25a4e0c81a83f43e2b9b1a537771284728177d77d1eabdcf88596d564891d3",
-    "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83"
+    "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83",
+    "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe"
   ],
   "scenario_ids": [
     "remote_pause",
@@ -159,10 +161,11 @@
     "car_wash",
     "robot_vacuum",
     "selfie_slip",
-    "elevator_button"
+    "elevator_button",
+    "treadmill_speed"
   ],
   "scenario_cycle": 2,
-  "counter": 66,
+  "counter": 67,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -538,6 +541,14 @@
       "title": "Why Did EVERY Floor Start Dinging?!",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-25T15:37:11.270804+00:00"
+    },
+    {
+      "fingerprint": "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe",
+      "scenario_id": "treadmill_speed",
+      "text": "Somebody stop that treadmill! Orbit signed up for a gentle five-minute jog. He steps on. Orbit tries to look casual. He steps off. His legs keep running. That counts as a personal record.",
+      "title": "Orbit vs. The Fastest Treadmill!",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-26T13:38:22.227519+00:00"
     }
   ],
   "reservations": {
@@ -915,6 +926,14 @@
       "status": "published",
       "updated_at": "2026-12-25T15:37:25.677392+00:00",
       "video_id": "1o2rd_Axb9s"
+    },
+    "e92f4970c93bf843ecaf": {
+      "title": "Orbit vs. The Fastest Treadmill!",
+      "scenario_id": "treadmill_speed",
+      "fingerprint": "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe",
+      "status": "published",
+      "updated_at": "2026-12-26T13:38:51.388172+00:00",
+      "video_id": "yvNCbfScaAQ"
     }
   }
 }

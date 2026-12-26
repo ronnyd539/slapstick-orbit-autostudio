@@ -577,6 +577,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Orbit just summoned every floor!",
       "visibility": "private"
+    },
+    "e92f4970c93bf843ecaf": {
+      "video_id": "yvNCbfScaAQ",
+      "title": "Orbit vs. The Fastest Treadmill!",
+      "slot": "20261226-1337",
+      "published_at": "2026-12-26T13:38:51.389822+00:00",
+      "story_fingerprint": "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe",
+      "scenario_id": "treadmill_speed",
+      "hook_style": "impact-first",
+      "cold_open": "Somebody stop that treadmill!",
+      "visibility": "private"
     }
   }
 }
