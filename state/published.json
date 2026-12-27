@@ -610,6 +610,17 @@
       "hook_style": "reaction-first",
       "cold_open": "Why is the machine lifting him?!",
       "visibility": "private"
+    },
+    "77a226abd3bc6b0666de": {
+      "video_id": "i6Y0RY2bb2g",
+      "title": "That Is NOT How You Make A Latte! 😂",
+      "slot": "20261227-1526",
+      "published_at": "2026-12-27T15:27:23.947783+00:00",
+      "story_fingerprint": "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b",
+      "scenario_id": "coffee_machine",
+      "hook_style": "impact-first",
+      "cold_open": "Orbit ordered a coffee, not a geyser!",
+      "visibility": "private"
     }
   }
 }

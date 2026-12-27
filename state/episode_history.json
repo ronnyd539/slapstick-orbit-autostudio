@@ -68,7 +68,8 @@
     "63d5d66f26332fc6d8ed",
     "e92f4970c93bf843ecaf",
     "14e49d858440648a5799",
-    "01c68476b538a17ed108"
+    "01c68476b538a17ed108",
+    "77a226abd3bc6b0666de"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -139,39 +140,14 @@
     "1efa6aa9f6ffc5f972f729130a431dd2dabd1679136cc3c330096688e6419e83",
     "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe",
     "9908f1860d044b6b98afe66b628c4e338f236bd7bc7496b9d8748732a401e3f2",
-    "0a189ea0a04d3a55575c64c701bb9d7a1ec87e6689f49535f8f4436911f77a19"
+    "0a189ea0a04d3a55575c64c701bb9d7a1ec87e6689f49535f8f4436911f77a19",
+    "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b"
   ],
   "scenario_ids": [
-    "remote_pause",
-    "photocopier",
-    "cart_runaway",
-    "sprinkler_spin",
-    "umbrella_wind",
-    "balloon_escape",
-    "toaster_pop",
-    "snowball_roll",
-    "automatic_door",
-    "kite_escape",
-    "office_chair",
-    "museum_lasers",
-    "laundry_pop",
-    "coffee_machine",
-    "pizza_drone",
-    "vending_snack",
-    "popcorn_burst",
-    "magnet_mess",
-    "self_checkout",
-    "beachball_bounce",
-    "car_wash",
-    "robot_vacuum",
-    "selfie_slip",
-    "elevator_button",
-    "treadmill_speed",
-    "skateboard_wobble",
-    "arcade_prize"
+    "coffee_machine"
   ],
-  "scenario_cycle": 2,
-  "counter": 69,
+  "scenario_cycle": 3,
+  "counter": 70,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -571,6 +547,14 @@
       "title": "The Claw Machine Picked The WRONG Prize!",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-27T13:40:26.784331+00:00"
+    },
+    {
+      "fingerprint": "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b",
+      "scenario_id": "coffee_machine",
+      "text": "Orbit ordered a coffee, not a geyser! Orbit asked the cafe machine for one espresso. He places a cup beneath the spout. The espresso streams faster than the cup can… Orbit emerges with a foam mustache. That is a very strong latte.",
+      "title": "That Is NOT How You Make A Latte! 😂",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-27T15:26:57.308272+00:00"
     }
   ],
   "reservations": {
@@ -972,6 +956,14 @@
       "status": "published",
       "updated_at": "2026-12-27T13:40:50.694438+00:00",
       "video_id": "bSBE366A3KE"
+    },
+    "77a226abd3bc6b0666de": {
+      "title": "That Is NOT How You Make A Latte! 😂",
+      "scenario_id": "coffee_machine",
+      "fingerprint": "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b",
+      "status": "published",
+      "updated_at": "2026-12-27T15:27:23.946171+00:00",
+      "video_id": "i6Y0RY2bb2g"
     }
   }
 }
