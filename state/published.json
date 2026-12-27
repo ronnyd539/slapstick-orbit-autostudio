@@ -599,6 +599,17 @@
       "hook_style": "prop-first",
       "cold_open": "Orbit, stay on the skateboard!",
       "visibility": "private"
+    },
+    "01c68476b538a17ed108": {
+      "video_id": "bSBE366A3KE",
+      "title": "The Claw Machine Picked The WRONG Prize!",
+      "slot": "20261227-1339",
+      "published_at": "2026-12-27T13:40:50.696753+00:00",
+      "story_fingerprint": "0a189ea0a04d3a55575c64c701bb9d7a1ec87e6689f49535f8f4436911f77a19",
+      "scenario_id": "arcade_prize",
+      "hook_style": "reaction-first",
+      "cold_open": "Why is the machine lifting him?!",
+      "visibility": "private"
     }
   }
 }
