@@ -69,7 +69,8 @@
     "e92f4970c93bf843ecaf",
     "14e49d858440648a5799",
     "01c68476b538a17ed108",
-    "77a226abd3bc6b0666de"
+    "77a226abd3bc6b0666de",
+    "45b49f82c9fe1805c939"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -141,13 +142,15 @@
     "d730f57b628c21e2fb835be9891e22955ed21cda5cc16410503846eb5bde46fe",
     "9908f1860d044b6b98afe66b628c4e338f236bd7bc7496b9d8748732a401e3f2",
     "0a189ea0a04d3a55575c64c701bb9d7a1ec87e6689f49535f8f4436911f77a19",
-    "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b"
+    "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b",
+    "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560"
   ],
   "scenario_ids": [
-    "coffee_machine"
+    "coffee_machine",
+    "laundry_pop"
   ],
   "scenario_cycle": 3,
-  "counter": 70,
+  "counter": 71,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -555,6 +558,14 @@
       "title": "That Is NOT How You Make A Latte! 😂",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-27T15:26:57.308272+00:00"
+    },
+    {
+      "fingerprint": "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560",
+      "scenario_id": "laundry_pop",
+      "text": "That washer is shaking way too much! Orbit loaded the washer with exactly two socks. He presses start and waits. The washer shakes. Laundry buries Orbit in a neat pile. The washer deserves a vacation.",
+      "title": "Orbit's Laundry Day Went FULL CHAOS!",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-28T13:56:23.661619+00:00"
     }
   ],
   "reservations": {
@@ -964,6 +975,14 @@
       "status": "published",
       "updated_at": "2026-12-27T15:27:23.946171+00:00",
       "video_id": "i6Y0RY2bb2g"
+    },
+    "45b49f82c9fe1805c939": {
+      "title": "Orbit's Laundry Day Went FULL CHAOS!",
+      "scenario_id": "laundry_pop",
+      "fingerprint": "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560",
+      "status": "published",
+      "updated_at": "2026-12-28T13:56:44.102196+00:00",
+      "video_id": "C5C3XPAR4f0"
     }
   }
 }

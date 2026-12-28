@@ -621,6 +621,17 @@
       "hook_style": "impact-first",
       "cold_open": "Orbit ordered a coffee, not a geyser!",
       "visibility": "private"
+    },
+    "45b49f82c9fe1805c939": {
+      "video_id": "C5C3XPAR4f0",
+      "title": "Orbit's Laundry Day Went FULL CHAOS!",
+      "slot": "20261228-1355",
+      "published_at": "2026-12-28T13:56:44.105177+00:00",
+      "story_fingerprint": "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560",
+      "scenario_id": "laundry_pop",
+      "hook_style": "prop-first",
+      "cold_open": "That washer is shaking way too much!",
+      "visibility": "private"
     }
   }
 }
