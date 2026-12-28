@@ -632,6 +632,17 @@
       "hook_style": "prop-first",
       "cold_open": "That washer is shaking way too much!",
       "visibility": "private"
+    },
+    "7409f3cfd09b5fd45687": {
+      "video_id": "S0m4c5dY_yU",
+      "title": "One Perfect Serve… Then BONK! 😂",
+      "slot": "20261228-1542",
+      "published_at": "2026-12-28T15:43:26.841023+00:00",
+      "story_fingerprint": "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0",
+      "scenario_id": "beachball_bounce",
+      "hook_style": "reaction-first",
+      "cold_open": "That beach ball has a boomerang!",
+      "visibility": "private"
     }
   }
 }

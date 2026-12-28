@@ -70,7 +70,8 @@
     "14e49d858440648a5799",
     "01c68476b538a17ed108",
     "77a226abd3bc6b0666de",
-    "45b49f82c9fe1805c939"
+    "45b49f82c9fe1805c939",
+    "7409f3cfd09b5fd45687"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -143,14 +144,16 @@
     "9908f1860d044b6b98afe66b628c4e338f236bd7bc7496b9d8748732a401e3f2",
     "0a189ea0a04d3a55575c64c701bb9d7a1ec87e6689f49535f8f4436911f77a19",
     "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b",
-    "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560"
+    "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560",
+    "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0"
   ],
   "scenario_ids": [
     "coffee_machine",
-    "laundry_pop"
+    "laundry_pop",
+    "beachball_bounce"
   ],
   "scenario_cycle": 3,
-  "counter": 71,
+  "counter": 72,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -566,6 +569,14 @@
       "title": "Orbit's Laundry Day Went FULL CHAOS!",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-28T13:56:23.661619+00:00"
+    },
+    {
+      "fingerprint": "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0",
+      "scenario_id": "beachball_bounce",
+      "text": "That beach ball has a boomerang! Orbit challenged the beach ball to a championship… He takes two steps back. The ball sails toward the umbrella. Orbit catches it after a head bounce. I meant to do that.",
+      "title": "One Perfect Serve… Then BONK! 😂",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-28T15:43:09.378773+00:00"
     }
   ],
   "reservations": {
@@ -983,6 +994,14 @@
       "status": "published",
       "updated_at": "2026-12-28T13:56:44.102196+00:00",
       "video_id": "C5C3XPAR4f0"
+    },
+    "7409f3cfd09b5fd45687": {
+      "title": "One Perfect Serve… Then BONK! 😂",
+      "scenario_id": "beachball_bounce",
+      "fingerprint": "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0",
+      "status": "published",
+      "updated_at": "2026-12-28T15:43:26.839697+00:00",
+      "video_id": "S0m4c5dY_yU"
     }
   }
 }
