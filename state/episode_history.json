@@ -72,7 +72,8 @@
     "77a226abd3bc6b0666de",
     "45b49f82c9fe1805c939",
     "7409f3cfd09b5fd45687",
-    "ddf62e5e2b0e926b5ba8"
+    "ddf62e5e2b0e926b5ba8",
+    "9bcfa50a242598756442"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -147,16 +148,18 @@
     "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b",
     "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560",
     "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0",
-    "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224"
+    "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224",
+    "80ec823de6700965669afef69d9ac34ffb29f1be5fc52d9c8f68e72bdcaf9f96"
   ],
   "scenario_ids": [
     "coffee_machine",
     "laundry_pop",
     "beachball_bounce",
-    "automatic_door"
+    "automatic_door",
+    "museum_lasers"
   ],
   "scenario_cycle": 3,
-  "counter": 73,
+  "counter": 74,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -588,6 +591,14 @@
       "title": "The Automatic Door Would NOT Let Him In!",
       "hook_style": "impact-first",
       "recorded_at": "2026-12-29T13:53:13.116419+00:00"
+    },
+    {
+      "fingerprint": "80ec823de6700965669afef69d9ac34ffb29f1be5fc52d9c8f68e72bdcaf9f96",
+      "scenario_id": "museum_lasers",
+      "text": "Orbit is in the laser maze! The museum guide said not to cross… He tiptoes between the velvet ropes. The final beam moves. Orbit bows to the display. Does the museum have a gift shop…",
+      "title": "Can Orbit Cross Without Touching A Laser?",
+      "hook_style": "prop-first",
+      "recorded_at": "2026-12-29T15:42:34.596039+00:00"
     }
   ],
   "reservations": {
@@ -1021,6 +1032,14 @@
       "status": "published",
       "updated_at": "2026-12-29T13:53:37.612095+00:00",
       "video_id": "ntQyx7PKHIw"
+    },
+    "9bcfa50a242598756442": {
+      "title": "Can Orbit Cross Without Touching A Laser?",
+      "scenario_id": "museum_lasers",
+      "fingerprint": "80ec823de6700965669afef69d9ac34ffb29f1be5fc52d9c8f68e72bdcaf9f96",
+      "status": "published",
+      "updated_at": "2026-12-29T15:42:55.206883+00:00",
+      "video_id": "8eOSUUyi9ak"
     }
   }
 }

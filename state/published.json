@@ -654,6 +654,17 @@
       "hook_style": "impact-first",
       "cold_open": "The sensor is following the shopping bag!",
       "visibility": "private"
+    },
+    "9bcfa50a242598756442": {
+      "video_id": "8eOSUUyi9ak",
+      "title": "Can Orbit Cross Without Touching A Laser?",
+      "slot": "20261229-1542",
+      "published_at": "2026-12-29T15:42:55.208339+00:00",
+      "story_fingerprint": "80ec823de6700965669afef69d9ac34ffb29f1be5fc52d9c8f68e72bdcaf9f96",
+      "scenario_id": "museum_lasers",
+      "hook_style": "prop-first",
+      "cold_open": "Orbit is in the laser maze!",
+      "visibility": "private"
     }
   }
 }
