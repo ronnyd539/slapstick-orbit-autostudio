@@ -643,6 +643,17 @@
       "hook_style": "reaction-first",
       "cold_open": "That beach ball has a boomerang!",
       "visibility": "private"
+    },
+    "ddf62e5e2b0e926b5ba8": {
+      "video_id": "ntQyx7PKHIw",
+      "title": "The Automatic Door Would NOT Let Him In!",
+      "slot": "20261229-1352",
+      "published_at": "2026-12-29T13:53:37.613888+00:00",
+      "story_fingerprint": "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224",
+      "scenario_id": "automatic_door",
+      "hook_style": "impact-first",
+      "cold_open": "The sensor is following the shopping bag!",
+      "visibility": "private"
     }
   }
 }

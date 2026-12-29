@@ -71,7 +71,8 @@
     "01c68476b538a17ed108",
     "77a226abd3bc6b0666de",
     "45b49f82c9fe1805c939",
-    "7409f3cfd09b5fd45687"
+    "7409f3cfd09b5fd45687",
+    "ddf62e5e2b0e926b5ba8"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -145,15 +146,17 @@
     "0a189ea0a04d3a55575c64c701bb9d7a1ec87e6689f49535f8f4436911f77a19",
     "012d748fbcff6e3f6485fa563736e195e4d5ef0afca0f850b2b68b26044a6d4b",
     "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560",
-    "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0"
+    "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0",
+    "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224"
   ],
   "scenario_ids": [
     "coffee_machine",
     "laundry_pop",
-    "beachball_bounce"
+    "beachball_bounce",
+    "automatic_door"
   ],
   "scenario_cycle": 3,
-  "counter": 72,
+  "counter": 73,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -577,6 +580,14 @@
       "title": "One Perfect Serve… Then BONK! 😂",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-28T15:43:09.378773+00:00"
+    },
+    {
+      "fingerprint": "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224",
+      "scenario_id": "automatic_door",
+      "text": "The sensor is following the shopping bag! The mall entrance looked like the easiest obstacle… He checks the sensor. The sensor seems to follow his shopping bag… He walks through backward. The doors close. I will use the other door next…",
+      "title": "The Automatic Door Would NOT Let Him In!",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-29T13:53:13.116419+00:00"
     }
   ],
   "reservations": {
@@ -1002,6 +1013,14 @@
       "status": "published",
       "updated_at": "2026-12-28T15:43:26.839697+00:00",
       "video_id": "S0m4c5dY_yU"
+    },
+    "ddf62e5e2b0e926b5ba8": {
+      "title": "The Automatic Door Would NOT Let Him In!",
+      "scenario_id": "automatic_door",
+      "fingerprint": "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224",
+      "status": "published",
+      "updated_at": "2026-12-29T13:53:37.612095+00:00",
+      "video_id": "ntQyx7PKHIw"
     }
   }
 }
