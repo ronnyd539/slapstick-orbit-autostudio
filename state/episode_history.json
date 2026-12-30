@@ -73,7 +73,8 @@
     "45b49f82c9fe1805c939",
     "7409f3cfd09b5fd45687",
     "ddf62e5e2b0e926b5ba8",
-    "9bcfa50a242598756442"
+    "9bcfa50a242598756442",
+    "17de91ed2ba231e3414f"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -149,17 +150,19 @@
     "9848c61e3705e9a5fea714209825603370d53fa3cc8993f1ee4c390b03f3e560",
     "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0",
     "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224",
-    "80ec823de6700965669afef69d9ac34ffb29f1be5fc52d9c8f68e72bdcaf9f96"
+    "80ec823de6700965669afef69d9ac34ffb29f1be5fc52d9c8f68e72bdcaf9f96",
+    "68244b737e6d01d8b1fcc0afef9a5f424432013acc67c3757fe995a17eddb8bb"
   ],
   "scenario_ids": [
     "coffee_machine",
     "laundry_pop",
     "beachball_bounce",
     "automatic_door",
-    "museum_lasers"
+    "museum_lasers",
+    "photocopier"
   ],
   "scenario_cycle": 3,
-  "counter": 74,
+  "counter": 75,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -599,6 +602,14 @@
       "title": "Can Orbit Cross Without Touching A Laser?",
       "hook_style": "prop-first",
       "recorded_at": "2026-12-29T15:42:34.596039+00:00"
+    },
+    {
+      "fingerprint": "68244b737e6d01d8b1fcc0afef9a5f424432013acc67c3757fe995a17eddb8bb",
+      "scenario_id": "photocopier",
+      "text": "Orbit, that is way too many copies! Orbit only had one sheet of paper… He places the page on the glass. A fresh stack slides out. Orbit holds a stack taller than his head. Please stop making me famous.",
+      "title": "The Copier Printed WAY Too Many Orbits!",
+      "hook_style": "reaction-first",
+      "recorded_at": "2026-12-30T13:51:31.411396+00:00"
     }
   ],
   "reservations": {
@@ -1040,6 +1051,13 @@
       "status": "published",
       "updated_at": "2026-12-29T15:42:55.206883+00:00",
       "video_id": "8eOSUUyi9ak"
+    },
+    "17de91ed2ba231e3414f": {
+      "title": "The Copier Printed WAY Too Many Orbits!",
+      "scenario_id": "photocopier",
+      "fingerprint": "68244b737e6d01d8b1fcc0afef9a5f424432013acc67c3757fe995a17eddb8bb",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-30T13:51:44.825500+00:00"
     }
   }
 }
