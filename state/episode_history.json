@@ -74,7 +74,8 @@
     "7409f3cfd09b5fd45687",
     "ddf62e5e2b0e926b5ba8",
     "9bcfa50a242598756442",
-    "17de91ed2ba231e3414f"
+    "17de91ed2ba231e3414f",
+    "6d26aec54dc8018b3a89"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -151,7 +152,8 @@
     "444eec817a6d97daa280ebe1e0409800d39df463aad91b7f3eb5866930d0aef0",
     "30ff62ec8933cc133e3c9278a45bc45ffb13fad5d68fb9725d94cb5a24e41224",
     "80ec823de6700965669afef69d9ac34ffb29f1be5fc52d9c8f68e72bdcaf9f96",
-    "68244b737e6d01d8b1fcc0afef9a5f424432013acc67c3757fe995a17eddb8bb"
+    "68244b737e6d01d8b1fcc0afef9a5f424432013acc67c3757fe995a17eddb8bb",
+    "a6502a6ec4006b1257c0a28092438218525a41a288950a9687e9d77fc88147ec"
   ],
   "scenario_ids": [
     "coffee_machine",
@@ -159,10 +161,11 @@
     "beachball_bounce",
     "automatic_door",
     "museum_lasers",
-    "photocopier"
+    "photocopier",
+    "office_chair"
   ],
   "scenario_cycle": 3,
-  "counter": 75,
+  "counter": 76,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -610,6 +613,14 @@
       "title": "The Copier Printed WAY Too Many Orbits!",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-30T13:51:31.411396+00:00"
+    },
+    {
+      "fingerprint": "a6502a6ec4006b1257c0a28092438218525a41a288950a9687e9d77fc88147ec",
+      "scenario_id": "office_chair",
+      "text": "The chair is running away! Orbit rolled his new chair into the perfect… He lines it up. The wheels move as he bends his knees. The chair stops only after Orbit gives up. I will stand for the rest…",
+      "title": "The World's Most Uncooperative Chair! 😂",
+      "hook_style": "impact-first",
+      "recorded_at": "2026-12-30T15:42:52.503341+00:00"
     }
   ],
   "reservations": {
@@ -1058,6 +1069,13 @@
       "fingerprint": "68244b737e6d01d8b1fcc0afef9a5f424432013acc67c3757fe995a17eddb8bb",
       "status": "failed_reserved",
       "updated_at": "2026-12-30T13:51:44.825500+00:00"
+    },
+    "6d26aec54dc8018b3a89": {
+      "title": "The World's Most Uncooperative Chair! 😂",
+      "scenario_id": "office_chair",
+      "fingerprint": "a6502a6ec4006b1257c0a28092438218525a41a288950a9687e9d77fc88147ec",
+      "status": "failed_reserved",
+      "updated_at": "2026-12-30T15:43:12.730705+00:00"
     }
   }
 }
