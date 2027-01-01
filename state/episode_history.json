@@ -77,7 +77,8 @@
     "17de91ed2ba231e3414f",
     "6d26aec54dc8018b3a89",
     "58efe885810da658d9ce",
-    "f07b785ca8884975f421"
+    "f07b785ca8884975f421",
+    "e78ca00fd4217b979c73"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -157,7 +158,8 @@
     "68244b737e6d01d8b1fcc0afef9a5f424432013acc67c3757fe995a17eddb8bb",
     "a6502a6ec4006b1257c0a28092438218525a41a288950a9687e9d77fc88147ec",
     "b1bae96ae3031ce4f3bba9d64d5c13e3f84e97ddc245c2efc114296f9cf228e1",
-    "746153852f031fabaac080fd9b6f7a582658f71cb9a0b6f44a87fc95e6423337"
+    "746153852f031fabaac080fd9b6f7a582658f71cb9a0b6f44a87fc95e6423337",
+    "65c35860ec03ad3b7a387310041e422e1a60f33be5d59500592960e75f092083"
   ],
   "scenario_ids": [
     "coffee_machine",
@@ -168,10 +170,11 @@
     "photocopier",
     "office_chair",
     "arcade_prize",
-    "remote_pause"
+    "remote_pause",
+    "umbrella_wind"
   ],
   "scenario_cycle": 3,
-  "counter": 78,
+  "counter": 79,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -643,6 +646,14 @@
       "title": "One Remote Button Froze Everything! 😂",
       "hook_style": "reaction-first",
       "recorded_at": "2026-12-31T15:41:05.424014+00:00"
+    },
+    {
+      "fingerprint": "65c35860ec03ad3b7a387310041e422e1a60f33be5d59500592960e75f092083",
+      "scenario_id": "umbrella_wind",
+      "text": "That umbrella has a mind of its own! Orbit wanted to test his new windproof umbrella. He plants his feet. A sideways gust turns the umbrella inside out. Orbit is still standing, but now facing yesterday. I am moving somewhere indoors.",
+      "title": "His Umbrella Turned Against Him! ☂️😂",
+      "hook_style": "impact-first",
+      "recorded_at": "2027-01-01T13:51:18.934760+00:00"
     }
   ],
   "reservations": {
@@ -1112,6 +1123,13 @@
       "fingerprint": "746153852f031fabaac080fd9b6f7a582658f71cb9a0b6f44a87fc95e6423337",
       "status": "failed_reserved",
       "updated_at": "2026-12-31T15:41:27.193791+00:00"
+    },
+    "e78ca00fd4217b979c73": {
+      "title": "His Umbrella Turned Against Him! ☂️😂",
+      "scenario_id": "umbrella_wind",
+      "fingerprint": "65c35860ec03ad3b7a387310041e422e1a60f33be5d59500592960e75f092083",
+      "status": "failed_reserved",
+      "updated_at": "2027-01-01T13:51:34.789880+00:00"
     }
   }
 }
