@@ -80,7 +80,8 @@
     "f07b785ca8884975f421",
     "e78ca00fd4217b979c73",
     "134fd6221204268c25ea",
-    "e3fb9f280f5e7fb2be9a"
+    "e3fb9f280f5e7fb2be9a",
+    "613651c884e745665cd1"
   ],
   "story_fingerprints": [
     "b730963a9f64a47ac73de205952252da5ca1719f1ae12a1f6aa5a2e797399009",
@@ -163,7 +164,8 @@
     "746153852f031fabaac080fd9b6f7a582658f71cb9a0b6f44a87fc95e6423337",
     "65c35860ec03ad3b7a387310041e422e1a60f33be5d59500592960e75f092083",
     "31097c4e1de8584ca7937d1a9cb05f56ecdf35464acfacb89ed099ca39fd57f5",
-    "e15a7f6b01f9c6974bbbb8820be538286f68abed8837800672f8a2fe799bd3cf"
+    "e15a7f6b01f9c6974bbbb8820be538286f68abed8837800672f8a2fe799bd3cf",
+    "72473e1cf3e53626ed5ee6e2288853cbdef589f54374cfe3bc00eda0bdaf3c1e"
   ],
   "scenario_ids": [
     "coffee_machine",
@@ -177,10 +179,11 @@
     "remote_pause",
     "umbrella_wind",
     "kite_escape",
-    "sprinkler_spin"
+    "sprinkler_spin",
+    "toaster_pop"
   ],
   "scenario_cycle": 3,
-  "counter": 81,
+  "counter": 82,
   "last_episode": {
     "id": "f7a6b6683694b2817295",
     "title": "Orbit's Worst Day: The Shopping Cart Escape 😂 #Shorts | Slapstick Orbit",
@@ -676,6 +679,14 @@
       "title": "He Tried To Water ONE Flower…",
       "hook_style": "reaction-first",
       "recorded_at": "2027-01-02T13:39:07.074486+00:00"
+    },
+    {
+      "fingerprint": "72473e1cf3e53626ed5ee6e2288853cbdef589f54374cfe3bc00eda0bdaf3c1e",
+      "scenario_id": "toaster_pop",
+      "text": "The toast is flying in every direction! Orbit put breakfast in the toaster and waited. He slides the bread into the toaster. The other spins above him. Breakfast is served, including a toast hat. Extra crispy. Extra surprising.",
+      "title": "The Toaster Went FULL ROCKET! 😂",
+      "hook_style": "impact-first",
+      "recorded_at": "2027-01-02T15:27:49.178105+00:00"
     }
   ],
   "reservations": {
@@ -1166,6 +1177,13 @@
       "fingerprint": "e15a7f6b01f9c6974bbbb8820be538286f68abed8837800672f8a2fe799bd3cf",
       "status": "failed_reserved",
       "updated_at": "2027-01-02T13:39:20.672969+00:00"
+    },
+    "613651c884e745665cd1": {
+      "title": "The Toaster Went FULL ROCKET! 😂",
+      "scenario_id": "toaster_pop",
+      "fingerprint": "72473e1cf3e53626ed5ee6e2288853cbdef589f54374cfe3bc00eda0bdaf3c1e",
+      "status": "failed_reserved",
+      "updated_at": "2027-01-02T15:28:07.169524+00:00"
     }
   }
 }
